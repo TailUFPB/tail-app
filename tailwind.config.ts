@@ -90,6 +90,10 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      backgroundImage: {
+        "custom-gradient":
+          "linear-gradient(180deg, #121212 0%, #08313F50 100%)",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
