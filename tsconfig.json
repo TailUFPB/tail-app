@@ -19,9 +19,25 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
+      "@/public/*": ["./public/*"],
+      "@/app/*": ["./src/app/*"],
+      "@/assets/*": ["./assets/*"],
+      "@/fonts/*": ["./app/fonts/*"],
+      "@/data/*": ["./src/data/*"],
+
+      "@/common/*": ["./src/common/*"],
+      "@/context/*": ["./src/common/context/*"],
+      "@/providers/*": ["./src/common/providers/*"],
+      "@/hooks/*": ["./hooks/*"],
+      "@/types/*": ["./src/common/types/*"],
+      "@/lib/*": ["./src/common/lib/*"],
+
       "@/components/*": ["./src/components/*"],
-      "@/pages/*": ["./src/pages/*"],
-      "@/public/*": ["./public/*"]
+      "@/layouts/*": ["./src/components/layouts/*"],
+      "@/struct/*": ["./src/components/struct/*"],
+      "@/comp/*": ["./components/comp/*"],
+      "@/base/*": ["./components/base/*"],
+      "@/ui/*": ["./components/ui/*"]
     }
   },
   "include": [

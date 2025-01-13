@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import { ThemeProvider } from "../providers/ThemeProvider";
-import Header from '@/components/struct/Header';
-import Footer from "@/components/struct/Footer";
-import MobileMenu from "@/components/struct/MobileMenu";
+import { ThemeProvider } from "@/providers/ThemeProvider";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import MobileMenu from "@/components/layout/MobileMenu";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -31,8 +31,7 @@ export const metadata: Metadata = {
 
   other: {
     author: "Rômulo Henri",
-  }
-
+  },
 };
 
 export default function RootLayout({
@@ -44,17 +43,17 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ThemeProvider
-            // attribute="class"
-            defaultTheme="dark"
-            // disableTransitionOnChange
-          >
-            <Header />
-            {children}
-            <Footer />
-            
-            <MobileMenu />
-          </ThemeProvider>
+          // attribute="class"
+          defaultTheme="dark"
+          // disableTransitionOnChange
+        >
+          <Header />
+          {children}
+          <Footer />
+
+          <MobileMenu />
+        </ThemeProvider>
       </body>
     </html>
   );
-};
+}

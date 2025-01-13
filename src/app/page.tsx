@@ -1,100 +1,88 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/base/button";
-import Section from "@/components/comp/Section";
+import {
+  TrendingUp,
+  Map,
+  Server,
+  Award,
+  Monitor,
+  Codepen,
+} from "lucide-react";
 
+import Section from "@/components/comp/Section";
+import MainSection from "@/components/struct/MainSection";
+import AboutSection from "@/components/struct/AboutSection";
+import TopicSection from "@/components/struct/TopicSection";
+import TopicCard from "@/components/struct/TopicCard";
 import AbstractFig from "@/components/figures/AbstractFig";
+
+import HOMEPAGE from "@/data/homepage.json";
 
 export default function Home() {
   return (
-    // pt-4 lg:border-x lg:border-b lg:p-4
     <main className="w-full">
-      <Section
-        secStyle="bg-fg"
-        contStyle="flex p-12 justify-between rounded mb-4 gap-8 flex-wrap lg:flex-nowrap lg:py-16 lg:px-8"
-      >
-        <div className="lg:py-12">
+      <MainSection
+        title={
           <h1
             className="mb-2
             text-3xl font-bold
             lg:text-5xl lg:leading-[3.5rem]
             "
           >
-            A study and research <br />
-            community in <br />
-            João Pessoa
-            <span className="text-primary">.</span>
+            {HOMEPAGE.title[0]} <br />
+            {HOMEPAGE.title[1]} <br />
+            {HOMEPAGE.title[2]}
+            <span className="text-primary">{HOMEPAGE.title[3]}</span>
           </h1>
-          <p className="mb-4 text-neutral-500">
-            We aim to promote an environment for the exchange of
-            knowledge.
-          </p>
-        </div>
-        <div>
-          <AbstractFig />
-        </div>
-      </Section>
-      <Section
-        secStyle="bg-"
-        contStyle="flex p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-8 justify-between
-        lg:flex-nowrap lg:items-center lg:gap-24"
+        }
+        description={HOMEPAGE.description}
       >
-        <div>
-          <h2 className="text-xl">Lorem ipsum dolor sit amet.</h2>
-          <p className="text-neutral-500">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          </p>
-        </div>
-        <div>
-          <Link href={"/"}>
-            <Button
-              variant="outline"
-              className="px-12"
-            >
-              Vamos
-            </Button>
-          </Link>
-        </div>
-      </Section>
-      <Section
-        secStyle="bg-fg"
-        contStyle="flex p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-8 justify-between
-        lg:flex-nowrap lg:items-center lg:gap-24"
+        <AbstractFig />
+      </MainSection>
+      <TopicSection>
+        <TopicCard
+          icon={<TrendingUp size={24} />}
+          topic="Artificial Intelligence"
+        />
+        <TopicCard
+          icon={<Map size={24} />}
+          topic="Machine Learning"
+        />
+        <TopicCard
+          icon={<Server size={24} />}
+          topic="Data Science"
+        />
+      </TopicSection>
+      <AboutSection
+        title={HOMEPAGE.aboutTail.title}
+        description={HOMEPAGE.aboutTail.description}
       >
-        <div>
-          <h2 className="text-xl">Lorem ipsum dolor sit amet.</h2>
-          <p className="text-neutral-500">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          </p>
-        </div>
-        <div>
-          <Link href={"/"}>
-            <Button
-              variant="outline"
-              className="px-12"
-            >
-              Vamos
-            </Button>
-          </Link>
-        </div>
-      </Section>
-      <Section
-        contStyle="flex p-16 gap-8 rounded
-        flex-wrap lg:px-8 justify-between mb-4
-        lg:flex-nowrap lg:items-center lg:gap-24
-        "
-      >
-        <div className="border-b border-r p-4 rounded lg:mb-4">
-          <h2 className="text-2xl w-36">Lorem</h2>
-        </div>
-        <p className="text-neutral-500">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ab
-          architecto consequuntur consectetur, perferendis ea
-          mollitia!
-        </p>
-      </Section>
+        <Image
+          src="/tail.png"
+          alt="Abstract"
+          width={700}
+          height={700}
+        />
+      </AboutSection>
+      <TopicSection>
+        <TopicCard
+          icon={<Award size={24} />}
+          topic={HOMEPAGE.factsTopics[0]}
+          variant={"vertical"}
+          textVariant={"neutral"}
+        />
+        <TopicCard
+          icon={<Monitor size={24} />}
+          topic={HOMEPAGE.factsTopics[1]}
+          variant={"vertical"}
+          textVariant={"neutral"}
+        />
+        <TopicCard
+          icon={<Codepen size={24} />}
+          topic={HOMEPAGE.factsTopics[2]}
+          variant={"vertical"}
+          textVariant={"neutral"}
+        />
+      </TopicSection>
     </main>
   );
 }
