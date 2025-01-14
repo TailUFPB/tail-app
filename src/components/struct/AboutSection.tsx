@@ -1,11 +1,14 @@
 import React from "react";
+import Link from "next/link";
 import Section from "@/components/comp/Section";
+import { Button } from "@/components/ui/button";
 
 interface AboutSectionProps {
   title: string | React.ReactNode;
   description: string;
   children: React.ReactNode;
   secStyle?: string;
+  navLink?: string;
 }
 
 const AboutSection: React.FC<AboutSectionProps> = ({
@@ -13,17 +16,28 @@ const AboutSection: React.FC<AboutSectionProps> = ({
   description,
   children,
   secStyle = "bg-fg",
+  navLink,
 }) => {
   return (
     <Section
       secStyle={secStyle}
-      contStyle="flex px-12 py-8 lg:p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-10 justify-between
+      contStyle="flex px-16 py-8 lg:p-12 gap-8 rounded mb-4
+        flex-wrap lg:px-16 justify-between
         lg:flex-nowrap lg:items-center lg:gap-24"
     >
       <div className="lg:py-4">
         <h3 className="text-lg mb-3">{title}</h3>
         <p className="mb-4 text-neutral-400">{description}</p>
+        {navLink && (
+          <Link href={navLink}>
+            <Button
+              variant="outline"
+              className="bg-fg text-neutral"
+            >
+              Saiba mais
+            </Button>
+          </Link>
+        )}
       </div>
       <div>{children}</div>
     </Section>

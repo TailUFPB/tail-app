@@ -10,12 +10,12 @@ import MobileMenu from "@/components/layout/MobileMenu";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Tail-App",
+  title: "TAIL",
   description: "App da Tail",
   keywords: ["TAIL", "IA", "ML", "computação"],
 
   openGraph: {
-    title: "Tail-App",
+    title: "TAIL",
     description: "Um app para Tail!",
     url: "",
     images: [
