@@ -8,7 +8,6 @@ import {
   Codepen,
 } from "lucide-react";
 
-import Section from "@/components/comp/Section";
 import MainSection from "@/components/struct/MainSection";
 import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
@@ -55,6 +54,7 @@ export default function Home() {
       <AboutSection
         title={HOMEPAGE.aboutTail.title}
         description={HOMEPAGE.aboutTail.description}
+        navLink="/about"
       >
         <Image
           src="/tail.png"
