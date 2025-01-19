@@ -61,6 +61,9 @@ const config = {
           DEFAULT: "var(--neutral)",
         },
       },
+      boxShadow: {
+        glow: "0 0 5px #20c5fe, 0 0 10px #20c5fe, 0 0 10px #20c5fe",
+      },
       borderWidth: {
         "1": "1px",
       },
