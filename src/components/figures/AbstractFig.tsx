@@ -1,40 +1,69 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 
 type FigProps = {
   width?: number;
   height?: number;
 };
 
+const RectangleOne: React.FC<{ hovered: boolean }> = ({
+  hovered,
+}) => {
+  return (
+    <rect
+      x="0.5441"
+      y={hovered ? "120" : "60"}
+      width="367.825"
+      height="367.825"
+      rx="11"
+      transform="matrix(0.983255 -0.182236 -0.439155 0.898411 162.735 67.5672)"
+      stroke="url(#paint0_linear_89_155)"
+      strokeWidth="2"
+      style={{
+        transition: "all 0.3s ease-in-out",
+      }}
+    />
+  );
+};
+
+const RectangleTwo: React.FC<{ hovered: boolean }> = ({
+  hovered,
+}) => {
+  return (
+    <rect
+      opacity="0.4"
+      width="369.825"
+      height="369.825"
+      rx="12"
+      transform="matrix(0.983255 -0.182236 -0.439155 0.898411 208.31 113.578)"
+      fill="url(#paint1_linear_89_155)"
+      y={hovered ? "40" : "100"}
+      style={{
+        transition: "all 0.3s ease-in-out",
+      }}
+    />
+  );
+};
+
 const AbstractFig: React.FC<FigProps> = ({
   width = 420,
   height = 327,
 }) => {
+  const [hovered, setHovered] = useState(false);
+
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 572 446"
+      viewBox="0 0 572 600"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      <rect
-        x="0.5441"
-        y="0.716176"
-        width="367.825"
-        height="367.825"
-        rx="11"
-        transform="matrix(0.983255 -0.182236 -0.439155 0.898411 162.735 67.5672)"
-        stroke="url(#paint0_linear_89_155)"
-        strokeWidth="2"
-      />
-      <rect
-        opacity="0.4"
-        width="369.825"
-        height="369.825"
-        rx="12"
-        transform="matrix(0.983255 -0.182236 -0.439155 0.898411 208.31 113.578)"
-        fill="url(#paint1_linear_89_155)"
-      />
+      <RectangleOne hovered={hovered} />
+      <RectangleTwo hovered={hovered} />
       <defs>
         <linearGradient
           id="paint0_linear_89_155"

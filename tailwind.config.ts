@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+const defaultTheme = require("tailwindcss/defaultTheme");
+
+const colors = require("tailwindcss/colors");
+const {
+  default: flattenColorPalette,
+} = require("tailwindcss/lib/util/flattenColorPalette");
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -62,7 +69,7 @@ const config = {
         },
       },
       boxShadow: {
-        glow: "0 0 5px #20c5fe, 0 0 10px #20c5fe, 0 0 10px #20c5fe",
+        glow: "0 0 5px #20c5fe50, 0 0 15px #20c5fe60, 0 0 10px #20c5fe50",
       },
       borderWidth: {
         "1": "1px",
@@ -100,7 +107,18 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), addVariablesForColors],
 } satisfies Config;
+
+function addVariablesForColors({ addBase, theme }: any) {
+  let allColors = flattenColorPalette(theme("colors"));
+  let newVars = Object.fromEntries(
+    Object.entries(allColors).map(([key, val]) => [`--${key}`, val]),
+  );
+
+  addBase({
+    ":root": newVars,
+  });
+}
 
 export default config;
