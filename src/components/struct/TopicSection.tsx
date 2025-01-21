@@ -17,7 +17,14 @@ const mountStyle = () => {
 };
 
 const TopicSection: React.FC<TopicSectionProps> = ({ children }) => {
-  return <Section contStyle={mountStyle()}>{children}</Section>;
+  return (
+    <Section
+      secStyle=""
+      contStyle={mountStyle()}
+    >
+      {children}
+    </Section>
+  );
 };
 
 export default TopicSection;

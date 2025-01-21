@@ -13,26 +13,15 @@ import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import AbstractFig from "@/components/figures/AbstractFig";
+import MainTitle from "@/components/comp/MainTitle";
 
 import HOMEPAGE from "@/data/homepage.json";
 
 export default function Home() {
   return (
-    <main className="w-full">
+    <main className="w-full flex flex-col">
       <MainSection
-        title={
-          <h1
-            className="mb-2
-            text-3xl font-bold
-            lg:text-5xl lg:leading-[3.5rem]
-            "
-          >
-            {HOMEPAGE.title[0]} <br />
-            {HOMEPAGE.title[1]} <br />
-            {HOMEPAGE.title[2]}
-            <span className="text-primary">{HOMEPAGE.title[3]}</span>
-          </h1>
-        }
+        title={<MainTitle titles={HOMEPAGE.title} />}
         description={HOMEPAGE.description}
       >
         <AbstractFig />
