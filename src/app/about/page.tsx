@@ -1,11 +1,4 @@
-import {
-  TrendingUp,
-  Map,
-  Server,
-  Award,
-  Monitor,
-  Codepen,
-} from "lucide-react";
+import { TrendingUp, Map, Server } from "lucide-react";
 
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
@@ -43,26 +36,7 @@ export default function Page() {
         }
         backgroundStyle={"bg-fg"}
       ></HeroSection>
-      <TopicSection>
-        <TopicCard
-          icon={<Award size={24} />}
-          topic={HOMEPAGE.factsTopics[0]}
-          variant={"vertical"}
-          textVariant={"neutral"}
-        />
-        <TopicCard
-          icon={<Monitor size={24} />}
-          topic={HOMEPAGE.factsTopics[1]}
-          variant={"vertical"}
-          textVariant={"neutral"}
-        />
-        <TopicCard
-          icon={<Codepen size={24} />}
-          topic={HOMEPAGE.factsTopics[2]}
-          variant={"vertical"}
-          textVariant={"neutral"}
-        />
-      </TopicSection>
+      <TopicSection>___</TopicSection>
     </main>
   );
 }
