@@ -1,0 +1,28 @@
+{
+    "projects": [
+        {
+            "title": "AI-Powered Chatbot",
+            "description": "An advanced AI chatbot that can answer questions and automate tasks.",
+            "category": "Artificial Intelligence",
+            "author": "John Doe",
+            "link": "https://github.com/johndoe.png",
+            "avatarUrl": "https://github.com/johndoe.png"
+        },
+        {
+            "title": "Interactive Data Dashboard",
+            "description": "A real-time dashboard for visualizing complex data insights.",
+            "category": "Data Science",
+            "author": "Jane Smith",
+            "link": "https://github.com/johndoe.png",
+            "avatarUrl": "https://github.com/johndoe.png"
+        },
+        {
+            "title": "Machine Learning Toolkit",
+            "description": "A collection of pre-trained ML models and utilities.",
+            "category": "Machine Learning",
+            "author": "Alex Johnson",
+            "link": "https://github.com/johndoe.png",
+            "avatarUrl": "https://github.com/johndoe.png"
+        }
+    ]
+}
