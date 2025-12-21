@@ -56,13 +56,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <div className="p-5 flex flex-col flex-grow pb-2">
-        {/* Type */}
-        <Badge
-          variant="outline"
-          className="w-fit mb-3 text-white"
-        >
-          {project.tipo_proj}
-        </Badge>
+        <div className="flex items-center justify-between mb-3">
+          <Badge
+            variant="outline"
+            className="text-white"
+          >
+            {project.tipo_proj}
+          </Badge>
+          <span className="text-xs text-muted-foreground">
+            {project.date}
+          </span>
+        </div>
 
         <h3 className="font-bold text-lg mb-2 line-clamp-2 overflow-hidden text-ellipsis leading-tight">
           {project.nome_proj}
