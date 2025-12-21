@@ -2,11 +2,12 @@
 export type ProjectFromCSV = {
   id_proj: string;
   nome_proj: string;
-  descricao_proj: string;
   tipo_proj: string;
   completo_proj: boolean;
   link_proj: string;
   imagem_proj_url: string;
+  date: string;
+  descricao_proj: string;
 };
 
 export function parseCSV(csvText: string): ProjectFromCSV[] {
@@ -38,15 +39,16 @@ export function parseCSV(csvText: string): ProjectFromCSV[] {
     }
     values.push(currentValue); // Push the last value
     
-    if (values.length >= 7) {
+    if (values.length >= 8) {
       projects.push({
         id_proj: values[0],
         nome_proj: values[1],
-        descricao_proj: values[2],
-        tipo_proj: values[3],
-        completo_proj: values[4]?.toLowerCase() === 'true',
-        link_proj: values[5],
-        imagem_proj_url: values[6],
+        tipo_proj: values[2],
+        completo_proj: values[3]?.toLowerCase() === 'true',
+        link_proj: values[4],
+        imagem_proj_url: values[5],
+        date: values[6] || '2023',
+        descricao_proj: values[7],
       });
     }
   }

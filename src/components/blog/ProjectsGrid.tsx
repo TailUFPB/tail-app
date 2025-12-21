@@ -18,7 +18,7 @@ type ProjectsGridProps = {
   projects: ProjectFromCSV[];
 };
 
-type SortOption = "name-asc" | "name-desc" | "type-asc" | "type-desc";
+type SortOption = "name-asc" | "name-desc" | "type-asc" | "type-desc" | "date-asc" | "date-desc";
 type FilterType = "all" | "Aplicação" | "Educativo" | "Outro";
 type FilterStatus = "all" | "completed" | "in-progress";
 
@@ -26,7 +26,7 @@ export default function ProjectsGrid({
   projects,
 }: ProjectsGridProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("name-asc");
+  const [sortBy, setSortBy] = useState<SortOption>("date-desc");
   const [filterType, setFilterType] = useState<FilterType>("all");
   const [filterStatus, setFilterStatus] =
     useState<FilterStatus>("all");
@@ -74,6 +74,10 @@ export default function ProjectsGrid({
           return a.tipo_proj.localeCompare(b.tipo_proj);
         case "type-desc":
           return b.tipo_proj.localeCompare(a.tipo_proj);
+        case "date-asc":
+          return a.date.localeCompare(b.date);
+        case "date-desc":
+          return b.date.localeCompare(a.date);
         default:
           return 0;
       }
@@ -82,11 +86,13 @@ export default function ProjectsGrid({
     return sorted;
   }, [projects, searchTerm, sortBy, filterType, filterStatus]);
 
-  const toggleSort = (field: "name" | "type") => {
+  const toggleSort = (field: "name" | "type" | "date") => {
     if (field === "name") {
       setSortBy(sortBy === "name-asc" ? "name-desc" : "name-asc");
-    } else {
+    } else if (field === "type") {
       setSortBy(sortBy === "type-asc" ? "type-desc" : "type-asc");
+    } else {
+      setSortBy(sortBy === "date-asc" ? "date-desc" : "date-asc");
     }
   };
 
@@ -147,6 +153,20 @@ export default function ProjectsGrid({
             {sortBy.startsWith("type") && (
               <span className="text-xs">
                 {sortBy === "type-asc" ? "↑" : "↓"}
+              </span>
+            )}
+          </Button>
+
+          <Button
+            variant="outline"
+            onClick={() => toggleSort("date")}
+            className="flex items-center gap-2"
+          >
+            Date
+            <ArrowUpDown size={16} />
+            {sortBy.startsWith("date") && (
+              <span className="text-xs">
+                {sortBy === "date-asc" ? "↑" : "↓"}
               </span>
             )}
           </Button>
