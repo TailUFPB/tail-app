@@ -1,10 +1,14 @@
 import HeroSection from "@/components/struct/HeroSection";
 import PostCard from "@/components/blog/PostCard";
 import Section from "@/components/comp/Section";
+import ProjectsGrid from "@/components/blog/ProjectsGrid";
 
 import HOMEPAGE from "@/data/homepage.json";
 import PROJECTS from "@/data/featured-projects.json";
 import { BackgroundBeams } from "@/components/ui/background-beams";
+import { parseCSV } from "@/common/lib/parse-csv";
+import { promises as fs } from "fs";
+import path from "path";
 
 export type Project = {
   title: string;
@@ -16,7 +20,16 @@ export type Project = {
   avatarUrl: string;
 };
 
-export default function Page() {
+export default async function Page() {
+  const csvPath = path.join(
+    process.cwd(),
+    "src",
+    "data",
+    "projects.csv",
+  );
+  const csvContent = await fs.readFile(csvPath, "utf-8");
+  const allProjects = parseCSV(csvContent);
+
   return (
     <main className="w-full">
       <HeroSection
@@ -26,23 +39,10 @@ export default function Page() {
       >
         <BackgroundBeams className="z-[0]" />
       </HeroSection>
-      {/* <TopicSection>
-          <TopicCard
-            icon={<TrendingUp size={24} />}
-            topic="Artificial Intelligence"
-          />
-          <TopicCard
-            icon={<Map size={24} />}
-            topic="Machine Learning"
-          />
-          <TopicCard
-            icon={<Server size={24} />}
-            topic="Data Science"
-          />
-        </TopicSection> */}
+      {/* Featured Projects Section
       <HeroSection
         title={"Featured Projects"}
-        description={""}
+        description={"Some of our highlighted projects"}
         backgroundStyle={"bg-fg"}
       ></HeroSection>
       <Section
@@ -61,6 +61,18 @@ export default function Page() {
             avatarUrl={project.avatarUrl}
           />
         ))}
+      </Section> */}
+      {/* All Projects Section */}
+      <HeroSection
+        title={"All Projects"}
+        description={`Explore our complete collection of ${allProjects.length} projects`}
+        backgroundStyle={"bg-fg"}
+      ></HeroSection>
+      <Section
+        secStyle="bg-transparent"
+        contStyle="w-full max-w-7xl mx-auto px-4"
+      >
+        <ProjectsGrid projects={allProjects} />
       </Section>
     </main>
   );
