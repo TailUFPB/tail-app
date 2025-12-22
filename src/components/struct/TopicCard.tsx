@@ -42,7 +42,7 @@ const TopicCard: React.FC<TopicCardProps> = ({
 }) => {
   return (
     <div className={topicCardVariants({ variant })}>
-      <div className="relative">
+      <div className="relative  hover:rotate-12 transition-all duration-300 hover:scale-110 text-text hover:text-primary">
         <span className="absolute top-[3px] left-[3px] p-4 z-10">
           {icon ? icon : <TrendingUp size={24} />}
         </span>

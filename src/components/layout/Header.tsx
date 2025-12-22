@@ -15,14 +15,16 @@ const Header = () => {
         lg:px-2 lg:h-16 lg:py-2"
         >
           <a href=".">
-            <div>
-              <h1 className="ml-2 sm:ml-4 sm:mb-2 lg:mb-0 text-bold text-primary">
-                <Image
-                  src="/tail.png"
-                  alt="Logo"
-                  width={60}
-                  height={60}
-                />
+            <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
+              <Image
+                src="/tail.png"
+                alt="Logo"
+                width={60}
+                height={60}
+                className="hover:scale-90 transition-all duration-300"
+              />
+              <h1 className="ml-0 text-medium">
+                <span className="text-2xl font-bold ml-0">TAIL</span>
               </h1>
             </div>
           </a>

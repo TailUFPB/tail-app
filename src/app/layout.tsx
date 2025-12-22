@@ -10,7 +10,7 @@ import MobileMenu from "@/components/layout/MobileMenu";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "TAIL",
+  title: "TAIL App",
   description: "App da Tail",
   keywords: ["TAIL", "IA", "ML", "computação"],
 

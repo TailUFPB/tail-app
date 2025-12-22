@@ -12,6 +12,7 @@ const Footer = () => {
           alt="Tailwind CSS Logo"
           width={132}
           height={132}
+          className="hover:scale-95 transition-all duration-300"
         />
       </a>
     </footer>
