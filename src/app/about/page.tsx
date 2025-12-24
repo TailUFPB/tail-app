@@ -3,8 +3,10 @@ import { TrendingUp, Map, Server } from "lucide-react";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import HeroSection from "@/components/struct/HeroSection";
+import ImageTextSection from "@/components/struct/ImageTextSection";
 
 import HOMEPAGE from "@/data/homepage.json";
+import ABOUT from "@/data/about.json";
 
 export default function Page() {
   return (
@@ -29,6 +31,19 @@ export default function Page() {
           topic="Data Science"
         />
       </TopicSection>
+
+      {ABOUT.sections.map((section, index) => (
+        <ImageTextSection
+          key={index}
+          title={section.title}
+          description={section.description}
+          image={section.image}
+          imageAlt={section.imageAlt}
+          imagePosition={section.imagePosition as "left" | "right"}
+          backgroundColor={index % 2 === 0 ? "bg-fg" : "bg-bg"}
+        />
+      ))}
+
       <HeroSection
         title={"Objective"}
         description={
@@ -36,7 +51,6 @@ export default function Page() {
         }
         backgroundStyle={"bg-fg"}
       ></HeroSection>
-      <TopicSection>___</TopicSection>
     </main>
   );
 }
