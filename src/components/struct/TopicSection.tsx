@@ -19,7 +19,7 @@ const mountStyle = () => {
 const TopicSection: React.FC<TopicSectionProps> = ({ children }) => {
   return (
     <Section
-      secStyle=""
+      secStyle="bg-bg"
       contStyle={mountStyle()}
     >
       {children}

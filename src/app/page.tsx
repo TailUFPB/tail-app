@@ -12,6 +12,7 @@ import MainSection from "@/components/struct/MainSection";
 import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
+import StatsSection from "@/components/struct/StatsSection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import MainTitle from "@/components/comp/MainTitle";
 
@@ -52,6 +53,7 @@ export default function Home() {
           height={700}
         />
       </AboutSection>
+      <StatsSection />
       <TopicSection>
         <TopicCard
           icon={<Award size={24} />}
