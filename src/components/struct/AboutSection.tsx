@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 interface AboutSectionProps {
   title: string | React.ReactNode;
   description: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   secStyle?: string;
   navLink?: string;
 }
@@ -14,9 +14,9 @@ interface AboutSectionProps {
 const AboutSection: React.FC<AboutSectionProps> = ({
   title,
   description,
-  children,
+  children = null,
   secStyle = "bg-fg",
-  navLink,
+  navLink = null,
 }) => {
   return (
     <Section
@@ -27,7 +27,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({
     >
       <div className="lg:py-4">
         <h3 className="text-lg mb-3">{title}</h3>
-        <p className="mb-4 text-neutral-400">{description}</p>
+        <p className="mb-2 text-neutral-400">{description}</p>
         {navLink && (
           <Link href={navLink}>
             <Button
@@ -39,7 +39,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({
           </Link>
         )}
       </div>
-      <div>{children}</div>
+      {children && <div>{children}</div>}
     </Section>
   );
 };

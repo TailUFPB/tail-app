@@ -54,6 +54,10 @@ export default function Home() {
         />
       </AboutSection>
       <StatsSection />
+      <AboutSection
+        title="Excellence in Student Achievement"
+        description="Our members consistently excel in hackathons and competitions across the country. They regularly publish research papers and present at prestigious conferences. Among our community are five Fellows honored by Fundação Estudar, one of Brazil's most selective scholarship programs. We take great pride in our students' outstanding accomplishments."
+      />
       <TopicSection>
         <TopicCard
           icon={<Award size={24} />}
