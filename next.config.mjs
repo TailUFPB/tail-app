@@ -5,6 +5,8 @@ const nextConfig = {
       "drive.google.com",
       "lh3.googleusercontent.com",
       "media.licdn.com",
+      "raw.githubusercontent.com",
+      "github.com"
     ],
   },
 };

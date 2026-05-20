@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Vivianny Khatly",
+        "link": "https://www.linkedin.com/in/viviannykhatly/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/ViviannyKhatly.jpeg"
+    },
+    {
+        "name": "Pedro Henrique",
+        "link": "https://www.linkedin.com/in/pedrohmv/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/PedroHenriqueMedeiros.jpg"
+    },
+    {
+        "name": "Victor Ortins",
+        "link": "https://www.linkedin.com/in/victorortins/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/VictorOrtins.jpg"
+    },
+    {
+        "name": "Eduarda Donato",
+        "link": "https://www.linkedin.com/in/eduardadonato012/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/EduardaDonato.jpg"
+    },
+    {
+        "name": "Joyce Xavier",
+        "link": "https://www.linkedin.com/in/joyce-xavier-406421218/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JoyceXavier.jpg"
+    },
+    {
+        "name": "Luis Henrique",
+        "link": "https://www.linkedin.com/in/luishenrique-fcarvalho/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/LuizHenriqueCarvalho.jpg"
+    }
+]

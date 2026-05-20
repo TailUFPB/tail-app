@@ -1,0 +1,6 @@
+{
+  "repo": "TailUFPB/tail-data",
+  "branch": "main",
+  "dataDir": "src/data",
+  "exclude": ["README.md"]
+}
