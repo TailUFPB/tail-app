@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync-data": "python3 scripts/sync_tail_data.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

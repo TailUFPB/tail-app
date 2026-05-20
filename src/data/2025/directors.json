@@ -1,0 +1,37 @@
+[
+    {
+        "name": "Daniel Moreira",
+        "link": "https://drive.google.com/thumbnail?id=1HxQFFoxxxSQU3atGONzQKEKdEoOY_ygl",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/DanielMoreira.jpg"
+    },
+    {
+        "name": "Vivianny Khatly",
+        "link": "https://www.linkedin.com/in/viviannykhatly/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/ViviannyKhatly.jpeg"
+    },
+    {
+        "name": "Ana Paula",
+        "link": "https://www.linkedin.com/in/anapccabral/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/AnaPaula.jpeg"
+    },
+    {
+        "name": "Maria Moura",
+        "link": "https://www.linkedin.com/in/mariam0ura/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/MariaMoura.jpeg"
+    },
+    {
+        "name": "Leudo Alves",
+        "link": "https://www.linkedin.com/in/leudo-neto/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/LeudoNeto.png"
+    },
+    {
+        "name": "Pedro Augusto",
+        "link": "https://www.linkedin.com/in/pedro-augusto-medeiros-5a7388266/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/PedroAugustoMedeiros.jpeg"
+    },
+    {
+        "name": "Victória Grisi",
+        "link": "https://www.linkedin.com/in/victoria-grisi",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/VictoriaGrisi.jpeg"
+    }
+]

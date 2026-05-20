@@ -1,0 +1,57 @@
+[
+    {
+        "name": "Adriel Cabral",
+        "link": "https://www.linkedin.com/in/adriel-cabral-139b831b5/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/AdrielCabral.png"
+    },
+    {
+        "name": "Isaac Sebastian",
+        "link": "https://www.linkedin.com/in/isaac-sebastian-a60329191/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/IsaacSebastian.png"
+    },
+    {
+        "name": "Leudo Neto",
+        "link": "https://www.linkedin.com/in/leudo-neto/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/LeudoNeto.png"
+    },
+    {
+        "name": "Jonas Felipe",
+        "link": "https://www.linkedin.com/in/jonasfoliveira/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JonasFelipe.png"
+    },
+    {
+        "name": "Pedro Luca",
+        "link": "https://www.linkedin.com/in/pucavaz/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/PucaVaz.png"
+    },
+    {
+        "name": "Cassiano Sabino",
+        "link": "https://www.linkedin.com/in/cassiano-sabino-419b2a232/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/CassianoSabino.png"
+    },
+    {
+        "name": "Luana de Méro",
+        "link": "https://www.linkedin.com/in/luanamero/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/LuanaMero.jpg"
+    },
+    {
+        "name": "João Paulo",
+        "link": "https://www.linkedin.com/in/jo%C3%A3o-borges-1a01aa221/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JoaoPaulo.jpg"
+    },
+    {
+        "name": "Daniel Moreira",
+        "link": "https://www.linkedin.com/in/danielmoreiradesousa/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/DanielMoreira.jpg"
+    },
+    {
+        "name": "Ícaro Mori",
+        "link": "https://www.linkedin.com/in/icaro-mori-983608210/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/IcaroMori.jpg"
+    },
+    {
+        "name": "Tales Nobre",
+        "link": "https://www.linkedin.com/in/talesnobre/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/TalesNobre.jpg"
+    }
+]

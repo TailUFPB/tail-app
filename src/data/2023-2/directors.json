@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Jonas Gabriel",
+        "link": "https://www.linkedin.com/in/jonas-gabriel-araujo/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JonasGabriel.jpg"
+    },
+    {
+        "name": "Victor Brasil",
+        "link": "https://www.linkedin.com/in/victorbrasilsil/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/VictorBrasil.jpg"
+    },
+    {
+        "name": "Igor Simões",
+        "link": "https://www.linkedin.com/in/igorssimoes/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/IgorSimoes.jpg"
+    },
+    {
+        "name": "Caio Chacon",
+        "link": "https://www.linkedin.com/in/victorbrasilsil/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/CaioChacon.jpg"
+    },
+    {
+        "name": "Joaquim Breno",
+        "link": "https://www.linkedin.com/in/joaquimbreno/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JoaquimBreno.jpg"
+    },
+    {
+        "name": "Kaiky Maia",
+        "link": "https://www.linkedin.com/in/franky03/?locale=pt",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/KaikyMaia.jpg"
+    },
+    {
+        "name": "Cândido Filho",
+        "link": "https://www.linkedin.com/in/candidoalfredocl/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/CandidoFilho.jpg"
+    },
+    {
+        "name": "Victoria Grisi",
+        "link": "https://www.linkedin.com/in/victoria-grisi/",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/VictoriaGrisi.jpeg"
+    }
+]
