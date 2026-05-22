@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Search, ArrowUpDown, SlidersHorizontal } from "lucide-react";
 import ProjectCard from "@/components/blog/ProjectCard";
+import ProjectDetailDialog from "@/components/blog/ProjectDetailDialog";
 import { ProjectFromCSV } from "@/common/lib/parse-csv";
 
 type ProjectsGridProps = {
@@ -31,6 +32,9 @@ export default function ProjectsGrid({
   const [filterStatus, setFilterStatus] =
     useState<FilterStatus>("all");
   const [showFilters, setShowFilters] = useState(false);
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectFromCSV | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
 
   const projectTypes = useMemo(() => {
     const types = new Set(projects.map((p) => p.tipo_proj));
@@ -98,6 +102,16 @@ export default function ProjectsGrid({
 
   return (
     <div className="max-w-[1080px] mx-auto px-4 space-y-6">
+      <ProjectDetailDialog
+        project={selectedProject}
+        open={detailOpen}
+        onOpenChange={(open) => {
+          setDetailOpen(open);
+          if (!open) {
+            setTimeout(() => setSelectedProject(null), 200);
+          }
+        }}
+      />
       <div className="flex flex-col gap-4">
         <div className="relative flex-1">
           <Search
@@ -255,6 +269,10 @@ export default function ProjectsGrid({
             <ProjectCard
               key={project.id_proj}
               project={project}
+              onSelect={(project) => {
+                setSelectedProject(project);
+                setDetailOpen(true);
+              }}
             />
           ))}
         </div>
