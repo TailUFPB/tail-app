@@ -3,7 +3,7 @@ import PostCard from "@/components/blog/PostCard";
 import Section from "@/components/comp/Section";
 import ProjectsGrid from "@/components/blog/ProjectsGrid";
 
-import HOMEPAGE from "@/data/homepage.json";
+import HOMEPAGE from "@/data/web/homepage.json";
 import PROJECTS from "@/data/featured-projects.json";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { parseCSV } from "@/common/lib/parse-csv";

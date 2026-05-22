@@ -16,7 +16,7 @@ import StatsSection from "@/components/struct/StatsSection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import MainTitle from "@/components/comp/MainTitle";
 
-import HOMEPAGE from "@/data/homepage.json";
+import HOMEPAGE from "@/data/web/homepage.json";
 
 export default function Home() {
   return (
