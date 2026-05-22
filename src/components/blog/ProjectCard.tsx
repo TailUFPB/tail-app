@@ -2,39 +2,49 @@
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, CheckCircle2, Clock } from "lucide-react";
-import Image from "next/image";
 import { ProjectFromCSV } from "@/common/lib/parse-csv";
+import { hasProjectImage, OPAQUE_BG } from "@/common/lib/project-image";
+import ProjectImage from "@/components/blog/ProjectImage";
 
 type ProjectCardProps = {
   project: ProjectFromCSV;
+  onSelect?: (project: ProjectFromCSV) => void;
 };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const hasValidLink =
     project.link_proj &&
     project.link_proj !== "a" &&
     project.link_proj.trim() !== "";
-  const hasValidImage =
-    project.imagem_proj_url && project.imagem_proj_url.trim() !== "";
+  const hasValidImage = hasProjectImage(project.imagem_proj_url);
 
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col h-full border-gray-800">
-      {/* Image Section */}
-      <div className="relative w-full aspect-video bg-gradient-to-br from-primary/10 to-primary/5 overflow-hidden">
-        {hasValidImage ? (
-          <Image
-            src={project.imagem_proj_url}
-            alt={project.nome_proj}
-            fill
-            className="object-cover"
-            unoptimized
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-            <div className="text-6xl opacity-20">🚀</div>
-          </div>
-        )}
+    <Card
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelect?.(project)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect?.(project);
+        }
+      }}
+      className="overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col h-full border-gray-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    >
+      {hasValidImage ? (
+        <ProjectImage
+          url={project.imagem_proj_url}
+          alt={project.nome_proj}
+          variant="card"
+        />
+      ) : (
+        <div
+          className="relative w-full aspect-video overflow-hidden flex items-center justify-center text-muted-foreground opacity-100"
+          style={{ backgroundColor: OPAQUE_BG }}
+        >
+          <div className="text-6xl opacity-20">🚀</div>
+        </div>
+      )}
 
         {/* Status Badge */}
         {/* <div className="absolute top-3 right-3">
@@ -53,7 +63,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </Badge>
           )}
         </div> */}
-      </div>
 
       <div className="p-5 flex flex-col flex-grow pb-2">
         <div className="flex items-center justify-between mb-3">
