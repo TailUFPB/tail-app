@@ -75,7 +75,7 @@ export default function Page() {
       <CycleTeamSection
         cycleData={cycleData}
         availableCycles={availableCycles}
-        defaultCycle="2025"
+        defaultCycle="2026-1"
       />
     </main>
   );
