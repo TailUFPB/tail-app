@@ -47,7 +47,7 @@ export function getProjectImageCandidates(
     driveViewUrl(fileId),
   ];
 
-  return [...new Set(candidates)];
+  return Array.from(new Set(candidates));
 }
 
 export function getProjectImageUrl(
