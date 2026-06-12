@@ -20,7 +20,15 @@
         "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/KaikyMaia.jpeg"
     },
     {
+        "name": "Felipe Duarte",
+        "picture": "/images/Felipe.png"
+    },
+    {
+        "name": "Nicholas Rodriguês",
+        "picture": "/images/Nicholas.png"
+    },
+    {
         "name": "Miguel Mochizuki",
-        "picture": "/images/Miiguel.png"
+        "picture": "/images/Miguel.png"
     }
 ]
