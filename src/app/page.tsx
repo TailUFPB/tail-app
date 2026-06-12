@@ -13,6 +13,7 @@ import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import StatsSection from "@/components/struct/StatsSection";
+import FellowsSection from "@/components/struct/FellowsSection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import MainTitle from "@/components/comp/MainTitle";
 
@@ -56,8 +57,9 @@ export default function Home() {
       <StatsSection />
       <AboutSection
         title="Excellence in Student Achievement"
-        description="Our members consistently excel in hackathons and competitions across the country. They regularly publish research papers and present at prestigious conferences. Among our community are five Fellows honored by Fundação Estudar, one of Brazil's most selective scholarship programs. We take great pride in our students' outstanding accomplishments."
+        description="Our members consistently excel in hackathons and competitions across the country. They regularly publish research papers and present at prestigious conferences. Among our community are six Fellows honored by Fundação Estudar, one of Brazil's most selective scholarship programs. We take great pride in our students' outstanding accomplishments."
       />
+      <FellowsSection />
       <TopicSection>
         <TopicCard
           icon={<Award size={24} />}
