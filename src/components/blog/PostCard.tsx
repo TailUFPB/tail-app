@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -25,11 +26,13 @@ const PostCard: React.FC<PostCardProps> = ({
     <Card className="bg-fg border-none overflow-hidden flex-1 h-full max-h-[500px]">
       <div className="flex flex-col h-full">
         {bannerUrl ? (
-          <div className="h-32 min-h-32 w-full overflow-hidden">
-            <img
+          <div className="relative h-32 min-h-32 w-full overflow-hidden">
+            <Image
               src={bannerUrl}
               alt="Post Banner"
-              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover"
             />
           </div>
         ) : (
@@ -49,13 +52,12 @@ const PostCard: React.FC<PostCardProps> = ({
           <div className="flex items-center space-x-2 w-full">
             <div className="flex items-center w-full justify-between">
               <div className="flex items-center space-x-2">
-                <img
+                <Image
                   src={avatarUrl}
-                  width="32"
-                  height="32"
+                  width={32}
+                  height={32}
                   alt="Avatar"
-                  className="rounded-full"
-                  style={{ aspectRatio: "1/1", objectFit: "cover" }}
+                  className="rounded-full aspect-square object-cover"
                 />
                 <div className="text-sm font-medium leading-none">
                   {author}
