@@ -9,13 +9,12 @@ export default function FellowsSection() {
       contStyle="flex flex-col px-8 pb-12 w-full justify-center items-center gap-6"
     >
       <h3 className="text-lg">Estudar Fellows</h3>
-      <div className="flex justify-center flex-row gap-8 md:gap-12 flex-wrap">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 md:gap-x-10 md:gap-y-10 w-full max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto justify-items-center">
         {FELLOWS.map((fellow, index) => (
           <FellowCard
             key={index}
             name={fellow.name}
             picture={fellow.picture}
-            mock={fellow.mock}
           />
         ))}
       </div>

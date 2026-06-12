@@ -57,7 +57,7 @@ export default function Home() {
       <StatsSection />
       <AboutSection
         title="Excellence in Student Achievement"
-        description="Our members consistently excel in hackathons and competitions across the country. They regularly publish research papers and present at prestigious conferences. Among our community are six Fellows honored by Fundação Estudar, one of Brazil's most selective scholarship programs. We take great pride in our students' outstanding accomplishments."
+        description="Our members consistently excel in hackathons and competitions across the country. They regularly publish research papers and present at prestigious conferences. Among our community are eight Fellows honored by Fundação Estudar, one of Brazil's most selective scholarship programs. We take great pride in our students' outstanding accomplishments."
       />
       <FellowsSection />
       <TopicSection>
