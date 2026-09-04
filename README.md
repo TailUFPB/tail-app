@@ -1,6 +1,6 @@
 # Tail App
 
-A app for taiL.
+An app for taiL.
 
 ## Syncing team data
 
