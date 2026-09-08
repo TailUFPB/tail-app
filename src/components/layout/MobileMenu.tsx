@@ -1,6 +1,6 @@
 import React from "react";
 import HeaderLink from "@/components/comp/HeaderLink";
-import { Home, SquareGantt, Map, Binary, Users } from "lucide-react";
+import { Home, SquareGantt, Map, Binary } from "lucide-react";
 
 const MobileMenu = () => {
   return (
@@ -26,12 +26,6 @@ const MobileMenu = () => {
         <HeaderLink href="/map">
           <div>
             <Map className="h-6 w-6" />
-          </div>
-        </HeaderLink>
-
-        <HeaderLink href="/about">
-          <div>
-            <Users className="h-6 w-6" />
           </div>
         </HeaderLink>
       </header>
