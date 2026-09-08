@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/providers/LanguageProvider";
 
 type ProjectDetailDialogProps = {
   project: ProjectFromCSV | null;
@@ -28,6 +29,7 @@ export default function ProjectDetailDialog({
   open,
   onOpenChange,
 }: ProjectDetailDialogProps) {
+  const t = useT();
   const showLink = project ? hasValidLink(project.link_proj) : false;
   const showImage = project ? hasProjectImage(project.imagem_proj_url) : false;
 
@@ -60,7 +62,7 @@ export default function ProjectDetailDialog({
               {project.completo_proj ? (
                 <Badge className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-1">
                   <CheckCircle2 size={14} />
-                  Completed
+                  {t.projects.completed}
                 </Badge>
               ) : (
                 <Badge
@@ -68,7 +70,7 @@ export default function ProjectDetailDialog({
                   className="bg-amber-500 hover:bg-amber-600 text-white flex items-center gap-1"
                 >
                   <Clock size={14} />
-                  In Progress
+                  {t.projects.inProgress}
                 </Badge>
               )}
               <span className="text-sm text-muted-foreground ml-auto">
@@ -92,7 +94,7 @@ export default function ProjectDetailDialog({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2"
               >
-                View project
+                {t.projects.viewProject}
                 <ExternalLink size={16} />
               </a>
             </Button>

@@ -1,12 +1,14 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
-import { Instagram } from "lucide-react";
 import HeaderLink from "@/components/comp/HeaderLink";
-import { Button } from "@/components/ui/button";
-
-const INSTAGRAM_URL = "https://www.instagram.com/tailufpb/";
+import ToggleLang from "@/components/struct/ToggleLang";
+import { useT } from "@/providers/LanguageProvider";
 
 const Header = () => {
+  const t = useT();
+
   return (
     <div className="w-full bg-background">
       <div
@@ -32,32 +34,17 @@ const Header = () => {
             </div>
           </a>
           <div className="flex items-center self-center max-[500px]:hidden">
-            <div className="flex gap-2 mr-4">
-              <HeaderLink href="/">Home</HeaderLink>
+            <div className="flex gap-2">
+              <HeaderLink href="/">{t.nav.home}</HeaderLink>
 
-              <HeaderLink href="/about">About</HeaderLink>
+              <HeaderLink href="/about">{t.nav.about}</HeaderLink>
 
-              <HeaderLink href="/projects">Projects</HeaderLink>
+              <HeaderLink href="/projects">{t.nav.projects}</HeaderLink>
 
-              <HeaderLink href="/team">Team</HeaderLink>
+              <HeaderLink href="/team">{t.nav.team}</HeaderLink>
             </div>
           </div>
-          <div className="hidden sm:block">
-            <Button
-              variant="outline"
-              className="text-xs rounded text-primary border-primary hover:bg-primary-hover hover:text-secondary"
-              asChild
-            >
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram size={14} className="mr-1.5" />
-                Instagram
-              </a>
-            </Button>
-          </div>
+          <ToggleLang />
         </header>
       </div>
     </div>

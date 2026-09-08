@@ -14,6 +14,7 @@ import { Search, ArrowUpDown, SlidersHorizontal } from "lucide-react";
 import ProjectCard from "@/components/blog/ProjectCard";
 import ProjectDetailDialog from "@/components/blog/ProjectDetailDialog";
 import { ProjectFromCSV } from "@/common/lib/parse-csv";
+import { useT } from "@/providers/LanguageProvider";
 
 type ProjectsGridProps = {
   projects: ProjectFromCSV[];
@@ -26,6 +27,7 @@ type FilterStatus = "all" | "completed" | "in-progress";
 export default function ProjectsGrid({
   projects,
 }: ProjectsGridProps) {
+  const t = useT();
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("date-desc");
   const [filterType, setFilterType] = useState<FilterType>("all");
@@ -120,7 +122,7 @@ export default function ProjectsGrid({
           />
           <Input
             type="text"
-            placeholder="Search projects by name or description..."
+            placeholder={t.projects.search}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10 pr-4 h-12"
@@ -134,7 +136,7 @@ export default function ProjectsGrid({
             className="flex items-center gap-2"
           >
             <SlidersHorizontal size={16} />
-            Filters
+            {t.projects.filters}
             {(filterType !== "all" || filterStatus !== "all") && (
               <span className="ml-1 bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs">
                 {(filterType !== "all" ? 1 : 0) +
@@ -148,7 +150,7 @@ export default function ProjectsGrid({
             onClick={() => toggleSort("name")}
             className="flex items-center gap-2"
           >
-            Name
+            {t.projects.sortName}
             <ArrowUpDown size={16} />
             {sortBy.startsWith("name") && (
               <span className="text-xs">
@@ -162,7 +164,7 @@ export default function ProjectsGrid({
             onClick={() => toggleSort("type")}
             className="flex items-center gap-2"
           >
-            Type
+            {t.projects.sortType}
             <ArrowUpDown size={16} />
             {sortBy.startsWith("type") && (
               <span className="text-xs">
@@ -176,7 +178,7 @@ export default function ProjectsGrid({
             onClick={() => toggleSort("date")}
             className="flex items-center gap-2"
           >
-            Date
+            {t.projects.sortDate}
             <ArrowUpDown size={16} />
             {sortBy.startsWith("date") && (
               <span className="text-xs">
@@ -188,8 +190,8 @@ export default function ProjectsGrid({
           <div className="ml-auto text-sm text-muted-foreground">
             {filteredAndSortedProjects.length}{" "}
             {filteredAndSortedProjects.length === 1
-              ? "project"
-              : "projects"}
+              ? t.projects.countOne
+              : t.projects.countOther}
           </div>
         </div>
 
@@ -197,7 +199,7 @@ export default function ProjectsGrid({
           <div className="flex flex-wrap gap-3 p-4 border-none rounded-lg bg-muted/30">
             <div className="flex-1 min-w-[200px]">
               <label className="text-sm font-medium mb-2 block">
-                Project Type
+                {t.projects.projectType}
               </label>
               <Select
                 value={filterType}
@@ -206,10 +208,10 @@ export default function ProjectsGrid({
                 }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="All types" />
+                  <SelectValue placeholder={t.projects.allTypes} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All types</SelectItem>
+                  <SelectItem value="all">{t.projects.allTypes}</SelectItem>
                   {projectTypes.map((type) => (
                     <SelectItem
                       key={type}
@@ -224,7 +226,7 @@ export default function ProjectsGrid({
 
             <div className="flex-1 min-w-[200px]">
               <label className="text-sm font-medium mb-2 block">
-                Status
+                {t.projects.status}
               </label>
               <Select
                 value={filterStatus}
@@ -233,13 +235,13 @@ export default function ProjectsGrid({
                 }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="All statuses" />
+                  <SelectValue placeholder={t.projects.allStatuses} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All statuses</SelectItem>
-                  <SelectItem value="completed">Completed</SelectItem>
+                  <SelectItem value="all">{t.projects.allStatuses}</SelectItem>
+                  <SelectItem value="completed">{t.projects.completed}</SelectItem>
                   <SelectItem value="in-progress">
-                    In Progress
+                    {t.projects.inProgress}
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -255,7 +257,7 @@ export default function ProjectsGrid({
                   }}
                   className="text-sm"
                 >
-                  Clear filters
+                  {t.projects.clearFilters}
                 </Button>
               </div>
             )}
@@ -279,7 +281,7 @@ export default function ProjectsGrid({
       ) : (
         <div className="text-center py-12">
           <p className="text-muted-foreground text-lg">
-            No projects found with the applied filters.
+            {t.projects.empty}
           </p>
           {(searchTerm ||
             filterType !== "all" ||
@@ -293,7 +295,7 @@ export default function ProjectsGrid({
               }}
               className="mt-2"
             >
-              Clear all filters
+              {t.projects.clearAllFilters}
             </Button>
           )}
         </div>

@@ -1,8 +1,13 @@
+"use client";
+
 import Section from "@/components/comp/Section";
 import StatCard from "@/components/struct/StatCard";
 import STATS from "@/data/stats.json";
+import { useT } from "@/providers/LanguageProvider";
 
 export default function StatsSection() {
+  const t = useT();
+
   return (
     <Section
       secStyle="bg-bg"
@@ -13,7 +18,7 @@ export default function StatsSection() {
           {STATS.achievements.map((achievement, index) => (
             <StatCard
               key={index}
-              title={achievement.title}
+              title={t.stats.achievements[index] ?? achievement.title}
               variant="achievement"
             />
           ))}
@@ -26,7 +31,7 @@ export default function StatsSection() {
             <StatCard
               key={index}
               value={metric.value}
-              label={metric.label}
+              label={t.stats.metrics[index] ?? metric.label}
               variant="metric"
             />
           ))}
