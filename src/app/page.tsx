@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { LatestStories } from "@/components/head/LatestStories";
+export const dynamic = "force-dynamic";
 import {
   TrendingUp,
   Map,
@@ -28,6 +30,7 @@ export default function Home() {
       >
         <AbstractFig />
       </MainSection>
+      <LatestStories />
       <TopicSection>
         <TopicCard
           icon={<TrendingUp size={24} />}
