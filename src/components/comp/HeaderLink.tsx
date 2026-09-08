@@ -22,7 +22,7 @@ const mountStyle = (pathname: string, path: string) => {
     "focus:bg-bg-active focus:text-content dark:focus:bg-neutral-800 dark:text-content";
 
   const activeStyle =
-    pathname === path
+    (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)))
       ? "bg-bg-active text-content"
       : "bg-transparent text-neutral";
 
@@ -36,6 +36,7 @@ const HeaderLink: React.FC<IHeaderLink> = ({ children, href }) => {
     <Link
       className={mountStyle(pathname, href)}
       href={href}
+      aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
     >
       {children}
     </Link>

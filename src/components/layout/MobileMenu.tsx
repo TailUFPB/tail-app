@@ -1,42 +1,10 @@
-import React from "react";
-import HeaderLink from "@/components/comp/HeaderLink";
-import { Home, SquareGantt, Map, Binary, Users } from "lucide-react";
-
-const MobileMenu = () => {
-  return (
-    <div
-      className="container mx-auto mt-0 pt-2 border-none items-center self-center rounded-none w-full
-    min-[500px]:hidden
-    fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a] shadow-md
-    "
-    >
-      <header className="header flex pt-1 pb-3 shrink-0 items-center justify-between flex-wrap">
-        <HeaderLink href="/">
-          <div>
-            <Home className="h-6 w-6" />
-          </div>
-        </HeaderLink>
-
-        <HeaderLink href="/timeline">
-          <div>
-            <SquareGantt className="h-6 w-6" />
-          </div>
-        </HeaderLink>
-
-        <HeaderLink href="/map">
-          <div>
-            <Map className="h-6 w-6" />
-          </div>
-        </HeaderLink>
-
-        <HeaderLink href="/about">
-          <div>
-            <Users className="h-6 w-6" />
-          </div>
-        </HeaderLink>
-      </header>
-    </div>
-  );
-};
-
-export default MobileMenu;
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Home, FolderOpen, Users, BookOpen, Info } from "lucide-react";
+const links = [{ href: "/", label: "Home", icon: Home }, { href: "/about", label: "About", icon: Info }, { href: "/projects", label: "Projects", icon: FolderOpen }, { href: "/team", label: "Team", icon: Users }, { href: "/blog", label: "HEAD", icon: BookOpen }];
+export default function MobileMenu() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
+  return <nav className="tail-mobile-menu" aria-label="Mobile navigation">{links.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}><Icon size={19} /><span>{label}</span></Link>)}</nav>;
+}

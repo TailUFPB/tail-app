@@ -17,7 +17,7 @@ const Header = () => {
           className="header flex py-4 shrink-0 items-center justify-between flex-wrap
         lg:px-2 lg:h-16 lg:py-2"
         >
-          <a href=".">
+          <a href="/">
             <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
               <Image
                 src="/tail.png"
@@ -40,6 +40,8 @@ const Header = () => {
               <HeaderLink href="/projects">Projects</HeaderLink>
 
               <HeaderLink href="/team">Team</HeaderLink>
+
+              <HeaderLink href="/blog">HEAD <span className="head-nav-dot" /></HeaderLink>
             </div>
           </div>
           <div className="hidden sm:block">

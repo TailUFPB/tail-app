@@ -1,22 +1,5 @@
 import Image from "next/image";
-
-const Footer = () => {
-  return (
-    <footer className="flex justify-center items-center h-60 bg-custom-gradient">
-      <a
-        href=""
-        className="text-center block text-neutral-600 text-sm py-4"
-      >
-        <Image
-          src="/tail-logoname.png"
-          alt="Tailwind CSS Logo"
-          width={132}
-          height={132}
-          className="hover:scale-95 transition-all duration-300"
-        />
-      </a>
-    </footer>
-  );
-};
-
-export default Footer;
+import Link from "next/link";
+export default function Footer() {
+  return <footer className="tail-footer"><Link href="/" aria-label="TAIL home"><Image src="/tail-logoname.png" alt="TAIL" width={112} height={80} style={{ height: "auto" }} /></Link><p>Technology & Artificial Intelligence League<br />Universidade Federal da Paraíba</p><div><Link href="/blog">HEAD by TAIL</Link><Link href="/admin">Admin sign-in</Link></div></footer>;
+}
