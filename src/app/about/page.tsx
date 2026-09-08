@@ -1,3 +1,5 @@
+"use client";
+
 import { TrendingUp, Map, Server } from "lucide-react";
 
 import TopicSection from "@/components/struct/TopicSection";
@@ -5,38 +7,42 @@ import TopicCard from "@/components/struct/TopicCard";
 import HeroSection from "@/components/struct/HeroSection";
 import ImageTextSection from "@/components/struct/ImageTextSection";
 
-import HOMEPAGE from "@/data/web/homepage.json";
+import { useT } from "@/providers/LanguageProvider";
 import ABOUT from "@/data/web/about.json";
 
 export default function Page() {
+  const t = useT();
+
   return (
     <main className="w-full">
       <HeroSection
-        title={HOMEPAGE.aboutTail.title}
-        description={HOMEPAGE.aboutTail.description}
+        title={t.home.aboutTail.title}
+        description={t.home.aboutTail.description}
         backgroundStyle={"bg-meet-image brightness-[0.3]"}
         main
       ></HeroSection>
       <TopicSection>
         <TopicCard
           icon={<TrendingUp size={24} />}
-          topic="Artificial Intelligence"
+          topic={t.topics.ai}
         />
         <TopicCard
           icon={<Map size={24} />}
-          topic="Machine Learning"
+          topic={t.topics.ml}
         />
         <TopicCard
           icon={<Server size={24} />}
-          topic="Data Science"
+          topic={t.topics.ds}
         />
       </TopicSection>
 
       {ABOUT.sections.map((section, index) => (
         <ImageTextSection
           key={index}
-          title={section.title}
-          description={section.description}
+          title={t.about.sections[index]?.title ?? section.title}
+          description={
+            t.about.sections[index]?.description ?? section.description
+          }
           image={section.image}
           imageAlt={section.imageAlt}
           imagePosition={section.imagePosition as "left" | "right"}
@@ -45,10 +51,8 @@ export default function Page() {
       ))}
 
       <HeroSection
-        title={"Objective"}
-        description={
-          "Our aim is to promote an environment for exchanging knowledge in areas such as artificial intelligence, data science, calculus and statistics, as well as to promote and disseminate scientific studies, publications and courses."
-        }
+        title={t.about.objective.title}
+        description={t.about.objective.description}
         backgroundStyle={"bg-fg"}
       ></HeroSection>
     </main>

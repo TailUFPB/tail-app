@@ -1,9 +1,11 @@
+"use client";
+
 import Section from "@/components/comp/Section";
 import HeroSection from "@/components/struct/HeroSection";
 import WhoCard from "@/components/struct/WhoCard";
 import CycleTeamSection from "@/components/struct/CycleTeamSection";
 
-import TEAM_PAGE from "@/data/web/teampage.json";
+import { useT } from "@/providers/LanguageProvider";
 import TEACHERS from "@/data/teachers.json";
 import FOUNDERS from "@/data/founders.json";
 import PRESIDENCE_2026_1 from "@/data/2026-1/presidence.json";
@@ -14,6 +16,8 @@ import PRESIDENCE_2024_2 from "@/data/2024-2/presidence.json";
 import DIRECTORS_2024_2 from "@/data/2024-2/directors.json";
 
 export default function Page() {
+  const t = useT();
+
   const cycleData = {
     "2026-1": {
       presidence: PRESIDENCE_2026_1,
@@ -34,14 +38,14 @@ export default function Page() {
   return (
     <main className="w-full">
       <HeroSection
-        title={TEAM_PAGE.title}
-        description={TEAM_PAGE.description}
+        title={t.team.title}
+        description={t.team.description}
         backgroundStyle={"bg-tail-day-2025 brightness-[0.3]"}
         main
       ></HeroSection>
       <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
         <p>
-          <span>Professors:</span>
+          <span>{t.team.professors}</span>
         </p>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {TEACHERS.map((teacher, index) => (
@@ -59,7 +63,7 @@ export default function Page() {
         contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6"
       >
         <p>
-          <span>Founders:</span>
+          <span>{t.team.founders}</span>
         </p>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {FOUNDERS.map((founder, index) => (

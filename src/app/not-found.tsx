@@ -1,6 +1,11 @@
-import Section from "@/components/comp/Section";
+"use client";
 
-const notFound = () => {
+import Section from "@/components/comp/Section";
+import { useT } from "@/providers/LanguageProvider";
+
+const NotFound = () => {
+  const t = useT();
+
   return (
     <>
       <Section
@@ -9,7 +14,7 @@ const notFound = () => {
         flex-wrap lg:p-24 justify-between
         lg:flex-nowrap lg:items-center lg:gap-24"
       >
-        Página Não Encontrada!
+        {t.notFound}
       </Section>
       <Section
         secStyle="bg-bg"
@@ -21,4 +26,4 @@ const notFound = () => {
   );
 };
 
-export default notFound;
+export default NotFound;
