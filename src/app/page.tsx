@@ -45,7 +45,6 @@ export default function Home() {
       <AboutSection
         title={HOMEPAGE.aboutTail.title}
         description={HOMEPAGE.aboutTail.description}
-        navLink="/about"
       >
         <Image
           src="/tail.png"
