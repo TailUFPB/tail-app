@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useT } from "@/providers/LanguageProvider";
 
 type TeamMember = {
   name: string;
@@ -35,6 +36,7 @@ export default function CycleTeamSection({
   availableCycles,
   defaultCycle,
 }: CycleTeamSectionProps) {
+  const t = useT();
   const [selectedCycle, setSelectedCycle] = useState(
     defaultCycle || availableCycles[0],
   );
@@ -44,13 +46,13 @@ export default function CycleTeamSection({
   return (
     <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
       <div className="flex items-center gap-4 mb-4">
-        <label className="text-xs font-thin">Select Cycle:</label>
+        <label className="text-xs font-thin">{t.team.selectCycle}</label>
         <Select
           value={selectedCycle}
           onValueChange={setSelectedCycle}
         >
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select year" />
+            <SelectValue placeholder={t.team.selectYear} />
           </SelectTrigger>
           <SelectContent>
             {availableCycles.map((cycle) => (
@@ -67,7 +69,7 @@ export default function CycleTeamSection({
 
       {/* Presidence Section */}
       <p>
-        <span>Presidence:</span>
+        <span>{t.team.presidence}</span>
       </p>
       <div className="flex justify-center flex-row gap-12 flex-wrap">
         {currentData?.presidence.map((member, index) => (
@@ -81,7 +83,7 @@ export default function CycleTeamSection({
       </div>
 
       <p className="mt-8">
-        <span>Directors:</span>
+        <span>{t.team.directors}</span>
       </p>
       <div className="flex justify-center flex-row gap-12 max-w-[800px] flex-wrap">
         {currentData?.directors.map((member, index) => (

@@ -51,7 +51,7 @@ export default async function Blog() {
             <br />
             Built by students. Open to everyone.
           </p>
-          <a className="head-text-link" href="/about">
+          <a className="head-text-link" href="/team">
             Meet the league <ArrowDownRight size={16} />
           </a>
         </aside>

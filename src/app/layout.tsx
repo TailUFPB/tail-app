@@ -4,6 +4,7 @@ import "./globals.css";
 import "./head.css";
 
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { LanguageProvider } from "@/providers/LanguageProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileMenu from "@/components/layout/MobileMenu";
@@ -48,11 +49,13 @@ export default function RootLayout({
           defaultTheme="dark"
           // disableTransitionOnChange
         >
-          <Header />
-          {children}
-          <Footer />
+          <LanguageProvider>
+            <Header />
+            {children}
+            <Footer />
 
-          <MobileMenu />
+            <MobileMenu />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

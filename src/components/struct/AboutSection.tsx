@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Section from "@/components/comp/Section";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/providers/LanguageProvider";
 
 interface AboutSectionProps {
   title: string | React.ReactNode;
@@ -18,6 +21,8 @@ const AboutSection: React.FC<AboutSectionProps> = ({
   secStyle = "bg-fg",
   navLink = null,
 }) => {
+  const t = useT();
+
   return (
     <Section
       secStyle={secStyle}
@@ -34,7 +39,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({
               variant="outline"
               className="bg-fg text-neutral"
             >
-              Saiba mais
+              {t.common.learnMore}
             </Button>
           </Link>
         )}
