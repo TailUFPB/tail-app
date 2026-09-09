@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import HeaderLink from "@/components/comp/HeaderLink";
 import SocialLinks from "@/components/layout/SocialLinks";
 import ToggleLang from "@/components/struct/ToggleLang";
@@ -20,7 +21,7 @@ const Header = () => {
           className="header flex py-4 shrink-0 items-center justify-between flex-wrap
         lg:px-2 lg:h-16 lg:py-2"
         >
-          <a href="/">
+          <Link href="/">
             <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
               <Image
                 src="/tail.png"
@@ -33,7 +34,7 @@ const Header = () => {
                 <span className="text-2xl font-bold ml-0">TAIL</span>
               </h1>
             </div>
-          </a>
+          </Link>
           <div className="flex items-center self-center max-[500px]:hidden">
             <div className="flex gap-2">
               <HeaderLink href="/">{t.nav.home}</HeaderLink>
