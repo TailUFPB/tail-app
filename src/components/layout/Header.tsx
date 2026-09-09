@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import HeaderLink from "@/components/comp/HeaderLink";
-import SocialLinks from "@/components/layout/SocialLinks";
 import ToggleLang from "@/components/struct/ToggleLang";
 import { useT } from "@/providers/LanguageProvider";
 
@@ -46,12 +45,7 @@ const Header = () => {
               <HeaderLink href="/blog">HEAD <span className="head-nav-dot" /></HeaderLink>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <SocialLinks />
-            </div>
-            <ToggleLang />
-          </div>
+          <ToggleLang />
         </header>
       </div>
     </div>
