@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, FolderOpen, Users, BookOpen, Info } from "lucide-react";
-const links = [{ href: "/", label: "Home", icon: Home }, { href: "/about", label: "About", icon: Info }, { href: "/projects", label: "Projects", icon: FolderOpen }, { href: "/team", label: "Team", icon: Users }, { href: "/blog", label: "HEAD", icon: BookOpen }];
+import { Home, FolderOpen, Users, BookOpen } from "lucide-react";
+const links = [{ href: "/", label: "Home", icon: Home }, { href: "/projects", label: "Projects", icon: FolderOpen }, { href: "/team", label: "Team", icon: Users }, { href: "/blog", label: "HEAD", icon: BookOpen }];
 export default function MobileMenu() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;

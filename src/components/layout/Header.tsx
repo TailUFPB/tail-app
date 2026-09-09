@@ -35,8 +35,6 @@ const Header = () => {
             <div className="flex gap-2 mr-4">
               <HeaderLink href="/">Home</HeaderLink>
 
-              <HeaderLink href="/about">About</HeaderLink>
-
               <HeaderLink href="/projects">Projects</HeaderLink>
 
               <HeaderLink href="/team">Team</HeaderLink>
