@@ -43,14 +43,16 @@ export default async function Blog() {
           <Archive articles={articles} />
         </Suspense>
         <aside className="head-colophon">
-          <span className="head-wordmark">
-            HEAD<span>.</span> <small>by TAIL</small>
-          </span>
-          <p>
-            Curiosity is a team sport.
-            <br />
-            Built by students. Open to everyone.
-          </p>
+          <div>
+            <span className="head-wordmark">
+              HEAD<span>.</span> <small>by TAIL</small>
+            </span>
+            <p>
+              Curiosity is a team sport.
+              <br />
+              Built by students. Open to everyone.
+            </p>
+          </div>
           <a className="head-text-link" href="/team">
             Meet the league <ArrowDownRight size={16} />
           </a>

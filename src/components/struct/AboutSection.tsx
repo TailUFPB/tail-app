@@ -1,50 +1,37 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
 import Section from "@/components/comp/Section";
-import { Button } from "@/components/ui/button";
-import { useT } from "@/providers/LanguageProvider";
 
 interface AboutSectionProps {
-  title: string | React.ReactNode;
+  eyebrow: string;
+  title: string;
   description: string;
-  children?: React.ReactNode;
-  secStyle?: string;
-  navLink?: string;
+  below?: React.ReactNode;
 }
 
+/* Tela 5 — conquistas: título à esquerda, parágrafo à direita, fellows abaixo. */
 const AboutSection: React.FC<AboutSectionProps> = ({
+  eyebrow,
   title,
   description,
-  children = null,
-  secStyle = "bg-fg",
-  navLink = null,
+  below = null,
 }) => {
-  const t = useT();
-
   return (
-    <Section
-      secStyle={secStyle}
-      contStyle="flex px-16 py-8 lg:p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-16 justify-between
-        lg:flex-nowrap lg:items-center lg:gap-24"
-    >
-      <div className="lg:py-4">
-        <h3 className="text-lg mb-3">{title}</h3>
-        <p className="mb-2 text-neutral-400">{description}</p>
-        {navLink && (
-          <Link href={navLink}>
-            <Button
-              variant="outline"
-              className="bg-fg text-neutral"
-            >
-              {t.common.learnMore}
-            </Button>
-          </Link>
-        )}
+    <Section secStyle="bg-bg" contStyle="pt-[110px]">
+      <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--head-cyan)]">
+        {eyebrow}
+      </span>
+
+      <div className="grid grid-cols-1 items-start gap-12 pt-[38px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <h2 className="min-w-0 text-pretty text-[clamp(26px,2.9vw,38px)] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--head-text)]">
+          {title}
+          <span className="text-[var(--head-cyan)]">.</span>
+        </h2>
+        <p className="min-w-0 text-pretty text-[15px] leading-[1.85] text-[var(--head-muted)]">
+          {description}
+        </p>
       </div>
-      {children && <div>{children}</div>}
+
+      {below && <div className="mt-16">{below}</div>}
     </Section>
   );
 };

@@ -10,6 +10,7 @@ export function StoryCard({
   article: Article;
   featured?: boolean;
 }) {
+  const Title = featured ? "h2" : "h3";
   const audio = /"audio"/.test(article.markdown);
   const video = /"video(?:\s|\")/.test(article.markdown);
   return (
@@ -49,12 +50,12 @@ export function StoryCard({
           </span>
           {article.demo && <span className="head-demo-label">Sample</span>}
         </div>
-        <h2>
+        <Title>
           <Link href={`/blog/${article.slug}`}>
             {article.title}
             <ArrowUpRight aria-hidden="true" />
           </Link>
-        </h2>
+        </Title>
         <p>{article.summary}</p>
         <div className="head-story-meta">
           <span>{article.authors.join(" & ")}</span>
