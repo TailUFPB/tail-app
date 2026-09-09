@@ -12,7 +12,7 @@ npm run sync-data
 python3 scripts/sync_tail_data.py --dry-run
 ```
 
-App-only JSON files (`homepage.json`, `about.json`, etc.) live alongside those folders and are not removed by sync.
+App-only JSON files (`homepage.json`, etc.) live alongside those folders and are not removed by sync.
 
 ## HEAD by TAIL
 
