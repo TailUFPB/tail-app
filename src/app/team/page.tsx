@@ -32,7 +32,7 @@ export default function Page() {
   const availableCycles = ["2026-1", "2025", "2024-2"];
 
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full focus:outline-none">
       <HeroSection
         title={TEAM_PAGE.title}
         description={TEAM_PAGE.description}
@@ -40,9 +40,7 @@ export default function Page() {
         main
       ></HeroSection>
       <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
-        <p>
-          <span>Professors:</span>
-        </p>
+        <h2 className="text-lg">Professors</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {TEACHERS.map((teacher, index) => (
             <WhoCard
@@ -58,9 +56,7 @@ export default function Page() {
         secStyle="bg-fg"
         contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6"
       >
-        <p>
-          <span>Founders:</span>
-        </p>
+        <h2 className="text-lg">Founders</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {FOUNDERS.map((founder, index) => (
             <WhoCard

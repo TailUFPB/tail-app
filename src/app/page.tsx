@@ -21,7 +21,7 @@ import HOMEPAGE from "@/data/web/homepage.json";
 
 export default function Home() {
   return (
-    <main className="w-full flex flex-col">
+    <main id="main-content" tabIndex={-1} className="w-full flex flex-col focus:outline-none">
       <MainSection
         title={<MainTitle titles={HOMEPAGE.title} />}
         description={HOMEPAGE.description}
@@ -49,7 +49,7 @@ export default function Home() {
       >
         <Image
           src="/tail.png"
-          alt="Abstract"
+          alt=""
           width={700}
           height={700}
         />

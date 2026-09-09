@@ -47,7 +47,9 @@ export default function ProjectDetailDialog({
             className="relative w-full aspect-video overflow-hidden sm:rounded-t-lg flex items-center justify-center text-muted-foreground opacity-100"
             style={{ backgroundColor: OPAQUE_BG }}
           >
-            <div className="text-6xl opacity-20">🚀</div>
+            <div className="text-6xl opacity-20" aria-hidden="true">
+              🚀
+            </div>
           </div>
         )}
 
@@ -59,7 +61,7 @@ export default function ProjectDetailDialog({
               </Badge>
               {project.completo_proj ? (
                 <Badge className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-1">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Completed
                 </Badge>
               ) : (
@@ -67,7 +69,7 @@ export default function ProjectDetailDialog({
                   variant="secondary"
                   className="bg-amber-500 hover:bg-amber-600 text-white flex items-center gap-1"
                 >
-                  <Clock size={14} />
+                  <Clock size={14} aria-hidden="true" />
                   In Progress
                 </Badge>
               )}
@@ -93,7 +95,7 @@ export default function ProjectDetailDialog({
                 className="inline-flex items-center gap-2"
               >
                 View project
-                <ExternalLink size={16} />
+                <ExternalLink size={16} aria-hidden="true" />
               </a>
             </Button>
           )}

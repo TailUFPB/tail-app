@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Instagram } from "lucide-react";
 import HeaderLink from "@/components/comp/HeaderLink";
 import { Button } from "@/components/ui/button";
@@ -17,21 +18,26 @@ const Header = () => {
           className="header flex py-4 shrink-0 items-center justify-between flex-wrap
         lg:px-2 lg:h-16 lg:py-2"
         >
-          <a href=".">
-            <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
+          <Link
+            href="/"
+            aria-label="TAIL — página inicial"
+            className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          >
+            <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-200">
               <Image
                 src="/tail.png"
-                alt="Logo"
+                alt=""
                 width={60}
                 height={60}
-                className="hover:scale-90 transition-all duration-300"
+                className="hover:scale-90 transition-all duration-200"
               />
-              <h1 className="ml-0 text-medium">
-                <span className="text-2xl font-bold ml-0">TAIL</span>
-              </h1>
+              <span className="ml-0 text-2xl font-bold">TAIL</span>
             </div>
-          </a>
-          <div className="flex items-center self-center max-[500px]:hidden">
+          </Link>
+          <nav
+            aria-label="Navegação principal"
+            className="flex items-center self-center max-[500px]:hidden"
+          >
             <div className="flex gap-2 mr-4">
               <HeaderLink href="/">Home</HeaderLink>
 
@@ -41,7 +47,7 @@ const Header = () => {
 
               <HeaderLink href="/team">Team</HeaderLink>
             </div>
-          </div>
+          </nav>
           <div className="hidden sm:block">
             <Button
               variant="outline"
@@ -53,7 +59,7 @@ const Header = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Instagram size={14} className="mr-1.5" />
+                <Instagram size={14} className="mr-1.5" aria-hidden="true" />
                 Instagram
               </a>
             </Button>

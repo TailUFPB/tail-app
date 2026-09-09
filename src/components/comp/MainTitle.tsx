@@ -10,13 +10,13 @@ const MainTitle: React.FC<MainTitleProps> = ({ titles }) => {
       {titles.map((line, lineIndex) => (
         <React.Fragment key={lineIndex}>
           {line.includes("João Pessoa") ? (
-            <span className="hover:text-primary transition-colors duration-300">
+            <span className="hover:text-primary transition-colors duration-200">
               {line}
             </span>
           ) : (
             line.split(" ").map((word, wordIndex, wordsArray) => (
               <React.Fragment key={wordIndex}>
-                <span className="hover:text-primary transition-colors duration-300">
+                <span className="hover:text-primary transition-colors duration-200">
                   {word}
                 </span>
                 {wordIndex < wordsArray.length - 1 && " "}

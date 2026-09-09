@@ -31,11 +31,12 @@ export default async function Page() {
   const allProjects = parseCSV(csvContent);
 
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full focus:outline-none">
       <HeroSection
         title={HOMEPAGE.aboutTail.title}
         description={HOMEPAGE.aboutTail.description}
         backgroundStyle={"brightness-[0.3]"}
+        main
       >
         <BackgroundBeams className="z-[0]" />
       </HeroSection>

@@ -26,13 +26,13 @@ const AboutSection: React.FC<AboutSectionProps> = ({
         lg:flex-nowrap lg:items-center lg:gap-24"
     >
       <div className="lg:py-4">
-        <h3 className="text-lg mb-3">{title}</h3>
+        <h2 className="text-lg mb-3">{title}</h2>
         <p className="mb-2 text-neutral-400">{description}</p>
         {navLink && (
           <Link href={navLink}>
             <Button
               variant="outline"
-              className="bg-fg text-neutral"
+              className="bg-fg text-neutral-200"
             >
               Saiba mais
             </Button>

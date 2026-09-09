@@ -44,12 +44,20 @@ export default function CycleTeamSection({
   return (
     <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
       <div className="flex items-center gap-4 mb-4">
-        <label className="text-xs font-thin">Select Cycle:</label>
+        <label
+          id="cycle-select-label"
+          className="text-xs font-normal"
+        >
+          Select Cycle:
+        </label>
         <Select
           value={selectedCycle}
           onValueChange={setSelectedCycle}
         >
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger
+            aria-labelledby="cycle-select-label"
+            className="w-[180px]"
+          >
             <SelectValue placeholder="Select year" />
           </SelectTrigger>
           <SelectContent>
@@ -65,10 +73,7 @@ export default function CycleTeamSection({
         </Select>
       </div>
 
-      {/* Presidence Section */}
-      <p>
-        <span>Presidence:</span>
-      </p>
+      <h2 className="text-lg">Presidence</h2>
       <div className="flex justify-center flex-row gap-12 flex-wrap">
         {currentData?.presidence.map((member, index) => (
           <WhoCard
@@ -80,9 +85,7 @@ export default function CycleTeamSection({
         ))}
       </div>
 
-      <p className="mt-8">
-        <span>Directors:</span>
-      </p>
+      <h2 className="text-lg mt-8">Directors</h2>
       <div className="flex justify-center flex-row gap-12 max-w-[800px] flex-wrap">
         {currentData?.directors.map((member, index) => (
           <WhoCard

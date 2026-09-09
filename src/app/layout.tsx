@@ -42,6 +42,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:rounded focus:bg-bg focus:px-4 focus:py-2 focus:text-white focus:shadow-glow"
+        >
+          Pular para o conteúdo
+        </a>
         <ThemeProvider
           // attribute="class"
           defaultTheme="dark"

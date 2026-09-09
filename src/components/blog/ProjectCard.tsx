@@ -22,6 +22,8 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
     <Card
       role="button"
       tabIndex={0}
+      aria-haspopup="dialog"
+      aria-label={`Ver detalhes do projeto ${project.nome_proj}`}
       onClick={() => onSelect?.(project)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -29,7 +31,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
           onSelect?.(project);
         }
       }}
-      className="overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col h-full border-gray-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="overflow-hidden hover:shadow-lg transition-all duration-200 flex flex-col h-full border-gray-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       {hasValidImage ? (
         <ProjectImage
@@ -42,7 +44,9 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
           className="relative w-full aspect-video overflow-hidden flex items-center justify-center text-muted-foreground opacity-100"
           style={{ backgroundColor: OPAQUE_BG }}
         >
-          <div className="text-6xl opacity-20">🚀</div>
+          <div className="text-6xl opacity-20" aria-hidden="true">
+            🚀
+          </div>
         </div>
       )}
 

@@ -21,7 +21,7 @@ const MainSection: React.FC<MainSectionProps> = ({
       >
         <div className="px-8 lg:py-12 z-10">
           {title}
-          <p className="mb-4 text-neutral-500 z-10">{description}</p>
+          <p className="mb-4 text-neutral-400 z-10">{description}</p>
         </div>
         <div className="hidden lg:block z-10">{children}</div>
         <BackgroundBeams className="z-[0]" />

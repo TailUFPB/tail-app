@@ -100,6 +100,13 @@ export default function ProjectsGrid({
     }
   };
 
+  const sortLabel = (field: "name" | "type" | "date", name: string) => {
+    if (!sortBy.startsWith(field)) return `Ordenar por ${name}`;
+    return `Ordenar por ${name}, ${
+      sortBy.endsWith("asc") ? "crescente" : "decrescente"
+    } (ativo)`;
+  };
+
   return (
     <div className="max-w-[1080px] mx-auto px-4 space-y-6">
       <ProjectDetailDialog
@@ -114,16 +121,21 @@ export default function ProjectsGrid({
       />
       <div className="flex flex-col gap-4">
         <div className="relative flex-1">
+          <label htmlFor="project-search" className="sr-only">
+            Buscar projetos por nome ou descrição
+          </label>
           <Search
+            aria-hidden="true"
             className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
             size={20}
           />
           <Input
+            id="project-search"
             type="text"
             placeholder="Search projects by name or description..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 pr-4 h-12"
+            className="pl-10 pr-4 h-12 text-base"
           />
         </div>
 
@@ -131,9 +143,11 @@ export default function ProjectsGrid({
           <Button
             variant="outline"
             onClick={() => setShowFilters(!showFilters)}
+            aria-expanded={showFilters}
+            aria-controls="project-filters"
             className="flex items-center gap-2"
           >
-            <SlidersHorizontal size={16} />
+            <SlidersHorizontal size={16} aria-hidden="true" />
             Filters
             {(filterType !== "all" || filterStatus !== "all") && (
               <span className="ml-1 bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs">
@@ -146,12 +160,14 @@ export default function ProjectsGrid({
           <Button
             variant="outline"
             onClick={() => toggleSort("name")}
+            aria-pressed={sortBy.startsWith("name")}
+            aria-label={sortLabel("name", "nome")}
             className="flex items-center gap-2"
           >
             Name
-            <ArrowUpDown size={16} />
+            <ArrowUpDown size={16} aria-hidden="true" />
             {sortBy.startsWith("name") && (
-              <span className="text-xs">
+              <span className="text-xs" aria-hidden="true">
                 {sortBy === "name-asc" ? "↑" : "↓"}
               </span>
             )}
@@ -160,12 +176,14 @@ export default function ProjectsGrid({
           <Button
             variant="outline"
             onClick={() => toggleSort("type")}
+            aria-pressed={sortBy.startsWith("type")}
+            aria-label={sortLabel("type", "tipo")}
             className="flex items-center gap-2"
           >
             Type
-            <ArrowUpDown size={16} />
+            <ArrowUpDown size={16} aria-hidden="true" />
             {sortBy.startsWith("type") && (
-              <span className="text-xs">
+              <span className="text-xs" aria-hidden="true">
                 {sortBy === "type-asc" ? "↑" : "↓"}
               </span>
             )}
@@ -174,18 +192,24 @@ export default function ProjectsGrid({
           <Button
             variant="outline"
             onClick={() => toggleSort("date")}
+            aria-pressed={sortBy.startsWith("date")}
+            aria-label={sortLabel("date", "data")}
             className="flex items-center gap-2"
           >
             Date
-            <ArrowUpDown size={16} />
+            <ArrowUpDown size={16} aria-hidden="true" />
             {sortBy.startsWith("date") && (
-              <span className="text-xs">
+              <span className="text-xs" aria-hidden="true">
                 {sortBy === "date-asc" ? "↑" : "↓"}
               </span>
             )}
           </Button>
 
-          <div className="ml-auto text-sm text-muted-foreground">
+          <div
+            role="status"
+            aria-live="polite"
+            className="ml-auto text-sm text-muted-foreground"
+          >
             {filteredAndSortedProjects.length}{" "}
             {filteredAndSortedProjects.length === 1
               ? "project"
@@ -194,9 +218,15 @@ export default function ProjectsGrid({
         </div>
 
         {showFilters && (
-          <div className="flex flex-wrap gap-3 p-4 border-none rounded-lg bg-muted/30">
+          <div
+            id="project-filters"
+            className="flex flex-wrap gap-3 p-4 border-none rounded-lg bg-muted/30"
+          >
             <div className="flex-1 min-w-[200px]">
-              <label className="text-sm font-medium mb-2 block">
+              <label
+                id="filter-type-label"
+                className="text-sm font-medium mb-2 block"
+              >
                 Project Type
               </label>
               <Select
@@ -205,7 +235,7 @@ export default function ProjectsGrid({
                   setFilterType(value as FilterType)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger aria-labelledby="filter-type-label">
                   <SelectValue placeholder="All types" />
                 </SelectTrigger>
                 <SelectContent>
@@ -223,7 +253,10 @@ export default function ProjectsGrid({
             </div>
 
             <div className="flex-1 min-w-[200px]">
-              <label className="text-sm font-medium mb-2 block">
+              <label
+                id="filter-status-label"
+                className="text-sm font-medium mb-2 block"
+              >
                 Status
               </label>
               <Select
@@ -232,7 +265,7 @@ export default function ProjectsGrid({
                   setFilterStatus(value as FilterStatus)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger aria-labelledby="filter-status-label">
                   <SelectValue placeholder="All statuses" />
                 </SelectTrigger>
                 <SelectContent>

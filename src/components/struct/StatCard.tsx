@@ -27,16 +27,16 @@ export default function StatCard({
   const getIcon = () => {
     if (variant === "metric") {
       if (label?.toLowerCase().includes("enrollment")) {
-        return <Users className="w-8 h-8" />;
+        return <Users className="w-8 h-8" aria-hidden="true" />;
       }
       if (label?.toLowerCase().includes("member")) {
-        return <Users className="w-8 h-8" />;
+        return <Users className="w-8 h-8" aria-hidden="true" />;
       }
       if (label?.toLowerCase().includes("project")) {
-        return <FolderGit2 className="w-8 h-8" />;
+        return <FolderGit2 className="w-8 h-8" aria-hidden="true" />;
       }
     }
-    return <Award className="w-8 h-8" />;
+    return <Award className="w-8 h-8" aria-hidden="true" />;
   };
 
   if (variant === "metric") {
@@ -46,10 +46,10 @@ export default function StatCard({
         className="p-6 flex flex-col items-center justify-center text-center h-full border-border hover:shadow-glow transition-all duration-300 border-none bg-fg"
       >
         <div className="mb-2">{getIcon()}</div>
-        <h3 className="text-3xl font-bold mb-2">
+        <p className="text-3xl font-bold mb-2">
           {count}
           {suffix}
-        </h3>
+        </p>
         <p className="text-sm text-muted-foreground uppercase tracking-wide">
           {label}
         </p>
@@ -60,9 +60,9 @@ export default function StatCard({
   return (
     <Card className="p-6 flex flex-col items-center justify-center text-center h-full border-border hover:shadow-glow transition-all duration-300 border-none bg-fg">
       <div className="mb-1">
-        <h3 className="text-3xl font-bold">1st</h3>
+        <p className="text-3xl font-bold">1st</p>
       </div>
-      <h3 className="text-md text-muted-foreground mb-2">{title}</h3>
+      <p className="text-md text-muted-foreground mb-2">{title}</p>
     </Card>
   );
 }

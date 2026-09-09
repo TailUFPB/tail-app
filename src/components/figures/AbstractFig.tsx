@@ -54,6 +54,8 @@ const AbstractFig: React.FC<FigProps> = ({
 
   return (
     <svg
+      aria-hidden="true"
+      focusable="false"
       width={width}
       height={height}
       viewBox="0 0 572 600"

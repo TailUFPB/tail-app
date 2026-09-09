@@ -42,6 +42,15 @@ export function useCountAnimation(
   useEffect(() => {
     if (!isVisible) return;
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setCount(end);
+      return;
+    }
+
     const startTime = Date.now();
     const endTime = startTime + duration;
 

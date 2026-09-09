@@ -10,7 +10,7 @@ import ABOUT from "@/data/web/about.json";
 
 export default function Page() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full focus:outline-none">
       <HeroSection
         title={HOMEPAGE.aboutTail.title}
         description={HOMEPAGE.aboutTail.description}

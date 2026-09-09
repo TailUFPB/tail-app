@@ -11,6 +11,8 @@ const CircleFig: React.FC<CircleFigProps> = ({
 }) => {
   return (
     <svg
+      aria-hidden="true"
+      focusable="false"
       width={width}
       height={height}
       viewBox="0 0 77 72"
