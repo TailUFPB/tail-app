@@ -1,10 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { Instagram } from "lucide-react";
 import HeaderLink from "@/components/comp/HeaderLink";
-import { Button } from "@/components/ui/button";
-
-const INSTAGRAM_URL = "https://www.instagram.com/tailufpb/";
+import SocialLinks from "@/components/layout/SocialLinks";
 
 const Header = () => {
   return (
@@ -43,20 +40,7 @@ const Header = () => {
             </div>
           </div>
           <div className="hidden sm:block">
-            <Button
-              variant="outline"
-              className="text-xs rounded text-primary border-primary hover:bg-primary-hover hover:text-secondary"
-              asChild
-            >
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram size={14} className="mr-1.5" />
-                Instagram
-              </a>
-            </Button>
+            <SocialLinks />
           </div>
         </header>
       </div>
