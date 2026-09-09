@@ -1,9 +1,15 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import HeaderLink from "@/components/comp/HeaderLink";
 import SocialLinks from "@/components/layout/SocialLinks";
+import ToggleLang from "@/components/struct/ToggleLang";
+import { useT } from "@/providers/LanguageProvider";
 
 const Header = () => {
+  const t = useT();
+
   return (
     <div className="w-full bg-background">
       <div
@@ -29,18 +35,21 @@ const Header = () => {
             </div>
           </a>
           <div className="flex items-center self-center max-[500px]:hidden">
-            <div className="flex gap-2 mr-4">
-              <HeaderLink href="/">Home</HeaderLink>
+            <div className="flex gap-2">
+              <HeaderLink href="/">{t.nav.home}</HeaderLink>
 
-              <HeaderLink href="/projects">Projects</HeaderLink>
+              <HeaderLink href="/projects">{t.nav.projects}</HeaderLink>
 
-              <HeaderLink href="/team">Team</HeaderLink>
+              <HeaderLink href="/team">{t.nav.team}</HeaderLink>
 
               <HeaderLink href="/blog">HEAD <span className="head-nav-dot" /></HeaderLink>
             </div>
           </div>
-          <div className="hidden sm:block">
-            <SocialLinks />
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <SocialLinks />
+            </div>
+            <ToggleLang />
           </div>
         </header>
       </div>
