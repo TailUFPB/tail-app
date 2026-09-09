@@ -1,118 +1,61 @@
-# HEAD by TAIL
+# HEAD by TAIL: product and editorial guide
 
-Status: Design decisions agreed during the user interview. This brief records the intended product; it does not describe implemented functionality.
+TAIL's public journal for projects, research, classes, and community stories. This guide describes the implementation; see [setup](head-setup.md) and [technical reference](head-architecture.md).
 
-## Purpose and audience
+## Reading
 
-HEAD by TAIL is TAIL's public publication for project stories, research explainers, classes, and community announcements. Its primary audience is prospective members and curious visitors outside TAIL. Articles should be accessible while allowing technical depth where appropriate.
+- **Find HEAD:** desktop/mobile navigation, footer, and three latest stories below the homepage hero.
+- **Browse `/blog`:** one featured story, newest-first archive, combined category/language/search filters, and Load more. Search covers title, summary, and body. Filters live in the URL; browser Back restores them. **All stories** opens the unfiltered archive.
+- **Read `/blog/[slug]`:** title, introduction, authors, dates, language, estimated reading time, optional cover, collapsible contents, inline media, copy-link sharing, and related stories.
+- **Identity:** existing Inter font, dark background, cyan accents, spacious reading column, responsive layout, and reduced-motion support. Interface text remains English.
+- Reading needs no account. Comments, reactions, subscriptions, and following are not included.
 
-Anyone can read published posts without an account. Only explicitly approved admins can create, edit, schedule, and publish posts. Organization membership alone never grants publishing access.
+## Writing
 
-## Identity and placement
+Open `/admin`, create a story, and fill in its title, introduction, category, language, and authors. Categories: **Projects, Research, Classes, Community**. Multiple authors use commas; official announcements can credit **TAIL**. Credits do not grant access. Cover image, cover description, and related project/class link are optional; a cover requires a description before publication.
 
-- Use **HEAD by TAIL** as the full publication name and **HEAD** as the navigation label.
-- Give HEAD a distinct editorial identity within the existing TAIL website: retain the dark background, cyan accents, and the existing Inter font, with larger headlines, generous spacing, and quiet reading layouts.
-- Add HEAD to desktop and mobile navigation.
-- Place **Latest from HEAD** directly below the homepage hero, showing the three most recent published posts and an **Explore HEAD** link.
-- Use `/blog` for the publication landing page, as discussed in the interview.
-- Keep the Projects catalog separate. Articles can link to related project entries.
+Write Markdown on the left and inspect the live preview on the right. Mobile uses **Write / Preview** tabs. The toolbar inserts headings, emphasis, lists, quotes, code, links, and media. Select text and press **Cmd+K / Ctrl+K** to insert a link. **Download Markdown** exports the title, introduction, and body; it does not bundle media or history.
 
-## Landing page and discovery
+## Publication lifecycle
 
-- Present one admin-selected featured story, followed by posts ordered newest first.
-- Provide category filters for **Projects**, **Research**, **Classes**, and **Community**.
-- Provide language filters and search across titles, summaries, and article text.
-- Allow search, category, and language filters to work together.
-- Show the featured story only in the unfiltered view.
-- Each preview shows a title, summary, credited author or authors, publication date, language label, and optional image.
-- Use **Load more** rather than infinite scrolling.
-- Preserve discovery filters when the reader returns from an article.
+| Action | Effect |
+| --- | --- |
+| Autosave | Saves a private draft after 1.2 seconds of inactivity; readers see the previous published edition. |
+| Preview | Shows the full article. The current saved draft must be previewed before first publication or scheduling. |
+| Publish / Update | Makes the draft public immediately; preserves the first publication date and published URL. Cancels any pending schedule. |
+| Schedule | Freezes a copy for a future time. Later draft edits do not change it; cancel and reschedule to replace it. |
+| Cancel schedule | Removes the pending copy; preserves the draft and existing public edition. |
+| Unpublish | Hides that language edition, cancels its schedule, and clears its featured flag. Keeps drafts and history. |
+| Restore revision | Replaces the private draft while preserving its language. Publish/Update explicitly to expose it. |
+| Feature | Selects the featured story from published content; shown only in the unfiltered archive. |
 
-## Article experience
+History displays the latest 100 snapshots. Concurrent edits stop with a conflict message: download your draft before reloading. Approved admins can maintain any story; no second-person publishing approval is required.
 
-- Every post has a title, a short introduction, and its own shareable page, including posts centered on a recording.
-- Use a focused reading column roughly 720px wide, with generous line spacing and an optional cover image. Images and video can extend beyond the text column.
-- Show authors, original publication date, category, estimated reading time, and language near the article header.
-- Provide a collapsible table of contents for long articles. Keep sidebars out of the reading flow.
-- Include author credits, related posts, and a relevant project or class link where applicable at the end of an article.
-- Provide copy-link sharing.
-- Do not include reader accounts, comments, reactions, or author following at launch.
+## English and Brazilian Portuguese
 
-## Language and attribution
+Use **Language versions** to add or open the other edition. Each story supports one `en` and one `pt` version, with independent URLs, drafts, revisions, previews, schedules, and publication states.
 
-- Keep the interface in English, matching the existing website.
-- Support posts in English and Portuguese. Authors choose the language for each post.
-- Show language labels on previews and articles. Translations are optional; automatic translation is not required.
-- Credit actual contributors, including multiple authors, independently of the admin who publishes the post.
-- Use **TAIL** as the author for official announcements.
-- Credited contributors do not need publishing access.
+Translation is manual. A new edition starts with blank title, introduction, body, and media descriptions; author credits, category, cover URL, and related URL are copied. Published/scheduled editions keep their language. Only published editions appear in the reader language switch and search-engine language links.
+
+The default feed shows each story once, preferring English. Language filters select that language; related stories prefer the current language. Linked editions can share uploaded media.
 
 ## Media
 
-- Support text, images, video, and audio within articles.
-- Support direct uploads and external embeds: image and audio uploads, externally hosted video, and direct video uploads when needed for research demonstrations.
-- Show upload progress, media previews, and clear file limits before upload.
-- Support captions, transcripts, and labeled audio samples for research comparisons.
-- Display playback controls inline. Never autoplay media.
-- Insert media markup at the cursor in the Markdown editor.
+Use **Insert media** to upload a file or enter an HTTPS URL/site-relative path. Images need descriptions; recordings should include labels and written descriptions or transcripts. Playback never autoplays. YouTube/Vimeo embeds are supported; arbitrary iframes and raw HTML are not.
 
-## Admin editor
+```md
+![Image description](https://example.com/image.jpg)
+[Recording](https://example.com/audio.mp3 "audio")
+[Video](https://example.com/video.mp4 "video")
+[Captioned video](https://example.com/video.mp4 "video /captions.vtt")
+[Hosted video](https://www.youtube.com/watch?v=VIDEO_ID "video")
+```
 
-The final editing choice is Markdown with a live preview. This replaces the earlier visual block editor proposal.
+| Upload | Formats | Limit |
+| --- | --- | --- |
+| Image | JPEG, PNG, WebP, GIF | 10 MiB |
+| Audio | MP3, WAV, OGG, FLAC, M4A | 50 MiB |
+| Video | MP4, WebM | 100 MiB |
+| Captions | WebVTT | 1 MiB |
 
-- On desktop, show editable Markdown on the left and a live article preview on the right.
-- On mobile, provide **Write** and **Preview** tabs.
-- Follow Markdown writing conventions.
-- Support `Cmd+K` on macOS and `Ctrl+K` on other platforms: selected text plus a URL produces `[selected text](url)`.
-- Provide a toolbar and media upload controls that insert markup at the cursor.
-- Keep editing controls in a separate admin area.
-- Autosave drafts and provide explicit **Publish** and **Update** actions.
-- Require a preview before first publication.
-
-## Publishing and editing
-
-- Approved admins can publish directly; no second-admin approval workflow is required at launch.
-- Allow admins to schedule posts, edit drafts and published posts, and unpublish posts.
-- For a published post, autosave edits privately. Readers continue to see the last published version until an admin clicks **Update**.
-- Preserve the article URL and original publication date through updates.
-- Show an updated date after published changes.
-- Keep revision history so previous versions can be recovered.
-
-## Access management
-
-- Use GitHub sign-in with explicitly owner-approved accounts. Do not provide public registration.
-- One designated owner manages the admin access list.
-- Place **Admin sign-in** in the footer, keeping the main navigation focused on public content.
-- Revoking admin access blocks editing and publishing but preserves posts and author credits.
-- Other admins can continue maintaining those posts.
-
-## Repository context
-
-The repository was cloned into the current workspace over HTTPS after SSH authentication failed. The inspected application uses Next.js 14, React, Tailwind CSS, Inter typography, a dark palette, and cyan accents. It has a Projects catalog but no publishing or login system was found during inspection.
-
-The existing mobile navigation contains links to `/timeline` and `/map`, for which no matching route files were found. When integrating HEAD, review mobile navigation against the actual public routes.
-
-## Remaining implementation decisions
-
-These details were not settled in the design interview and must not be treated as approved technology choices or configured resources:
-
-- The initial owner's GitHub account and the production sign-in configuration.
-- Content persistence, authentication implementation, media storage, deployment environment, and operating budget.
-- Concrete upload size, duration, and format limits, plus supported external embed providers.
-- Markdown syntax for video and audio and the rendering approach for safe embeds.
-- The scheduling mechanism and exact behavior for concurrent admin edits.
-- Initial real articles, images, recordings, and author information.
-
-## Acceptance checks for implementation
-
-- Readers can discover HEAD from desktop navigation, mobile navigation, and the homepage, then search, filter, and read without signing in.
-- Articles render Markdown and supported media responsively, without autoplay.
-- Admins can write Markdown beside a live preview, insert links with the keyboard shortcut, and save drafts.
-- Publishing, scheduling, updating, unpublishing, and restoring previous content versions preserve the agreed public and private states.
-- Unpublished edits never appear publicly before **Update**. Public discovery surfaces expose only published content.
-- A GitHub account without explicit admin access cannot create, change, publish, or upload content, even if it belongs to TAIL.
-- Revoking access preserves existing content and attribution while preventing further edits by the revoked account.
-
-## Linked language versions
-
-Posts support linked English and Brazilian Portuguese editions. Admins edit and publish each edition independently, including its title, summary, Markdown, and media descriptions. Readers switch between published editions. The main feed prefers English and shows each story once. Translation is manual.
+Files are checked by signature; SVG/HTML uploads are rejected. Duration is unrestricted; codec support depends on the browser. Uploaded media stays public while a published edition in its story group references it. For unrelated stories, upload separately. External media follows its host's access rules.

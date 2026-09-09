@@ -16,4 +16,8 @@ App-only JSON files (`homepage.json`, `about.json`, etc.) live alongside those f
 
 ## HEAD by TAIL
 
-The public publication lives at `/blog`. The editor playground at `/admin/playground` works without GitHub setup. See [HEAD setup and publishing guide](docs/head-setup.md) for local preview, organization access, media limits, and production storage requirements.
+Public journal at `/blog`; browser-only editor demo at `/admin/playground`.
+
+- [Features and editorial guide](docs/head-by-tail-brief.md): reading, writing, publishing, languages, and media.
+- [Setup and operations](docs/head-setup.md): local preview, GitHub access, configuration, backups, and deployment limits.
+- [Technical reference](docs/head-architecture.md): code map, data model, APIs, validation, and design sources.
