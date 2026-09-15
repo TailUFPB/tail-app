@@ -8,33 +8,20 @@ interface FellowCardProps {
 
 const FellowCard: React.FC<FellowCardProps> = ({ name, picture }) => {
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative group hover:scale-105 transition-transform duration-300">
-        <div className="rounded-full p-[2px] md:p-[2.5px] hover:shadow-glow bg-[conic-gradient(from_0deg,#F5C518_0deg_120deg,#4ECAE0_120deg_240deg,#6BC04A_240deg_360deg)]">
-          <div className="relative w-[51px] h-[51px] md:w-[90px] md:h-[90px] rounded-full overflow-hidden bg-fg">
-            <Image
-              src={picture}
-              alt={name}
-              fill
-              sizes="(max-width: 768px) 51px, 90px"
-              className="object-cover object-center"
-            />
-          </div>
-        </div>
-        <div className="absolute -bottom-0.5 -right-0.5 md:bottom-0 md:right-0 w-5 h-5 md:w-7 md:h-7 rounded-full overflow-hidden">
-          <Image
-            src="/estudar-logo.jpeg"
-            alt="Fundação Estudar"
-            width={28}
-            height={28}
-            className="h-full w-full object-cover"
-          />
-        </div>
+    <div className="group flex min-w-0 flex-col items-center gap-2.5">
+      <div className="relative aspect-square w-full overflow-hidden rounded-full bg-[#1c1e1f]">
+        <Image
+          src={picture}
+          alt={name}
+          fill
+          sizes="(max-width: 768px) 25vw, 120px"
+          className="object-cover object-center grayscale-[0.45] transition duration-300 ease-out group-hover:grayscale-0"
+        />
       </div>
 
-      <p className="mt-2 font-poppins text-[10px] md:text-xs text-center w-20 text-neutral-400">
+      <span className="text-center text-[11.5px] leading-[1.35] text-[var(--head-muted)] transition-colors duration-300 group-hover:text-[var(--head-text)]">
         {name}
-      </p>
+      </span>
     </div>
   );
 };
