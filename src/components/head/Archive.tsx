@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDown, Search, X } from "lucide-react";
 import {
@@ -9,6 +10,22 @@ import {
 } from "@/lib/head/types";
 import { StoryCard } from "./StoryCard";
 import { UnderlineFilter } from "./UnderlineFilter";
+
+/* Enquanto o jornal não publica, o grid abaixo do vazio diz o que vem aqui. */
+const UPCOMING = [
+  {
+    title: "Research",
+    note: "Papers and readings from the academic board, written out of TAIL and ARIA projects.",
+  },
+  {
+    title: "Projects",
+    note: "How each project was built, what worked, and what was dropped along the way.",
+  },
+  {
+    title: "Community",
+    note: "Classes, meetups, and the people who pass through the league each cycle.",
+  },
+];
 
 export function Archive({ articles }: { articles: Article[] }) {
   const router = useRouter();
@@ -140,19 +157,46 @@ export function Archive({ articles }: { articles: Article[] }) {
             )}
           </>
         ) : (
-          <div className="head-empty">
-            <span className="head-empty-mark">h.</span>
-            <h3>
-              {isFiltered
-                ? "No stories match. Yet."
-                : "Good things start with an idea."}
-            </h3>
-            <p>
-              {isFiltered
-                ? "Try a different search, category, or language."
-                : "Our next chapter is taking shape. Research, projects, and stories from TAIL will live here."}
-            </p>
-          </div>
+          <>
+            <div className="head-empty">
+              <span className="head-empty-mark">h.</span>
+              <h3>
+                {isFiltered
+                  ? "No stories match. Yet."
+                  : "Good things start with an idea."}
+              </h3>
+              <p>
+                {isFiltered
+                  ? "Try a different search, category, or language."
+                  : "Our next chapter is taking shape. Research, projects, and stories from TAIL will live here."}
+              </p>
+              {!isFiltered && (
+                <Link className="head-button" href="/projects">
+                  Meanwhile, see the projects →
+                </Link>
+              )}
+            </div>
+            {!isFiltered && (
+              <div className="mt-16 grid grid-cols-1 gap-[2px] bg-[#1c1e1f] md:grid-cols-3">
+                {UPCOMING.map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex flex-col gap-3 bg-fg px-[26px] pb-8 pt-7"
+                  >
+                    <span className="font-mono text-[9px] tracking-[0.14em] text-[var(--head-cyan)]">
+                      WHAT&rsquo;S COMING HERE
+                    </span>
+                    <p className="text-[19px] font-semibold tracking-[-0.04em] text-[var(--head-text)]">
+                      {item.title}
+                    </p>
+                    <p className="text-[12.5px] leading-[1.75] text-[var(--head-muted)]">
+                      {item.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
         )}
       </section>
     </>
