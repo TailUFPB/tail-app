@@ -5,7 +5,6 @@ export type Language = (typeof LANGUAGES)[number];
 const en = {
   nav: {
     home: "Home",
-    about: "About",
     projects: "Projects",
     team: "Team",
   },
@@ -53,24 +52,13 @@ const en = {
   fellows: {
     title: "Estudar Fellows",
   },
-  about: {
-    sections: [
-      {
-        title: "Our Mission",
-        description:
-          "At TAIL, we are committed to fostering a vibrant community of learners and innovators in the field of Artificial Intelligence. We believe in the power of collaboration and knowledge sharing to drive technological advancement and create meaningful impact in society.",
-      },
-      {
-        title: "Our Vision",
-        description:
-          "We envision a future where AI technology is accessible to everyone, and where students from all backgrounds can come together to learn, research, and innovate. Through our projects, workshops, and community events, we strive to build a strong foundation for the next generation of AI professionals.",
-      },
-    ],
-    objective: {
-      title: "Objective",
-      description:
-        "Our aim is to promote an environment for exchanging knowledge in areas such as artificial intelligence, data science, calculus and statistics, as well as to promote and disseminate scientific studies, publications and courses.",
-    },
+  footer: {
+    brand: "TAIL — Technology and Artificial Intelligence League",
+    tagline: "Research group at UFPB, João Pessoa — PB.",
+    site: "Site",
+    contact: "Contact",
+    admin: "Admin sign-in",
+    rights: "All rights reserved.",
   },
   team: {
     title: "Meet our team of doctors, masters and students.",
@@ -110,7 +98,6 @@ const en = {
 const pt: typeof en = {
   nav: {
     home: "Início",
-    about: "Sobre",
     projects: "Projetos",
     team: "Time",
   },
@@ -158,24 +145,13 @@ const pt: typeof en = {
   fellows: {
     title: "Fellows da Estudar",
   },
-  about: {
-    sections: [
-      {
-        title: "Nossa Missão",
-        description:
-          "Na TAIL, temos o compromisso de cultivar uma comunidade vibrante de aprendizes e inovadores na área de Inteligência Artificial. Acreditamos no poder da colaboração e da troca de conhecimento para impulsionar o avanço tecnológico e gerar impacto real na sociedade.",
-      },
-      {
-        title: "Nossa Visão",
-        description:
-          "Imaginamos um futuro em que a tecnologia de IA seja acessível a todos, e em que estudantes de todas as origens possam se reunir para aprender, pesquisar e inovar. Por meio dos nossos projetos, workshops e eventos, construímos uma base sólida para a próxima geração de profissionais de IA.",
-      },
-    ],
-    objective: {
-      title: "Objetivo",
-      description:
-        "Nosso objetivo é promover um ambiente de troca de conhecimento em áreas como inteligência artificial, ciência de dados, cálculo e estatística, além de promover e divulgar estudos científicos, publicações e cursos.",
-    },
+  footer: {
+    brand: "TAIL — Liga de Tecnologia e Inteligência Artificial",
+    tagline: "Grupo de pesquisa na UFPB, João Pessoa — PB.",
+    site: "Site",
+    contact: "Contato",
+    admin: "Entrar como admin",
+    rights: "Todos os direitos reservados.",
   },
   team: {
     title: "Conheça nosso time de doutores, mestres e estudantes.",

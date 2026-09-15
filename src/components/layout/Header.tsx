@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import HeaderLink from "@/components/comp/HeaderLink";
+import MainContainer from "@/components/comp/MainContainer";
 import ToggleLang from "@/components/struct/ToggleLang";
 import { useT } from "@/providers/LanguageProvider";
 
@@ -12,13 +13,9 @@ const Header = () => {
 
   return (
     <div className="w-full bg-background">
-      <div
-        className="container mx-auto mt-0 px-2 pt-0 pb-0 items-center self-center rounded-none w-auto
-        lg:max-w-[1080px] lg:rounded lg:px-0 lg:py-3"
-      >
+      <MainContainer>
         <header
-          className="header flex py-4 shrink-0 items-center justify-between flex-wrap
-        lg:px-2 lg:h-16 lg:py-2"
+          className="header flex shrink-0 flex-wrap items-center justify-between py-3 lg:py-4"
         >
           <Link href="/">
             <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
@@ -27,11 +24,11 @@ const Header = () => {
                 alt="Logo"
                 width={60}
                 height={60}
-                className="hover:scale-90 transition-all duration-300"
+                className="h-10 w-auto transition-all duration-300 hover:scale-90"
               />
-              <h1 className="ml-0 text-medium">
+              <span className="ml-0 text-medium">
                 <span className="text-2xl font-bold ml-0">TAIL</span>
-              </h1>
+              </span>
             </div>
           </Link>
           <div className="flex items-center self-center max-[500px]:hidden">
@@ -47,7 +44,7 @@ const Header = () => {
           </div>
           <ToggleLang />
         </header>
-      </div>
+      </MainContainer>
     </div>
   );
 };
