@@ -42,3 +42,6 @@ next-env.d.ts
 /playwright-report/
 .env
 .env.production
+
+# tooling artifacts
+/.impeccable/
