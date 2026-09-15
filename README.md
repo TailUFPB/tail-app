@@ -13,11 +13,3 @@ python3 scripts/sync_tail_data.py --dry-run
 ```
 
 App-only JSON files (`homepage.json`, etc.) live alongside those folders and are not removed by sync.
-
-## HEAD by TAIL
-
-Public journal at `/blog`; browser-only editor demo at `/admin/playground`.
-
-- [Features and editorial guide](docs/head-by-tail-brief.md): reading, writing, publishing, languages, and media.
-- [Setup and operations](docs/head-setup.md): local preview, GitHub access, configuration, backups, and deployment limits.
-- [Technical reference](docs/head-architecture.md): code map, data model, APIs, validation, and design sources.
