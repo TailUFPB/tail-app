@@ -7,10 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sync-data": "python3 scripts/sync_tail_data.py"
+    "sync-data": "python3 scripts/sync_tail_data.py",
+    "head:demo": "tsx scripts/seed-head.ts",
+    "test:head": "tsx --test tests/head.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
+    "@libsql/client": "^0.18.0",
+    "@radix-ui/react-accordion": "^1.2.20",
     "@radix-ui/react-alert-dialog": "^1.0.5",
     "@radix-ui/react-avatar": "^1.0.4",
     "@radix-ui/react-dialog": "^1.0.5",
@@ -24,18 +29,27 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "emailjs-com": "^3.2.0",
+    "file-type": "^22.0.2",
     "framer-motion": "^12.0.0",
+    "github-slugger": "^2.0.0",
     "lucide-react": "^0.344.0",
-    "next": "14.1.2",
-    "next-themes": "^0.2.1",
+    "mdast-util-to-string": "^4.0.0",
+    "next": "^15.5.25",
+    "next-auth": "^4.24.15",
     "react": "^18",
     "react-dom": "^18",
     "react-hook-form": "^7.51.0",
+    "react-markdown": "^10.1.0",
     "reactflow": "^11.10.4",
-    "sharp": "^0.33.2",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "sharp": "^0.35.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
     "ts-node": "^10.9.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0",
     "zod": "^3.22.4"
   },
   "devDependencies": {
@@ -44,9 +58,19 @@
     "@types/react-dom": "^18",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
-    "eslint-config-next": "14.1.2",
-    "postcss": "^8",
+    "eslint-config-next": "^15.5.25",
+    "postcss": "^8.5.28",
+    "prettier": "^3.9.6",
     "tailwindcss": "^3.3.0",
+    "tsx": "^4.23.13",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

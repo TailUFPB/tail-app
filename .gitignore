@@ -34,3 +34,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# HEAD content and credentials stay outside version control.
+/.head-data/
+/.head-test-data/
+/test-results/
+/playwright-report/
+.env
+.env.production
+
+# tooling artifacts
+/.impeccable/

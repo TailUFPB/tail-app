@@ -1,18 +1,38 @@
+"use client";
+
+import Image from "next/image";
 import Section from "@/components/comp/Section";
 import FellowCard from "@/components/struct/FellowCard";
 import FELLOWS from "@/data/fellows.json";
+import { useT } from "@/providers/LanguageProvider";
 
 export default function FellowsSection() {
+  const t = useT();
+
   return (
-    <Section
-      secStyle="bg-fg"
-      contStyle="flex flex-col px-8 pb-12 w-full justify-center items-center gap-6"
-    >
-      <h3 className="text-lg">Estudar Fellows</h3>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 md:gap-x-10 md:gap-y-10 w-full max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto justify-items-center">
-        {FELLOWS.map((fellow, index) => (
+    <Section secStyle="bg-fg" contStyle="px-8 pb-12">
+      <div className="flex items-center gap-3">
+        <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md">
+          <Image
+            src="/estudar-logo.jpeg"
+            alt="Fundação Estudar"
+            fill
+            sizes="28px"
+            className="object-cover"
+          />
+        </span>
+        <h3 className="text-[15px] font-semibold tracking-[-0.03em] text-[var(--head-text)]">
+          {t.fellows.title}
+        </h3>
+        <span className="font-mono text-[9px] tracking-[0.14em] text-[var(--head-muted)]">
+          {String(FELLOWS.length).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div className="mt-7 grid grid-cols-4 gap-[18px] md:grid-cols-8">
+        {FELLOWS.map((fellow) => (
           <FellowCard
-            key={index}
+            key={fellow.name}
             name={fellow.name}
             picture={fellow.picture}
           />

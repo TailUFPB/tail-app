@@ -35,6 +35,8 @@ const config = {
           active: "var(--background-active)",
         },
         fg: "var(--foreground)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
         primary: {
           DEFAULT: "var(--primary)",
           hover: "var(--primary-hover)",
@@ -67,6 +69,7 @@ const config = {
         neutral: {
           DEFAULT: "var(--neutral)",
         },
+        content: "var(--content)",
       },
       boxShadow: {
         glow: "0 0 5px #20c5fe50, 0 0 15px #20c5fe60, 0 0 10px #20c5fe50",
