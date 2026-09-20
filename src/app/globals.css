@@ -83,7 +83,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-bg;
+    @apply bg-bg text-content;
   }
 }
 
