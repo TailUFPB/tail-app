@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "./head.css";
 
-import { ThemeProvider } from "@/providers/ThemeProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -42,21 +41,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <body className={inter.className}>
-        <ThemeProvider
-          // attribute="class"
-          defaultTheme="dark"
-          // disableTransitionOnChange
-        >
-          <LanguageProvider>
-            <Header />
-            {children}
-            <Footer />
+        <LanguageProvider>
+          <Header />
+          {children}
+          <Footer />
 
-            <MobileMenu />
-          </LanguageProvider>
-        </ThemeProvider>
+          <MobileMenu />
+        </LanguageProvider>
       </body>
     </html>
   );
