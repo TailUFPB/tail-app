@@ -12,6 +12,10 @@ import PRESIDENCE_2025 from "@/data/2025/presidence.json";
 import DIRECTORS_2025 from "@/data/2025/directors.json";
 import PRESIDENCE_2024_2 from "@/data/2024-2/presidence.json";
 import DIRECTORS_2024_2 from "@/data/2024-2/directors.json";
+import PRESIDENCE_2023_2 from "@/data/2023-2/presidence.json";
+import DIRECTORS_2023_2 from "@/data/2023-2/directors.json";
+import PRESIDENCE_2023_1 from "@/data/2023-1/presidence.json";
+import DIRECTORS_2023_1 from "@/data/2023-1/directors.json";
 
 export default function Page() {
   const cycleData = {
@@ -27,9 +31,17 @@ export default function Page() {
       presidence: PRESIDENCE_2024_2,
       directors: DIRECTORS_2024_2,
     },
+    "2023-2": {
+      presidence: PRESIDENCE_2023_2,
+      directors: DIRECTORS_2023_2,
+    },
+    "2023-1": {
+      presidence: PRESIDENCE_2023_1,
+      directors: DIRECTORS_2023_1,
+    },
   };
 
-  const availableCycles = ["2026-1", "2025", "2024-2"];
+  const availableCycles = ["2026-1", "2025", "2024-2", "2023-2", "2023-1"];
 
   return (
     <main className="w-full">

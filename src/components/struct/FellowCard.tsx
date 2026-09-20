@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import AvatarImage from "@/components/struct/AvatarImage";
 
 interface FellowCardProps {
   name: string;
@@ -12,11 +13,10 @@ const FellowCard: React.FC<FellowCardProps> = ({ name, picture }) => {
       <div className="relative group hover:scale-105 transition-transform duration-300">
         <div className="rounded-full p-[2px] md:p-[2.5px] hover:shadow-glow bg-[conic-gradient(from_0deg,#F5C518_0deg_120deg,#4ECAE0_120deg_240deg,#6BC04A_240deg_360deg)]">
           <div className="relative w-[51px] h-[51px] md:w-[90px] md:h-[90px] rounded-full overflow-hidden bg-fg">
-            <Image
+            <AvatarImage
               src={picture}
               alt={name}
               fill
-              sizes="(max-width: 768px) 51px, 90px"
               className="object-cover object-center"
             />
           </div>

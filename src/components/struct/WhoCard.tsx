@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import AvatarImage from "@/components/struct/AvatarImage";
 
 interface WhoCardProps {
   name: string;
@@ -11,12 +11,12 @@ const WhoCard: React.FC<WhoCardProps> = ({ name, link, photo }) => {
   return (
     <div className="flex flex-col items-center">
       <div className="w-16 h-16 md:w-28 md:h-28 rounded-full border-2 overflow-hidden group border-primary hover:shadow-glow hover:scale-105 transition-transform duration-300">
-        <Image
+        <AvatarImage
           src={photo}
           alt={name}
           width={200}
           height={200}
-          className="rounded-full transition-transform duration-300"
+          className="h-full w-full rounded-full object-cover transition-transform duration-300"
         />
       </div>
 
