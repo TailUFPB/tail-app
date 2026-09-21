@@ -31,7 +31,7 @@ export function Archive({ articles }: { articles: Article[] }) {
   const router = useRouter();
   const params = useSearchParams();
   const query = params.get("q") || "";
-  const category = params.get("category") || "All stories";
+  const category = params.get("category") || "All posts";
   const language = params.get("language") || "all";
   const count = Math.max(6, Number(params.get("count")) || 6);
   const [search, setSearch] = useState(query);
@@ -40,7 +40,7 @@ export function Archive({ articles }: { articles: Article[] }) {
   const update = (values: Record<string, string>) => {
     const next = new URLSearchParams(params.toString());
     for (const [key, value] of Object.entries(values))
-      value && value !== "all" && value !== "All stories"
+      value && value !== "all" && value !== "All posts"
         ? next.set(key, value)
         : next.delete(key);
     if (!values.count) next.delete("count");
@@ -51,7 +51,7 @@ export function Archive({ articles }: { articles: Article[] }) {
   const filtered = selectArticleVersions(
     articles.filter(
       (article) =>
-        (category === "All stories" || article.category === category) &&
+        (category === "All posts" || article.category === category) &&
         (language === "all" || article.language === language) &&
         `${article.title} ${article.summary} ${article.markdown}`
           .toLocaleLowerCase()
@@ -59,7 +59,7 @@ export function Archive({ articles }: { articles: Article[] }) {
     ),
   );
   const isFiltered = Boolean(
-    query || category !== "All stories" || language !== "all",
+    query || category !== "All posts" || language !== "all",
   );
   const featured = isFiltered
     ? undefined
@@ -74,7 +74,7 @@ export function Archive({ articles }: { articles: Article[] }) {
       )}
       <section
         className="head-archive"
-        aria-label="Browse stories"
+        aria-label="Browse posts"
         aria-busy={pending}
       >
         <div className="head-section-heading">
@@ -85,12 +85,12 @@ export function Archive({ articles }: { articles: Article[] }) {
             </h2>
           </div>
           <span className="head-count" aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? "story" : "stories"}
+            {filtered.length} {filtered.length === 1 ? "post" : "posts"}
           </span>
         </div>
         <div className="head-discovery">
           <UnderlineFilter
-            options={["All stories", ...categories]}
+            options={["All posts", ...categories]}
             value={category}
             onChange={(value) => update({ category: value })}
             label="Filter by category"
@@ -105,8 +105,8 @@ export function Archive({ articles }: { articles: Article[] }) {
             >
               <Search size={17} aria-hidden="true" />
               <input
-                aria-label="Search stories"
-                placeholder="Search stories…"
+                aria-label="Search posts"
+                placeholder="Search posts…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
@@ -151,7 +151,7 @@ export function Archive({ articles }: { articles: Article[] }) {
                   disabled={pending}
                   onClick={() => update({ count: String(count + 6) })}
                 >
-                  Load more stories <ArrowDown size={16} />
+                  Load more posts <ArrowDown size={16} />
                 </button>
               </div>
             )}
@@ -162,13 +162,13 @@ export function Archive({ articles }: { articles: Article[] }) {
               <span className="head-empty-mark">h.</span>
               <h3>
                 {isFiltered
-                  ? "No stories match. Yet."
+                  ? "No posts match. Yet."
                   : "Good things start with an idea."}
               </h3>
               <p>
                 {isFiltered
                   ? "Try a different search, category, or language."
-                  : "Our next chapter is taking shape. Research, projects, and stories from TAIL will live here."}
+                  : "Our next chapter is taking shape. Research, projects, and posts from TAIL will live here."}
               </p>
               {!isFiltered && (
                 <Link className="head-button" href="/projects">

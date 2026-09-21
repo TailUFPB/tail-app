@@ -25,12 +25,12 @@ export function ArticleView({
     >
       {!preview && (
         <Link href="/blog" className="head-text-link head-back">
-          <ArrowLeft size={16} /> All stories
+          <ArrowLeft size={16} /> All posts
         </Link>
       )}
       {article.demo && (
         <div className="head-sample-note">
-          Sample story · Illustrative content for exploring HEAD.
+          Sample post · Illustrative content for exploring HEAD.
         </div>
       )}
       <header className="head-article-header">
@@ -54,7 +54,7 @@ export function ArticleView({
             ))}
           </nav>
         )}
-        <h1>{article.title || "Your story starts here."}</h1>
+        <h1>{article.title || "Your post starts here."}</h1>
         <p className="head-article-summary">
           {article.summary || "Add a short introduction to invite readers in."}
         </p>

@@ -351,7 +351,7 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
     await tx.rollback();
     if (String(error).includes("head_language_version"))
       throw new HeadError(
-        "This story already has a version in that language. Open its existing version.",
+        "This post already has a version in that language. Open its existing version.",
         409,
       );
     if (String(error).includes("UNIQUE constraint"))

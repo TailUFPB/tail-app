@@ -7,7 +7,7 @@ import { postStatus, dateLabel, type Post } from "@/lib/head/types";
 import { UnderlineFilter } from "./UnderlineFilter";
 export function Dashboard({ posts }: { posts: Post[] }) {
   const router = useRouter();
-  const [filter, setFilter] = useState("All stories");
+  const [filter, setFilter] = useState("All posts");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function request(url: string, method: string, body?: unknown) {
@@ -32,14 +32,14 @@ export function Dashboard({ posts }: { posts: Post[] }) {
     }
   }
   const visible = posts.filter(
-    (post) => filter === "All stories" || postStatus(post) === filter,
+    (post) => filter === "All posts" || postStatus(post) === filter,
   );
   return (
     <>
       <div className="head-admin-heading">
         <div>
           <span className="head-eyebrow">EDITORIAL WORKSPACE</span>
-          <h1>Your stories.</h1>
+          <h1>Your posts.</h1>
           <p>From a first thought to the next published chapter.</p>
         </div>
         <button
@@ -50,7 +50,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
             if (post) router.push(`/admin/posts/${post.id}`);
           }}
         >
-          <Plus size={16} /> New story
+          <Plus size={16} /> New post
         </button>
       </div>
       {error && (
@@ -60,7 +60,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
       )}
       <UnderlineFilter
         label="Filter posts by status"
-        options={["All stories", "Draft", "Published", "Scheduled"]}
+        options={["All posts", "Draft", "Published", "Scheduled"]}
         value={filter}
         onChange={setFilter}
       />
@@ -69,7 +69,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
           <table className="head-admin-table">
             <thead>
               <tr>
-                <th>Story</th>
+                <th>Post</th>
                 <th>Status</th>
                 <th className="head-hide-mobile">Last saved</th>
                 <th>
@@ -82,7 +82,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                 <tr key={post.id}>
                   <td>
                     <Link href={`/admin/posts/${post.id}`}>
-                      <strong>{post.draft.title || "Untitled story"}</strong>
+                      <strong>{post.draft.title || "Untitled post"}</strong>
                       <small>
                         {post.draft.category} ·{" "}
                         {post.draft.language.toUpperCase()}
@@ -151,10 +151,10 @@ export function Dashboard({ posts }: { posts: Post[] }) {
           <span className="head-empty-mark">h.</span>
           <h3>
             {posts.length
-              ? "No stories in this view."
-              : "Every story starts somewhere."}
+              ? "No posts in this view."
+              : "Every post starts somewhere."}
           </h3>
-          <p>Create a story, save a draft, and publish when you’re ready.</p>
+          <p>Create a post, save a draft, and publish when you’re ready.</p>
         </div>
       )}
     </>

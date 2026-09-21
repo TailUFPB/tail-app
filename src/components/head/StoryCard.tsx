@@ -42,7 +42,7 @@ export function StoryCard({
       <div className="head-story-copy">
         <div className="head-eyebrow">
           {featured && (
-            <span className="head-feature-label">Featured story</span>
+            <span className="head-feature-label">Featured post</span>
           )}
           <span>{article.category}</span>
           <span className="head-language">
@@ -67,7 +67,7 @@ export function StoryCard({
         </div>
         {featured && (
           <Link href={`/blog/${article.slug}`} className="head-text-link">
-            Read the story <ArrowUpRight size={17} />
+            Read the post <ArrowUpRight size={17} />
           </Link>
         )}
       </div>

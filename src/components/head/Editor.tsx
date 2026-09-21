@@ -516,7 +516,7 @@ export function Editor({
           <Link
             href={playground ? "/blog" : "/admin"}
             className="head-icon-button"
-            aria-label="Back to stories"
+            aria-label="Back to posts"
             onClick={(event) => {
               if (signature(content, slug) !== lastSaved.current) {
                 event.preventDefault();
@@ -530,7 +530,7 @@ export function Editor({
           >
             <ArrowLeft size={17} />
           </Link>
-          <h1>{playground ? "Try your next idea." : "Edit story"}</h1>
+          <h1>{playground ? "Try your next idea." : "Edit post"}</h1>
           <span className={`head-status ${postStatus(post).toLowerCase()}`}>
             {postStatus(post)}
           </span>
@@ -636,7 +636,7 @@ export function Editor({
           </p>
         )}
         <label className="sr-only" htmlFor="story-title">
-          Story title
+          Post title
         </label>
         <input
           id="story-title"
@@ -659,7 +659,7 @@ export function Editor({
         />
         <details className="head-editor-details">
           <summary>
-            <Settings2 size={15} /> Story details{" "}
+            <Settings2 size={15} /> Post details{" "}
             <span>
               · {content.category} · {content.language.toUpperCase()} ·{" "}
               {content.authors.join(", ")}
@@ -892,7 +892,7 @@ export function Editor({
               lang={content.language === "pt" ? "pt-BR" : "en"}
             >
               <h2 className="head-preview-title">
-                {content.title || "Your story starts here."}
+                {content.title || "Your post starts here."}
               </h2>
               <p className="head-preview-summary">{content.summary}</p>
               <Markdown content={deferredMarkdown} prefix="editor-" />
@@ -1145,7 +1145,7 @@ export function Editor({
         <EditorDialog
           open={modal === "history"}
           onClose={() => setModal(null)}
-          title="Every version has a story."
+          title="Every version has a post."
           description="Restore a previous version into your draft. Your public article stays unchanged until you click Update."
         >
           <div className="head-history-list">
@@ -1246,7 +1246,7 @@ export function Editor({
         <EditorDialog
           open={modal === "unpublish"}
           onClose={() => setModal(null)}
-          title="Take this story offline?"
+          title="Take this post offline?"
           description="Readers will no longer see this article. Your draft, author credits, and revision history remain available."
         >
           {dialogError && (

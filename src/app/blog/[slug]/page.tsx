@@ -12,9 +12,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = (await listArticles()).find((post) => post.slug === slug);
-  if (!article) return { title: "Story not found — HEAD by TAIL" };
+  if (!article) return { title: "Post not found - HEAD by TAIL" };
   return {
-    title: `${article.title} — HEAD by TAIL`,
+    title: `${article.title} - HEAD by TAIL`,
     description: article.summary,
     alternates: {
       canonical: `/blog/${article.slug}`,

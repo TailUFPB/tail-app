@@ -19,7 +19,7 @@ export function AdminShell({
             <span className="head-note">Editorial workspace</span>
           </div>
           <nav aria-label="Admin navigation">
-            <Link href="/admin">Stories</Link>
+            <Link href="/admin">Posts</Link>
             {actor.owner && <Link href="/admin/access">Access</Link>}
             <Link href="/blog">View publication ↗</Link>
             <SignOut />
