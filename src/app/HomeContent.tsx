@@ -60,6 +60,7 @@ export default function HomeContent({
           alt="Abstract"
           width={700}
           height={700}
+          className="w-40 h-auto lg:w-[700px]"
         />
       </AboutSection>
       <StatsSection />
