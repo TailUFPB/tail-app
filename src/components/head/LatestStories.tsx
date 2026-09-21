@@ -35,21 +35,6 @@ export async function LatestStories() {
           <p className="text-pretty text-[22px] leading-[1.45] tracking-[-0.035em] text-[var(--head-text)]">
             A new home for what we’re building, learning, and discovering.
           </p>
-          <div className="bg-fg px-7 py-[30px]">
-            <p className="font-mono text-[9px] tracking-[0.14em] text-[var(--head-muted)]">
-              THE JOURNAL HASN’T PUBLISHED YET
-            </p>
-            <p className="mt-3.5 text-[13px] leading-[1.8] text-[var(--head-muted)]">
-              Research, projects, classes, and the people behind them. When the
-              first story ships, it shows up here.
-            </p>
-            <Link
-              href="/blog"
-              className="head-text-link mt-3 !text-[var(--head-cyan)]"
-            >
-              Meet HEAD by TAIL <ArrowUpRight size={17} />
-            </Link>
-          </div>
         </div>
       )}
     </Section>
