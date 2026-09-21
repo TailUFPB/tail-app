@@ -5,7 +5,7 @@ import { listArticles } from "@/lib/head/store";
 import { Archive } from "@/components/head/Archive";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "HEAD by TAIL — Ideas, out loud.",
+  title: "HEAD by TAIL - Ideas, out loud.",
   description:
     "Research, projects, classes, and the people behind them. A publication by the Technology and Artificial Intelligence League at UFPB.",
 };
@@ -22,41 +22,21 @@ export default async function Blog() {
           </div>
           <div className="head-brand">
             <h1>
-              HEAD<span className="head-brand-period">.</span>
+              HEAD<span className="head-brand-period">.</span>{" "}
+              <small className="head-byline">by TAIL</small>
             </h1>
-            <div className="head-byline">
-              <span>by</span>
-              <strong>TAIL</strong>
-              <ArrowDownRight strokeWidth={1} aria-hidden="true" />
-            </div>
           </div>
-          <div className="head-masthead-bottom">
-            <p>Ideas, out loud.</p>
-            <span>
+          <div className="">
+            <p className="head-subtitle">
               What we’re building. What we’re learning.
               <br />
               And everything we discover along the way.
-            </span>
-          </div>
-        </header>
-        <Suspense fallback={<p className="head-loading">Loading stories…</p>}>
-          <Archive articles={articles} />
-        </Suspense>
-        <aside className="head-colophon">
-          <div>
-            <span className="head-wordmark">
-              HEAD<span>.</span> <small>by TAIL</small>
-            </span>
-            <p>
-              Curiosity is a team sport.
-              <br />
-              Built by students. Open to everyone.
             </p>
           </div>
-          <a className="head-text-link" href="/team">
-            Meet the league <ArrowDownRight size={16} />
-          </a>
-        </aside>
+        </header>
+        <Suspense fallback={<p className="head-loading">Loading posts…</p>}>
+          <Archive articles={articles} />
+        </Suspense>
       </div>
     </main>
   );

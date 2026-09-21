@@ -1,4 +1,4 @@
-/* HEAD by TAIL — editorial tokens. */
+/* HEAD by TAIL - editorial tokens. */
 .head-scope {
   --head-bg: #121212;
   --head-panel: #191a1b;
@@ -87,13 +87,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 0 14px;
-  border-bottom: 1px solid var(--head-line);
   gap: 10px;
 }
 .head-brand h1 {
-  font-size: clamp(88px, 19.5vw, 236px);
-  letter-spacing: -0.087em;
-  font-weight: 800;
+  font-size: clamp(48px, 10vw, 120px);
+  letter-spacing: -0.06em;
+  font-weight: 600;
   line-height: 1.04;
   margin-left: -0.06em;
 }
@@ -101,28 +100,16 @@
   color: var(--head-cyan);
 }
 .head-byline {
-  padding-top: 15px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-size: 19px;
-  line-height: 1.2;
-}
-.head-byline > span {
   font-family: inherit;
-  font-style: italic;
-  font-size: 22px;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--head-muted);
 }
-.head-byline strong {
-  font-weight: 600;
-  letter-spacing: -0.05em;
-}
-.head-byline svg {
-  width: 30px;
-  height: 30px;
-  color: var(--head-cyan);
-  margin-top: 9px;
+.head-subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--head-muted);
 }
 .head-masthead-bottom {
   display: flex;
