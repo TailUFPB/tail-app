@@ -46,7 +46,7 @@ async function main() {
       cover: "/images/work-meet.jpeg",
       coverAlt: "TAIL members working together around a table.",
       summary:
-        "Behind every project is a group of people sharing what they know — and figuring out the rest together.",
+        "Behind every project is a group of people sharing what they know - and figuring out the rest together.",
     },
     {
       title: "A good experiment starts with a better question.",

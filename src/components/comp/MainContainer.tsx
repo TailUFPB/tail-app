@@ -6,7 +6,7 @@ interface MainContainerProps {
 }
 
 /* Único dono do inset horizontal: 1160px, 24px -> 36px (>=768px).
-   Igual ao .head-container em app/head.css — manter os dois em sincronia. */
+   Igual ao .head-container em app/head.css - manter os dois em sincronia. */
 const MainContainer: React.FC<MainContainerProps> = ({
   children,
   className,

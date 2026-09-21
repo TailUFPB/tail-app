@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Editorial workspace — HEAD by TAIL",
+  title: "Editorial workspace - HEAD by TAIL",
   robots: { index: false, follow: false },
 };
 export const dynamic = "force-dynamic";

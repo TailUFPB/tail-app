@@ -53,8 +53,8 @@ const en = {
     title: "Estudar Fellows",
   },
   footer: {
-    brand: "TAIL — Technology and Artificial Intelligence League",
-    tagline: "Research group at UFPB, João Pessoa — PB.",
+    brand: "TAIL - Technology and Artificial Intelligence League",
+    tagline: "Research group at UFPB, João Pessoa - PB.",
     site: "Site",
     contact: "Contact",
     admin: "Admin sign-in",
@@ -146,8 +146,8 @@ const pt: typeof en = {
     title: "Fellows da Estudar",
   },
   footer: {
-    brand: "TAIL — Liga de Tecnologia e Inteligência Artificial",
-    tagline: "Grupo de pesquisa na UFPB, João Pessoa — PB.",
+    brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
+    tagline: "Grupo de pesquisa na UFPB, João Pessoa - PB.",
     site: "Site",
     contact: "Contato",
     admin: "Entrar como admin",
