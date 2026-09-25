@@ -39,9 +39,7 @@ export async function saveMedia(postId: string, bytes: Buffer, name: string) {
     /^WEBVTT(?:\s|$)/.test(bytes.toString("utf8", 0, 20));
   const mime = caption ? "text/vtt" : detected?.mime;
   if (!mime || (!caption && !allowed.has(mime)))
-    throw new HeadError(
-      "Unsupported file. Use JPG, PNG, WebP, GIF, MP3, WAV, OGG, FLAC, M4A, MP4, WebM, or WebVTT.",
-    );
+    throw new HeadError("unsupportedFile");
   const kind = caption
     ? "captions"
     : mime.startsWith("image/")
@@ -50,7 +48,7 @@ export async function saveMedia(postId: string, bytes: Buffer, name: string) {
         ? "audio"
         : "video";
   if (!bytes.length || bytes.length > mediaLimits[kind])
-    throw new HeadError(`This ${kind} exceeds its file limit.`, 413);
+    throw new HeadError("mediaTooLarge", 413, { kind });
   const id = randomUUID();
   await mkdir(mediaDirectory(), { recursive: true });
   const file = path.join(mediaDirectory(), id);
@@ -69,13 +67,13 @@ export async function saveMedia(postId: string, bytes: Buffer, name: string) {
   return { url: `/api/head/media/${id}`, mime, kind };
 }
 export async function getMedia(id: string) {
-  if (!/^[0-9a-f-]{36}$/.test(id)) throw new HeadError("Media not found.", 404);
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw new HeadError("mediaNotFound", 404);
   const row = (
     await (
       await database()
     ).execute({ sql: "SELECT * FROM head_media WHERE id = ?", args: [id] })
   ).rows[0];
-  if (!row) throw new HeadError("Media not found.", 404);
+  if (!row) throw new HeadError("mediaNotFound", 404);
   const post = await getPost(String(row.post_id));
   const url = `/api/head/media/${id}`;
   const versions = await (
@@ -99,7 +97,7 @@ export function byteRange(header: string | null, size: number) {
   if (!header) return null;
   const match = /^bytes=(\d*)-(\d*)$/.exec(header);
   if (!match || (!match[1] && !match[2]))
-    throw new HeadError("Invalid byte range.", 416);
+    throw new HeadError("invalidRange", 416);
   const start = match[1]
     ? Number(match[1])
     : Math.max(0, size - Number(match[2]));
@@ -112,6 +110,6 @@ export function byteRange(header: string | null, size: number) {
     start > end ||
     start >= size
   )
-    throw new HeadError("Invalid byte range.", 416);
+    throw new HeadError("invalidRange", 416);
   return { start, end };
 }

@@ -10,7 +10,9 @@ export function UnderlineFilter({
   onChange,
   label,
 }: {
-  options: string[];
+  // The value is what filtering runs on (and what the URL carries); the label
+  // is what the reader sees, so it can change with the language.
+  options: { value: string; label: string }[];
   value: string;
   onChange: (value: string) => void;
   label: string;
@@ -41,11 +43,11 @@ export function UnderlineFilter({
         {options.map((option) => (
           <button
             type="button"
-            key={option}
-            aria-pressed={value === option}
-            onClick={() => onChange(option)}
+            key={option.value}
+            aria-pressed={value === option.value}
+            onClick={() => onChange(option.value)}
           >
-            {option}
+            {option.label}
           </button>
         ))}
         <span

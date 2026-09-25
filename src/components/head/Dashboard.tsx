@@ -5,9 +5,16 @@ import { useState } from "react";
 import { Plus, Star, ArrowUpRight } from "lucide-react";
 import { postStatus, dateLabel, type Post } from "@/lib/head/types";
 import { UnderlineFilter } from "./UnderlineFilter";
+import { useLanguage } from "@/providers/LanguageProvider";
+import { statusLabel } from "@/common/i18n/labels";
+import { apiHeaders } from "@/lib/head/client";
+
+/* The filter values are the canonical statuses; only their labels translate. */
+const ALL = "All posts";
 export function Dashboard({ posts }: { posts: Post[] }) {
+  const { lang, t } = useLanguage();
   const router = useRouter();
-  const [filter, setFilter] = useState("All posts");
+  const [filter, setFilter] = useState(ALL);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function request(url: string, method: string, body?: unknown) {
@@ -16,7 +23,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
     try {
       const response = await fetch(url, {
         method,
-        headers: { "Content-Type": "application/json" },
+        headers: apiHeaders(lang),
         body: body ? JSON.stringify(body) : undefined,
       });
       const data = await response.json();
@@ -24,7 +31,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
       return data;
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "Could not save changes.",
+        error instanceof Error ? error.message : t.admin.dashboard.saveFailed,
       );
       return null;
     } finally {
@@ -32,15 +39,15 @@ export function Dashboard({ posts }: { posts: Post[] }) {
     }
   }
   const visible = posts.filter(
-    (post) => filter === "All posts" || postStatus(post) === filter,
+    (post) => filter === ALL || postStatus(post) === filter,
   );
   return (
     <>
       <div className="head-admin-heading">
         <div>
-          <span className="head-eyebrow">EDITORIAL WORKSPACE</span>
-          <h1>Your posts.</h1>
-          <p>From a first thought to the next published chapter.</p>
+          <span className="head-eyebrow">{t.admin.dashboard.eyebrow}</span>
+          <h1>{t.admin.dashboard.title}</h1>
+          <p>{t.admin.dashboard.subtitle}</p>
         </div>
         <button
           className="head-button"
@@ -50,7 +57,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
             if (post) router.push(`/admin/posts/${post.id}`);
           }}
         >
-          <Plus size={16} /> New post
+          <Plus size={16} /> {t.admin.dashboard.newPost}
         </button>
       </div>
       {error && (
@@ -59,8 +66,11 @@ export function Dashboard({ posts }: { posts: Post[] }) {
         </div>
       )}
       <UnderlineFilter
-        label="Filter posts by status"
-        options={["All posts", "Draft", "Published", "Scheduled"]}
+        label={t.admin.dashboard.filterLabel}
+        options={[ALL, "Draft", "Published", "Scheduled"].map((option) => ({
+          value: option,
+          label: option === ALL ? t.labels.allPosts : statusLabel(t, option),
+        }))}
         value={filter}
         onChange={setFilter}
       />
@@ -69,11 +79,15 @@ export function Dashboard({ posts }: { posts: Post[] }) {
           <table className="head-admin-table">
             <thead>
               <tr>
-                <th>Post</th>
-                <th>Status</th>
-                <th className="head-hide-mobile">Last saved</th>
+                <th>{t.admin.dashboard.columnPost}</th>
+                <th>{t.admin.dashboard.columnStatus}</th>
+                <th className="head-hide-mobile">
+                  {t.admin.dashboard.columnSaved}
+                </th>
                 <th>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">
+                    {t.admin.dashboard.columnActions}
+                  </span>
                 </th>
               </tr>
             </thead>
@@ -82,11 +96,15 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                 <tr key={post.id}>
                   <td>
                     <Link href={`/admin/posts/${post.id}`}>
-                      <strong>{post.draft.title || "Untitled post"}</strong>
+                      <strong>
+                        {post.draft.title || t.admin.dashboard.untitled}
+                      </strong>
                       <small>
                         {post.draft.category} ·{" "}
                         {post.draft.language.toUpperCase()}
-                        {post.draft.demo ? " · Sample" : ""}
+                        {post.draft.demo
+                          ? ` · ${t.admin.dashboard.sample}`
+                          : ""}
                       </small>
                     </Link>
                   </td>
@@ -94,16 +112,16 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                     <span
                       className={`head-status ${postStatus(post).toLowerCase()}`}
                     >
-                      {postStatus(post)}
+                      {statusLabel(t, postStatus(post))}
                     </span>
                     {post.live &&
                       JSON.stringify(post.live) !==
                         JSON.stringify(post.draft) && (
-                        <small>Unpublished edits</small>
+                        <small>{t.admin.dashboard.unpublishedEdits}</small>
                       )}
                   </td>
                   <td className="head-hide-mobile">
-                    {dateLabel(post.savedAt)}
+                    {dateLabel(post.savedAt, lang)}
                   </td>
                   <td>
                     <div className="head-table-actions">
@@ -111,11 +129,10 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                         <button
                           className="head-icon-button"
                           disabled={busy}
-                          aria-label={
-                            post.featured
-                              ? `Unfeature ${post.draft.title}`
-                              : `Feature ${post.draft.title}`
-                          }
+                          aria-label={(post.featured
+                            ? t.admin.dashboard.unfeature
+                            : t.admin.dashboard.feature
+                          ).replace("{title}", post.draft.title)}
                           onClick={async () => {
                             if (
                               await request(
@@ -137,7 +154,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                         className="head-text-link"
                         href={`/admin/posts/${post.id}`}
                       >
-                        Edit <ArrowUpRight size={15} />
+                        {t.admin.dashboard.edit} <ArrowUpRight size={15} />
                       </Link>
                     </div>
                   </td>
@@ -151,10 +168,10 @@ export function Dashboard({ posts }: { posts: Post[] }) {
           <span className="head-empty-mark">h.</span>
           <h3>
             {posts.length
-              ? "No posts in this view."
-              : "Every post starts somewhere."}
+              ? t.admin.dashboard.emptyFilteredTitle
+              : t.admin.dashboard.emptyTitle}
           </h3>
-          <p>Create a post, save a draft, and publish when you’re ready.</p>
+          <p>{t.admin.dashboard.emptyBody}</p>
         </div>
       )}
     </>

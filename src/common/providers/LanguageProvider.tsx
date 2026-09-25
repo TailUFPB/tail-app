@@ -7,9 +7,9 @@ import {
   type Dictionary,
   type Language,
 } from "@/common/i18n/dictionaries";
+import { DEFAULT_LANGUAGE, detectLanguage } from "@/common/i18n/detect";
 
 const STORAGE_KEY = "tail-lang";
-const DEFAULT_LANGUAGE: Language = "en";
 
 type LanguageContextValue = {
   lang: Language;
@@ -35,7 +35,9 @@ export function LanguageProvider({
 
   React.useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isLanguage(stored)) setLangState(stored);
+    setLangState(
+      isLanguage(stored) ? stored : detectLanguage(window.navigator.languages),
+    );
   }, []);
 
   React.useEffect(() => {

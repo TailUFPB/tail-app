@@ -5,6 +5,7 @@ import rehypeSlug from "rehype-slug";
 import { Headphones, Play } from "lucide-react";
 import { safeUrl } from "@/lib/head/types";
 import { embedUrl } from "@/lib/head/markdown";
+import { useT } from "@/providers/LanguageProvider";
 
 export function Markdown({
   content,
@@ -13,6 +14,7 @@ export function Markdown({
   content: string;
   prefix?: string;
 }) {
+  const t = useT();
   return (
     <div className="head-prose">
       <ReactMarkdown
@@ -47,7 +49,9 @@ export function Markdown({
                       preload="metadata"
                       src={href}
                       aria-label={
-                        typeof children === "string" ? children : "Audio sample"
+                        typeof children === "string"
+                          ? children
+                          : t.blog.media.audioFallback
                       }
                     />
                   ) : embed ? (
@@ -56,7 +60,7 @@ export function Markdown({
                       title={
                         typeof children === "string"
                           ? children
-                          : "Embedded video"
+                          : t.blog.media.videoFallback
                       }
                       loading="lazy"
                       allow="fullscreen; picture-in-picture"
@@ -70,7 +74,7 @@ export function Markdown({
                         <track
                           kind="captions"
                           src={captions}
-                          label="Captions"
+                          label={t.blog.media.captions}
                           default
                         />
                       )}

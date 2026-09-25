@@ -10,6 +10,7 @@
     "sync-data": "python3 scripts/sync_tail_data.py",
     "head:demo": "tsx scripts/seed-head.ts",
     "test:head": "tsx --test tests/head.test.ts",
+    "test:i18n": "tsx --test tests/i18n.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -52,7 +52,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           { action: "publish", version: post.version },
           "writer",
         ),
-        /Preview/,
+        /previewRequired/,
       );
       post = await mutatePost(
         post.id,
@@ -74,7 +74,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           { action: "publish", version: post.version },
           "writer",
         ),
-        /Preview/,
+        /previewRequired/,
       );
       post = await mutatePost(
         post.id,
@@ -125,7 +125,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           },
           "writer",
         ),
-        /original URL/,
+        /slugLocked/,
       );
     },
   );
@@ -148,7 +148,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           { action: "save", version: stale, content: initial },
           "other-admin",
         ),
-        /another session/,
+        /versionConflict/,
       );
       assert.equal((await getPost(post.id)).draft.title, "Current draft");
     },
@@ -264,7 +264,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           },
           "writer",
         ),
-        /already has a version/,
+        /languageVersionExists/,
       );
       portuguese = await mutatePost(
         portuguese.id,
@@ -287,7 +287,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           { action: "publish", version: portuguese.version },
           "writer",
         ),
-        /Preview/,
+        /previewRequired/,
       );
       english = await mutatePost(
         english.id,
@@ -352,7 +352,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
           },
           "writer",
         ),
-        /separate language version/,
+        /languageLocked/,
       );
       portuguese = await mutatePost(
         portuguese.id,
@@ -387,7 +387,7 @@ test("HEAD publishing lifecycle and private media", async (t) => {
   await t.test("file checks reject HTML disguised as an image", async () => {
     await assert.rejects(
       saveMedia(post.id, Buffer.from("<script>alert(1)</script>"), "image.jpg"),
-      /Unsupported file/,
+      /unsupportedFile/,
     );
   });
   await t.test(
@@ -452,7 +452,7 @@ test("mutations require same-origin requests and body limits apply without conte
           headers: { origin: "https://evil.test" },
         }),
       ),
-    /origin/,
+    /originNotAllowed/,
   );
   verifyOrigin(
     new Request("http://localhost:3000/api/head/posts", {
@@ -469,7 +469,7 @@ test("mutations require same-origin requests and body limits apply without conte
       new Request("http://localhost", { method: "POST", body: "123456" }),
       5,
     ),
-    /size limit/,
+    /tooLarge/,
   );
 });
 after(async () => {

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserPlus } from "lucide-react";
 import type { Admin } from "@/lib/head/types";
+import { useLanguage } from "@/providers/LanguageProvider";
+import { apiHeaders } from "@/lib/head/client";
 export function AccessManager({
   admins,
   organization,
@@ -10,6 +12,7 @@ export function AccessManager({
   admins: Admin[];
   organization: string;
 }) {
+  const { lang, t } = useLanguage();
   const router = useRouter();
   const [login, setLogin] = useState("");
   const [busy, setBusy] = useState(false);
@@ -22,22 +25,20 @@ export function AccessManager({
     try {
       const response = await fetch("/api/head/admins", {
         method,
-        headers: { "Content-Type": "application/json" },
+        headers: apiHeaders(lang),
         body: JSON.stringify(body),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
       setMessage(
-        method === "POST"
-          ? "Access granted. This account must be an active organization member to sign in."
-          : "Access removed. Posts and author credits remain unchanged.",
+        method === "POST" ? t.admin.access.granted : t.admin.access.removed,
       );
       setLogin("");
       router.refresh();
     } catch (error) {
       setFailed(true);
       setMessage(
-        error instanceof Error ? error.message : "Could not update access.",
+        error instanceof Error ? error.message : t.admin.access.failed,
       );
     } finally {
       setBusy(false);
@@ -47,11 +48,10 @@ export function AccessManager({
     <>
       <div className="head-admin-heading">
         <div>
-          <span className="head-eyebrow">ORGANIZATION OWNERS</span>
-          <h1>The editorial team.</h1>
+          <span className="head-eyebrow">{t.admin.access.eyebrow}</span>
+          <h1>{t.admin.access.title}</h1>
           <p>
-            {organization} owners manage HEAD. Other members need explicit
-            publishing access.
+            {t.admin.access.subtitle.replace("{organization}", organization)}
           </p>
         </div>
       </div>
@@ -63,18 +63,18 @@ export function AccessManager({
         }}
       >
         <label className="head-field">
-          <span>GitHub username</span>
+          <span>{t.admin.access.username}</span>
           <input
             className="head-input"
             required
             value={login}
             onChange={(event) => setLogin(event.target.value)}
-            placeholder="e.g. octocat"
+            placeholder={t.admin.access.usernamePlaceholder}
             autoComplete="off"
           />
         </label>
         <button className="head-button" disabled={busy}>
-          <UserPlus size={16} /> Grant access
+          <UserPlus size={16} /> {t.admin.access.grant}
         </button>
       </form>
       {message && (
@@ -89,10 +89,10 @@ export function AccessManager({
         <table className="head-admin-table">
           <thead>
             <tr>
-              <th>Admin</th>
-              <th>Granted by</th>
+              <th>{t.admin.access.columnAdmin}</th>
+              <th>{t.admin.access.columnGrantedBy}</th>
               <th>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t.admin.access.columnActions}</span>
               </th>
             </tr>
           </thead>
@@ -111,7 +111,7 @@ export function AccessManager({
                       void change("DELETE", { githubId: admin.githubId })
                     }
                   >
-                    Remove access
+                    {t.admin.access.remove}
                   </button>
                 </td>
               </tr>
@@ -119,11 +119,7 @@ export function AccessManager({
           </tbody>
         </table>
       </div>
-      {!admins.length && (
-        <p className="head-note">
-          No additional admins yet. Organization owners already have access.
-        </p>
-      )}
+      {!admins.length && <p className="head-note">{t.admin.access.none}</p>}
     </>
   );
 }

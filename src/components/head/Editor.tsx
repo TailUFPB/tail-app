@@ -38,11 +38,18 @@ import {
   type LanguageVersion,
 } from "@/lib/head/types";
 import { Markdown } from "./Markdown";
+import { useLanguage } from "@/providers/LanguageProvider";
+import { apiHeaders } from "@/lib/head/client";
+import { categoryLabel, statusLabel } from "@/common/i18n/labels";
+import type { Dictionary } from "@/common/i18n/dictionaries";
 import { ArticleView } from "./ArticleView";
 import { EditorDialog } from "./EditorDialog";
 
 type Modal =
   "link" | "media" | "preview" | "history" | "help" | "unpublish" | null;
+/* The save state is kept as a key, not as text, so it follows a language
+   change instead of freezing in the language it was set in. */
+type SaveState = keyof Dictionary["editor"]["saveState"];
 const signature = (content: Content, slug: string) =>
   JSON.stringify([content, slug]);
 const escapeLabel = (text: string) => text.replace(/[\[\]\\]/g, "\\$&");
@@ -58,6 +65,7 @@ export function Editor({
   playground?: boolean;
   versions?: LanguageVersion[];
 }) {
+  const { lang, t } = useLanguage();
   const playgroundStorageKey =
     initialPost.draft.language === "pt"
       ? "head-editor-playground-pt"
@@ -66,7 +74,7 @@ export function Editor({
   const [content, setContent] = useState(initialPost.draft);
   const [slug, setSlug] = useState(initialPost.slug);
   const [authors, setAuthors] = useState(initialPost.draft.authors.join(", "));
-  const [saved, setSaved] = useState("All changes saved");
+  const [saved, setSaved] = useState<SaveState>("saved");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState<Modal>(null);
@@ -101,23 +109,25 @@ export function Editor({
         lastSaved.current = signature(data, initialPost.slug);
       }
     } catch {
-      setError(
-        "Saved playground text could not be restored. The sample is shown instead.",
-      );
+      setError(t.editor.playgroundRestoreFailed);
     }
     ready.current = true;
-  }, [playground, initialPost.slug, playgroundStorageKey]);
+  }, [
+    playground,
+    initialPost.slug,
+    playgroundStorageKey,
+    t.editor.playgroundRestoreFailed,
+  ]);
 
   const save = useCallback((): Promise<Post> => {
     const snapshot = { ...current.current };
     const task = queue.current
       .catch(() => undefined)
       .then(async () => {
-        if (conflicted.current)
-          throw new Error("Resolve the conflicting edit before saving again.");
+        if (conflicted.current) throw new Error(t.editor.saveState.conflict);
         if (signature(snapshot.content, snapshot.slug) === lastSaved.current)
           return server.current;
-        setSaved("Saving…");
+        setSaved("saving");
         if (playground) {
           localStorage.setItem(
             playgroundStorageKey,
@@ -133,7 +143,7 @@ export function Editor({
         } else {
           const response = await fetch(`/api/head/posts/${initialPost.id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: apiHeaders(lang),
             body: JSON.stringify({
               action: "save",
               version: server.current.version,
@@ -154,27 +164,33 @@ export function Editor({
           signature(current.current.content, current.current.slug) ===
             lastSaved.current
             ? playground
-              ? "Saved in this browser"
-              : "All changes saved"
-            : "Unsaved changes",
+              ? "savedLocally"
+              : "saved"
+            : "unsaved",
         );
         setError("");
         return server.current;
       });
     queue.current = task;
     return task;
-  }, [initialPost.id, playground, playgroundStorageKey]);
+  }, [
+    initialPost.id,
+    playground,
+    playgroundStorageKey,
+    lang,
+    t.editor.saveState.conflict,
+  ]);
 
   useEffect(() => {
     if (!ready.current) return;
     if (signature(content, slug) === lastSaved.current) {
-      setSaved(playground ? "Saved in this browser" : "All changes saved");
+      setSaved(playground ? "savedLocally" : "saved");
       return;
     }
-    setSaved("Unsaved changes");
+    setSaved("unsaved");
     const timeout = setTimeout(() => {
       void save().catch((failure) => {
-        setSaved("Not saved");
+        setSaved("notSaved");
         setError(failure.message);
       });
     }, 1200);
@@ -226,13 +242,15 @@ export function Editor({
       };
     });
   }
-  function format(before: string, after = "", placeholder = "text") {
+  function format(before: string, after = "", placeholder?: string) {
     rememberSelection();
     const selected = content.markdown.slice(
       selection.current.start,
       selection.current.end,
     );
-    insert(`${before}${selected || placeholder}${after}`);
+    insert(
+      `${before}${selected || placeholder || t.editor.toolbar.placeholders.text}${after}`,
+    );
   }
   function openLink() {
     rememberSelection();
@@ -256,7 +274,7 @@ export function Editor({
     await queue.current.catch(() => undefined);
     const response = await fetch(`/api/head/posts/${initialPost.id}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: apiHeaders(lang),
       body: JSON.stringify({
         action,
         version: server.current.version,
@@ -283,9 +301,7 @@ export function Editor({
       setModal("preview");
     } catch (failure) {
       setError(
-        failure instanceof Error
-          ? failure.message
-          : "Preview could not be opened.",
+        failure instanceof Error ? failure.message : t.editor.failures.preview,
       );
     } finally {
       setBusy(false);
@@ -300,16 +316,10 @@ export function Editor({
         schedule ? { scheduledAt: new Date(schedule).toISOString() } : {},
       );
       setModal(null);
-      setSaved(
-        schedule
-          ? "Publication scheduled"
-          : post.live
-            ? "Article updated"
-            : "Article published",
-      );
+      setSaved(schedule ? "scheduled" : post.live ? "updated" : "published");
     } catch (failure) {
       setDialogError(
-        failure instanceof Error ? failure.message : "Could not publish.",
+        failure instanceof Error ? failure.message : t.editor.failures.publish,
       );
     } finally {
       setBusy(false);
@@ -322,6 +332,7 @@ export function Editor({
       await save();
       const response = await fetch(`/api/head/posts/${initialPost.id}`, {
         cache: "no-store",
+        headers: apiHeaders(lang, false),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
@@ -330,7 +341,7 @@ export function Editor({
       setModal("history");
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : "Could not load history.",
+        failure instanceof Error ? failure.message : t.editor.failures.history,
       );
     } finally {
       setBusy(false);
@@ -346,7 +357,9 @@ export function Editor({
           ? 1
           : 100;
     if (file.size > max * 1024 * 1024) {
-      setDialogError(`File exceeds the ${max} MB limit.`);
+      setDialogError(
+        t.editor.failures.uploadTooLarge.replace("{max}", String(max)),
+      );
       return;
     }
     setProgress(0);
@@ -357,21 +370,16 @@ export function Editor({
         (resolve, reject) => {
           const request = new XMLHttpRequest();
           request.open("POST", `/api/head/posts/${initialPost.id}/media`);
+          request.setRequestHeader("x-tail-lang", lang);
           request.timeout = 120000;
           request.upload.onprogress = (event) => {
             if (event.lengthComputable)
               setProgress(Math.round((event.loaded / event.total) * 100));
           };
           request.onerror = () =>
-            reject(
-              new Error("Upload failed. Check your connection and retry."),
-            );
+            reject(new Error(t.editor.failures.uploadConnection));
           request.ontimeout = () =>
-            reject(
-              new Error(
-                "Upload timed out. Try a smaller file or an external URL.",
-              ),
-            );
+            reject(new Error(t.editor.failures.uploadTimeout));
           request.onload = () => {
             try {
               const value = JSON.parse(request.responseText);
@@ -379,7 +387,7 @@ export function Editor({
                 ? resolve(value)
                 : reject(new Error(value.error));
             } catch {
-              reject(new Error("Upload failed. Please retry."));
+              reject(new Error(t.editor.failures.uploadRetry));
             }
           };
           const form = new FormData();
@@ -394,7 +402,7 @@ export function Editor({
       }
     } catch (failure) {
       setDialogError(
-        failure instanceof Error ? failure.message : "Upload failed.",
+        failure instanceof Error ? failure.message : t.editor.failures.upload,
       );
     } finally {
       setProgress(null);
@@ -402,9 +410,7 @@ export function Editor({
   }
   function insertMedia() {
     if (!url || !safeUrl(url) || !label.trim() || !safeUrl(captions)) {
-      setDialogError(
-        "Add an HTTPS media URL and a descriptive label. Caption URLs must also use HTTPS or a local path.",
-      );
+      setDialogError(t.editor.mediaDialog.invalid);
       return;
     }
     if (mediaKind === "cover") {
@@ -440,16 +446,16 @@ export function Editor({
       <div className="head-editor-container">
         {
           <div className="head-version-bar">
-            <span>Language versions</span>
+            <span>{t.editor.versions.label}</span>
             {(["en", "pt"] as const).map((language) => {
               const version = versions.find(
                 (item) => item.language === language,
               );
-              const name = language === "en" ? "English" : "Português (BR)";
+              const name = t.labels.languagesLong[language];
               if (version?.id === post.id)
                 return (
                   <span key={language} className="head-current-version">
-                    {name} · Editing
+                    {name} · {t.editor.versions.editing}
                   </span>
                 );
               return (
@@ -471,7 +477,7 @@ export function Editor({
                           `/api/head/posts/${post.id}/translations`,
                           {
                             method: "POST",
-                            headers: { "Content-Type": "application/json" },
+                            headers: apiHeaders(lang),
                             body: JSON.stringify({ language }),
                           },
                         );
@@ -484,31 +490,33 @@ export function Editor({
                       setError(
                         failure instanceof Error
                           ? failure.message
-                          : "Could not open language version.",
+                          : t.editor.versions.failed,
                       );
                       setBusy(false);
                     }
                   }}
                 >
                   {version
-                    ? `${name} · ${version.published ? "Published" : "Draft"}`
-                    : `+ Add ${name}`}
+                    ? `${name} · ${statusLabel(
+                        t,
+                        version.published ? "Published" : "Draft",
+                      )}`
+                    : t.editor.versions.add.replace("{language}", name)}
                 </button>
               );
             })}
             <small>
               {playground
-                ? "Each language saves separately in this browser."
-                : "Each version publishes independently."}
+                ? t.editor.versions.playgroundNote
+                : t.editor.versions.note}
             </small>
           </div>
         }
         {playground && (
           <div className="head-message">
-            Editor playground · Changes stay in this browser. Nothing here
-            publishes to HEAD.{" "}
+            {t.editor.playgroundBanner}{" "}
             <Link href="/admin/sign-in" className="underline">
-              Sign in to publish.
+              {t.editor.playgroundSignIn}
             </Link>
           </div>
         )}
@@ -516,7 +524,7 @@ export function Editor({
           <Link
             href={playground ? "/blog" : "/admin"}
             className="head-icon-button"
-            aria-label="Back to posts"
+            aria-label={t.editor.back}
             onClick={(event) => {
               if (signature(content, slug) !== lastSaved.current) {
                 event.preventDefault();
@@ -530,18 +538,18 @@ export function Editor({
           >
             <ArrowLeft size={17} />
           </Link>
-          <h1>{playground ? "Try your next idea." : "Edit post"}</h1>
+          <h1>{playground ? t.editor.titlePlayground : t.editor.titleEdit}</h1>
           <span className={`head-status ${postStatus(post).toLowerCase()}`}>
-            {postStatus(post)}
+            {statusLabel(t, postStatus(post))}
           </span>
           <span className="head-save-state" role="status">
-            {saved}
+            {t.editor.saveState[saved]}
           </span>
           <div className="head-editor-actions">
             <button
               className="head-icon-button"
-              title="Markdown guide"
-              aria-label="Markdown guide"
+              title={t.editor.markdownGuide}
+              aria-label={t.editor.markdownGuide}
               onClick={() => setModal("help")}
             >
               <HelpCircle size={17} />
@@ -549,7 +557,7 @@ export function Editor({
             {!playground && (
               <button
                 className="head-icon-button"
-                aria-label="Revision history"
+                aria-label={t.editor.revisionHistory}
                 disabled={busy}
                 onClick={() => void historyDialog()}
               >
@@ -561,7 +569,7 @@ export function Editor({
               disabled={busy}
               onClick={() => void preview()}
             >
-              <Eye size={16} /> Preview
+              <Eye size={16} /> {t.editor.preview}
             </button>
             {!playground && (
               <button
@@ -569,7 +577,7 @@ export function Editor({
                 disabled={busy}
                 onClick={() => void preview()}
               >
-                {post.live ? "Update" : "Publish"}
+                {post.live ? t.editor.update : t.editor.publish}
               </button>
             )}
           </div>
@@ -578,7 +586,7 @@ export function Editor({
           <div className="head-message error" role="alert">
             {error}{" "}
             <button className="underline" onClick={downloadDraft}>
-              Download your draft
+              {t.editor.downloadDraft}
             </button>
             {!conflicted.current && (
               <button
@@ -587,7 +595,7 @@ export function Editor({
                   void save().catch((failure) => setError(failure.message))
                 }
               >
-                Retry save
+                {t.editor.retrySave}
               </button>
             )}
             {conflicted.current && (
@@ -595,15 +603,17 @@ export function Editor({
                 className="underline ml-3"
                 onClick={() => window.location.reload()}
               >
-                Reload saved version
+                {t.editor.reloadSaved}
               </button>
             )}
           </div>
         )}
         {post.scheduledAt && (
           <div className="head-message">
-            Scheduled for {new Date(post.scheduledAt).toLocaleString()}. Later
-            draft edits do not change the scheduled version.{" "}
+            {t.editor.scheduledFor.replace(
+              "{when}",
+              new Date(post.scheduledAt).toLocaleString(),
+            )}{" "}
             <button
               className="underline"
               disabled={busy}
@@ -619,55 +629,55 @@ export function Editor({
                 }
               }}
             >
-              Cancel schedule
+              {t.editor.cancelSchedule}
             </button>
           </div>
         )}
         {post.live && (
           <p className="head-note mt-4">
-            Readers see the published version until you click Update.{" "}
+            {t.editor.liveNote}{" "}
             <Link
               className="underline"
               href={`/blog/${post.slug}`}
               target="_blank"
             >
-              View live article ↗
+              {t.editor.viewLive}
             </Link>
           </p>
         )}
         <label className="sr-only" htmlFor="story-title">
-          Post title
+          {t.editor.fields.titleLabel}
         </label>
         <input
           id="story-title"
           className="head-editor-title"
-          placeholder="Give your idea a headline…"
+          placeholder={t.editor.fields.titlePlaceholder}
           maxLength={160}
           value={content.title}
           onChange={(event) => patch("title", event.target.value)}
         />
         <label className="sr-only" htmlFor="story-summary">
-          Short introduction
+          {t.editor.fields.summaryLabel}
         </label>
         <textarea
           id="story-summary"
           className="head-editor-summary"
-          placeholder="A short introduction. What will readers discover?"
+          placeholder={t.editor.fields.summaryPlaceholder}
           maxLength={400}
           value={content.summary}
           onChange={(event) => patch("summary", event.target.value)}
         />
         <details className="head-editor-details">
           <summary>
-            <Settings2 size={15} /> Post details{" "}
+            <Settings2 size={15} /> {t.editor.fields.details}{" "}
             <span>
-              · {content.category} · {content.language.toUpperCase()} ·{" "}
-              {content.authors.join(", ")}
+              · {categoryLabel(t, content.category)} ·{" "}
+              {content.language.toUpperCase()} · {content.authors.join(", ")}
             </span>
           </summary>
           <div className="head-fields">
             <label className="head-field">
-              <span>Category</span>
+              <span>{t.editor.fields.category}</span>
               <select
                 className="head-input"
                 value={content.category}
@@ -676,12 +686,14 @@ export function Editor({
                 }
               >
                 {categories.map((category) => (
-                  <option key={category}>{category}</option>
+                  <option key={category} value={category}>
+                    {categoryLabel(t, category)}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="head-field">
-              <span>Article language</span>
+              <span>{t.editor.fields.language}</span>
               <select
                 className="head-input"
                 value={content.language}
@@ -693,12 +705,12 @@ export function Editor({
                   patch("language", event.target.value as Content["language"])
                 }
               >
-                <option value="en">English</option>
-                <option value="pt">Português</option>
+                <option value="en">{t.labels.languages.en}</option>
+                <option value="pt">{t.labels.languages.pt}</option>
               </select>
             </label>
             <label className="head-field full">
-              <span>Authors</span>
+              <span>{t.editor.fields.authors}</span>
               <input
                 className="head-input"
                 value={authors}
@@ -713,22 +725,22 @@ export function Editor({
                   );
                 }}
               />
-              <small>
-                Separate names with commas. Use TAIL for official announcements.
-              </small>
+              <small>{t.editor.fields.authorsHint}</small>
             </label>
             <label className="head-field full">
-              <span>Article URL</span>
+              <span>{t.editor.fields.slug}</span>
               <input
                 className="head-input"
                 value={slug}
                 disabled={Boolean(post.publishedAt)}
                 onChange={(event) => setSlug(event.target.value)}
               />
-              <small>/blog/{slug} · Locked after first publication.</small>
+              <small>
+                /blog/{slug} · {t.editor.fields.slugHint}
+              </small>
             </label>
             <label className="head-field full">
-              <span>Cover image URL (optional)</span>
+              <span>{t.editor.fields.cover}</span>
               <input
                 className="head-input"
                 value={content.cover}
@@ -737,16 +749,16 @@ export function Editor({
               />
             </label>
             <label className="head-field full">
-              <span>Cover image description</span>
+              <span>{t.editor.fields.coverAlt}</span>
               <input
                 className="head-input"
                 value={content.coverAlt}
                 onChange={(event) => patch("coverAlt", event.target.value)}
-                placeholder="Describe what the image shows"
+                placeholder={t.editor.fields.coverAltPlaceholder}
               />
             </label>
             <label className="head-field">
-              <span>Related project or class URL</span>
+              <span>{t.editor.fields.relatedUrl}</span>
               <input
                 className="head-input"
                 value={content.relatedUrl}
@@ -755,12 +767,12 @@ export function Editor({
               />
             </label>
             <label className="head-field">
-              <span>Related link label</span>
+              <span>{t.editor.fields.relatedLabel}</span>
               <input
                 className="head-input"
                 value={content.relatedLabel}
                 onChange={(event) => patch("relatedLabel", event.target.value)}
-                placeholder="Explore the project"
+                placeholder={t.editor.fields.relatedLabelPlaceholder}
               />
             </label>
           </div>
@@ -773,96 +785,111 @@ export function Editor({
                 setModal("unpublish");
               }}
             >
-              Unpublish article
+              {t.editor.fields.unpublish}
             </button>
           )}
         </details>
-        <div className="head-mobile-mode" role="group" aria-label="Editor view">
+        <div
+          className="head-mobile-mode"
+          role="group"
+          aria-label={t.editor.toolbar.viewLabel}
+        >
           <button
             aria-pressed={mode === "write"}
             onClick={() => setMode("write")}
           >
-            Write
+            {t.editor.toolbar.write}
           </button>
           <button
             aria-pressed={mode === "preview"}
             onClick={() => setMode("preview")}
           >
-            Preview
+            {t.editor.toolbar.preview}
           </button>
         </div>
         <div
           className="head-editor-toolbar"
           role="toolbar"
-          aria-label="Markdown formatting"
+          aria-label={t.editor.toolbar.formatting}
         >
           <button
-            aria-label="Heading"
-            title="Heading"
-            onClick={() => format("\n## ", "\n", "Heading")}
+            aria-label={t.editor.toolbar.heading}
+            title={t.editor.toolbar.heading}
+            onClick={() =>
+              format("\n## ", "\n", t.editor.toolbar.placeholders.heading)
+            }
           >
             <Heading2 size={17} />
           </button>
           <button
-            aria-label="Bold"
-            title="Bold"
+            aria-label={t.editor.toolbar.bold}
+            title={t.editor.toolbar.bold}
             onClick={() => format("**", "**")}
           >
             <Bold size={16} />
           </button>
           <button
-            aria-label="Italic"
-            title="Italic"
+            aria-label={t.editor.toolbar.italic}
+            title={t.editor.toolbar.italic}
             onClick={() => format("*", "*")}
           >
             <Italic size={16} />
           </button>
           <button
-            aria-label="Insert link"
-            title="Link · Cmd/Ctrl+K"
+            aria-label={t.editor.toolbar.link}
+            title={t.editor.toolbar.linkTitle}
             onClick={openLink}
           >
             <Link2 size={17} />
           </button>
           <button
-            aria-label="Insert media"
-            title="Images, video, and audio"
+            aria-label={t.editor.toolbar.media}
+            title={t.editor.toolbar.mediaTitle}
             onClick={openMedia}
           >
             <ImagePlus size={17} />
           </button>
           <button
-            aria-label="Bulleted list"
-            onClick={() => format("\n- ", "\n", "List item")}
+            aria-label={t.editor.toolbar.list}
+            onClick={() =>
+              format("\n- ", "\n", t.editor.toolbar.placeholders.listItem)
+            }
           >
             <List size={17} />
           </button>
           <button
-            aria-label="Quote"
-            onClick={() => format("\n> ", "\n", "Quote")}
+            aria-label={t.editor.toolbar.quote}
+            onClick={() =>
+              format("\n> ", "\n", t.editor.toolbar.placeholders.quote)
+            }
           >
             <Quote size={17} />
           </button>
           <button
-            aria-label="Code block"
-            onClick={() => format("\n```\n", "\n```\n", "code")}
+            aria-label={t.editor.toolbar.code}
+            onClick={() =>
+              format("\n```\n", "\n```\n", t.editor.toolbar.placeholders.code)
+            }
           >
             <Code size={17} />
           </button>
           <span className="head-toolbar-right">
-            Markdown <Check size={13} />
+            {t.editor.toolbar.markdown} <Check size={13} />
           </span>
         </div>
         <div className="head-editor-split" data-mode={mode}>
-          <section className="head-editor-pane" aria-label="Write Markdown">
+          <section
+            className="head-editor-pane"
+            aria-label={t.editor.panes.writeLabel}
+          >
             <div className="head-pane-heading">
-              <span>Write</span>
-              <span>Markdown</span>
+              <span>{t.editor.toolbar.write}</span>
+              <span>{t.editor.toolbar.markdown}</span>
             </div>
             <textarea
               ref={textarea}
               className="head-editor-text"
-              aria-label="Article Markdown"
+              aria-label={t.editor.panes.markdownLabel}
               spellCheck={false}
               value={content.markdown}
               onChange={(event) => patch("markdown", event.target.value)}
@@ -876,23 +903,23 @@ export function Editor({
                   openLink();
                 }
               }}
-              placeholder="Start with a thought. Use ## for a heading, **bold** for emphasis, and Cmd/Ctrl+K for a link."
+              placeholder={t.editor.panes.markdownPlaceholder}
             />
           </section>
           <section
             className="head-preview-pane"
-            aria-label="Live article preview"
+            aria-label={t.editor.panes.previewLabel}
           >
             <div className="head-pane-heading">
-              <span>Preview</span>
-              <span>Live</span>
+              <span>{t.editor.toolbar.preview}</span>
+              <span>{t.editor.panes.live}</span>
             </div>
             <div
               className="head-preview-content"
               lang={content.language === "pt" ? "pt-BR" : "en"}
             >
               <h2 className="head-preview-title">
-                {content.title || "Your post starts here."}
+                {content.title || t.editor.panes.titleFallback}
               </h2>
               <p className="head-preview-summary">{content.summary}</p>
               <Markdown content={deferredMarkdown} prefix="editor-" />
@@ -904,27 +931,25 @@ export function Editor({
             {content.markdown.trim()
               ? content.markdown.trim().split(/\s+/).length
               : 0}{" "}
-            words · Autosaves after you pause
+            {t.editor.foot.words}
           </span>
-          <span>Select text, then Cmd+K / Ctrl+K to add a link</span>
+          <span>{t.editor.foot.hint}</span>
           <button className="underline" onClick={downloadDraft}>
-            Download Markdown
+            {t.editor.foot.download}
           </button>
         </div>
 
         <EditorDialog
           open={modal === "link"}
           onClose={() => setModal(null)}
-          title="Give your words a destination."
-          description="Add a link to the selected text."
+          title={t.editor.linkDialog.title}
+          description={t.editor.linkDialog.description}
         >
           <form
             onSubmit={(event) => {
               event.preventDefault();
               if (!label.trim() || !url || !safeUrl(url)) {
-                setDialogError(
-                  "Enter link text and an HTTPS URL or a local path.",
-                );
+                setDialogError(t.editor.linkDialog.invalid);
                 return;
               }
               insert(`[${escapeLabel(label)}](${escapeUrl(url)})`);
@@ -932,7 +957,7 @@ export function Editor({
           >
             <div className="head-fields">
               <label className="head-field full">
-                <span>Link text</span>
+                <span>{t.editor.linkDialog.text}</span>
                 <input
                   className="head-input"
                   value={label}
@@ -941,7 +966,7 @@ export function Editor({
                 />
               </label>
               <label className="head-field full">
-                <span>Destination URL</span>
+                <span>{t.editor.linkDialog.url}</span>
                 <input
                   className="head-input"
                   autoFocus
@@ -959,7 +984,7 @@ export function Editor({
             )}
             <div className="head-dialog-actions">
               <button className="head-button" type="submit">
-                Insert link
+                {t.editor.linkDialog.insert}
               </button>
             </div>
           </form>
@@ -970,68 +995,70 @@ export function Editor({
           onClose={() => {
             if (progress === null) setModal(null);
           }}
-          title="More than words."
-          description="Add images, sound, or a video. Media never plays automatically."
+          title={t.editor.mediaDialog.title}
+          description={t.editor.mediaDialog.description}
         >
           <div className="head-fields">
             <label className="head-field">
-              <span>Media type</span>
+              <span>{t.editor.mediaDialog.kind}</span>
               <select
                 className="head-input"
                 value={mediaKind}
                 onChange={(event) => setMediaKind(event.target.value)}
               >
-                <option value="image">Image</option>
-                <option value="cover">Cover image</option>
-                <option value="audio">Audio</option>
-                <option value="video">Video / embed</option>
+                <option value="image">
+                  {t.editor.mediaDialog.kinds.image}
+                </option>
+                <option value="cover">
+                  {t.editor.mediaDialog.kinds.cover}
+                </option>
+                <option value="audio">
+                  {t.editor.mediaDialog.kinds.audio}
+                </option>
+                <option value="video">
+                  {t.editor.mediaDialog.kinds.video}
+                </option>
               </select>
             </label>
             <label className="head-field">
               <span>
                 {mediaKind === "image" || mediaKind === "cover"
-                  ? "Image description"
-                  : "Sample label"}
+                  ? t.editor.mediaDialog.imageDescription
+                  : t.editor.mediaDialog.sampleLabel}
               </span>
               <input
                 className="head-input"
                 value={label}
                 onChange={(event) => setLabel(event.target.value)}
-                placeholder="Describe this media"
+                placeholder={t.editor.mediaDialog.describePlaceholder}
               />
             </label>
             <label className="head-field full">
-              <span>Media URL</span>
+              <span>{t.editor.mediaDialog.url}</span>
               <input
                 className="head-input"
                 value={url}
                 onChange={(event) => setUrl(event.target.value)}
                 placeholder="https://…"
               />
-              <small>
-                HTTPS files, YouTube links, or Vimeo links. Upload files below
-                to use local storage.
-              </small>
+              <small>{t.editor.mediaDialog.urlHint}</small>
             </label>
             {mediaKind === "video" && (
               <label className="head-field full">
-                <span>Caption file URL (optional)</span>
+                <span>{t.editor.mediaDialog.captions}</span>
                 <input
                   className="head-input"
                   value={captions}
                   onChange={(event) => setCaptions(event.target.value)}
                   placeholder="https://…/captions.vtt"
                 />
-                <small>
-                  WebVTT captions for uploaded video. Hosted embeds use their
-                  own captions.
-                </small>
+                <small>{t.editor.mediaDialog.captionsHint}</small>
               </label>
             )}
             <label className="head-field full">
               <span>
                 <Upload size={14} className="inline mr-2" />
-                Upload a file
+                {t.editor.mediaDialog.upload}
               </span>
               <input
                 type="file"
@@ -1041,9 +1068,8 @@ export function Editor({
                 onChange={(event) => void upload(event.target.files?.[0])}
               />
               <small>
-                Images: 10 MB · Audio: 50 MB · Video: 100 MB · Captions: 1 MB.{" "}
-                {playground &&
-                  "Uploads require sign-in. Try an external URL here."}
+                {t.editor.mediaDialog.uploadHint}{" "}
+                {playground && t.editor.mediaDialog.uploadPlayground}
               </small>
             </label>
           </div>
@@ -1054,7 +1080,10 @@ export function Editor({
                 max={100}
                 value={progress}
               />
-              {progress}% uploaded
+              {t.editor.mediaDialog.uploaded.replace(
+                "{progress}",
+                String(progress),
+              )}
             </div>
           )}
           {dialogError && (
@@ -1068,7 +1097,7 @@ export function Editor({
               disabled={progress !== null}
               onClick={insertMedia}
             >
-              Insert media
+              {t.editor.mediaDialog.insert}
             </button>
           </div>
         </EditorDialog>
@@ -1078,11 +1107,11 @@ export function Editor({
           onClose={() => {
             if (!busy) setModal(null);
           }}
-          title="Ready for readers?"
+          title={t.editor.publishDialog.title}
           description={
             playground
-              ? "A full article preview. Playground content stays private in this browser."
-              : "Review the article before publishing. Draft changes stay private until you publish or update."
+              ? t.editor.publishDialog.descriptionPlayground
+              : t.editor.publishDialog.description
           }
           wide
         >
@@ -1102,7 +1131,7 @@ export function Editor({
               <label className="head-field">
                 <span>
                   <Calendar size={14} className="inline mr-2" />
-                  Schedule for later (optional · your local time)
+                  {t.editor.publishDialog.schedule}
                 </span>
                 <input
                   className="head-input"
@@ -1122,7 +1151,7 @@ export function Editor({
                   disabled={busy}
                   onClick={() => setModal(null)}
                 >
-                  Keep editing
+                  {t.editor.publishDialog.keepEditing}
                 </button>
                 <button
                   className="head-button"
@@ -1130,12 +1159,12 @@ export function Editor({
                   onClick={() => void publish()}
                 >
                   {busy
-                    ? "Saving…"
+                    ? t.editor.publishDialog.saving
                     : schedule
-                      ? "Schedule article"
+                      ? t.editor.publishDialog.scheduleAction
                       : post.live
-                        ? "Update article"
-                        : "Publish now"}
+                        ? t.editor.publishDialog.updateAction
+                        : t.editor.publishDialog.publishAction}
                 </button>
               </div>
             </>
@@ -1145,21 +1174,26 @@ export function Editor({
         <EditorDialog
           open={modal === "history"}
           onClose={() => setModal(null)}
-          title="Every version has a post."
-          description="Restore a previous version into your draft. Your public article stays unchanged until you click Update."
+          title={t.editor.historyDialog.title}
+          description={t.editor.historyDialog.description}
         >
           <div className="head-history-list">
             {history.map((item) => (
               <div key={item.id} className="head-history-item">
-                <strong>{item.action}</strong>
+                <strong>
+                  {t.editor.historyDialog.actions[
+                    item.action as keyof typeof t.editor.historyDialog.actions
+                  ] ?? item.action}
+                </strong>
                 <p>
-                  {dateLabel(item.createdAt)} ·{" "}
+                  {dateLabel(item.createdAt, lang)} ·{" "}
                   {new Date(item.createdAt).toLocaleTimeString()} · @
                   {item.actor}
                 </p>
                 <details>
                   <summary>
-                    {item.content.title || "Untitled version"} · View content
+                    {item.content.title || t.editor.historyDialog.untitled} ·{" "}
+                    {t.editor.historyDialog.viewContent}
                   </summary>
                   <pre>{item.content.markdown}</pre>
                 </details>
@@ -1178,7 +1212,7 @@ export function Editor({
                         restored.draft,
                         restored.slug,
                       );
-                      setSaved("Previous version restored to draft");
+                      setSaved("restored");
                       setModal(null);
                     } catch (failure) {
                       setDialogError(String(failure));
@@ -1187,15 +1221,13 @@ export function Editor({
                     }
                   }}
                 >
-                  Restore to draft
+                  {t.editor.historyDialog.restore}
                 </button>
               </div>
             ))}
           </div>
           {!history.length && (
-            <p className="head-note">
-              History appears after the first saved edit.
-            </p>
+            <p className="head-note">{t.editor.historyDialog.empty}</p>
           )}
           {dialogError && (
             <p className="head-message error" role="alert">
@@ -1207,47 +1239,46 @@ export function Editor({
         <EditorDialog
           open={modal === "help"}
           onClose={() => setModal(null)}
-          title="A little Markdown goes a long way."
-          description="Write on the left. See the result on the right."
+          title={t.editor.helpDialog.title}
+          description={t.editor.helpDialog.description}
         >
           <div className="head-help">
             <p>
-              <code>## Heading</code> starts a section.
+              <code>## Heading</code> {t.editor.helpDialog.heading}
             </p>
             <p>
-              <code>**bold**</code> and <code>*italic*</code> add emphasis.
+              <code>**bold**</code> / <code>*italic*</code>{" "}
+              {t.editor.helpDialog.emphasis}
             </p>
             <p>
-              <code>[Link text](https://example.com)</code> links words. Select
-              text and press Cmd+K / Ctrl+K.
+              <code>[Link text](https://example.com)</code>{" "}
+              {t.editor.helpDialog.link}
             </p>
             <p>
-              <code>![Image description](https://…)</code> adds an image.
+              <code>![Image description](https://…)</code>{" "}
+              {t.editor.helpDialog.image}
             </p>
             <p>
-              <code>[Sample label](https://… &quot;audio&quot;)</code> adds an
-              audio player.
+              <code>[Sample label](https://… &quot;audio&quot;)</code>{" "}
+              {t.editor.helpDialog.audio}
             </p>
             <p>
-              <code>[Video label](https://… &quot;video&quot;)</code> adds an
-              uploaded video or YouTube/Vimeo embed.
+              <code>[Video label](https://… &quot;video&quot;)</code>{" "}
+              {t.editor.helpDialog.video}
             </p>
             <p>
               <code>[Video](https://… &quot;video /captions.vtt&quot;)</code>{" "}
-              adds captions to a file. Write transcripts beneath recordings.
+              {t.editor.helpDialog.captions}
             </p>
-            <p>
-              Use the media toolbar to upload files and insert this syntax
-              automatically. Raw HTML is not supported.
-            </p>
+            <p>{t.editor.helpDialog.closing}</p>
           </div>
         </EditorDialog>
 
         <EditorDialog
           open={modal === "unpublish"}
           onClose={() => setModal(null)}
-          title="Take this post offline?"
-          description="Readers will no longer see this article. Your draft, author credits, and revision history remain available."
+          title={t.editor.unpublishDialog.title}
+          description={t.editor.unpublishDialog.description}
         >
           {dialogError && (
             <p className="head-message error" role="alert">
@@ -1259,7 +1290,7 @@ export function Editor({
               className="head-button secondary"
               onClick={() => setModal(null)}
             >
-              Keep published
+              {t.editor.unpublishDialog.keep}
             </button>
             <button
               className="head-button danger"
@@ -1270,7 +1301,7 @@ export function Editor({
                   await save();
                   await mutate("unpublish");
                   setModal(null);
-                  setSaved("Article unpublished");
+                  setSaved("unpublished");
                 } catch (failure) {
                   setDialogError(String(failure));
                 } finally {
@@ -1278,7 +1309,7 @@ export function Editor({
                 }
               }}
             >
-              Unpublish
+              {t.editor.unpublishDialog.confirm}
             </button>
           </div>
         </EditorDialog>

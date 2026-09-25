@@ -1,11 +1,13 @@
 "use client";
+import { useT } from "@/providers/LanguageProvider";
 export default function AdminError({ reset }: { reset: () => void }) {
+  const t = useT();
   return (
     <main className="head-scope head-container head-empty">
-      <h1>The workspace couldn’t load.</h1>
-      <p>Your saved posts are still there. Try again in a moment.</p>
+      <h1>{t.admin.error.title}</h1>
+      <p>{t.admin.error.body}</p>
       <button className="head-button" onClick={reset}>
-        Try again
+        {t.common.tryAgain}
       </button>
     </main>
   );

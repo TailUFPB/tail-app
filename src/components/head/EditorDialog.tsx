@@ -1,6 +1,7 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useT } from "@/providers/LanguageProvider";
 export function EditorDialog({
   open,
   onClose,
@@ -16,6 +17,7 @@ export function EditorDialog({
   wide?: boolean;
   children: React.ReactNode;
 }) {
+  const t = useT();
   return (
     <Dialog.Root
       open={open}
@@ -33,7 +35,10 @@ export function EditorDialog({
             {description}
           </Dialog.Description>
           {children}
-          <Dialog.Close className="head-dialog-close" aria-label="Close dialog">
+          <Dialog.Close
+            className="head-dialog-close"
+            aria-label={t.common.close}
+          >
             <X size={18} />
           </Dialog.Close>
         </Dialog.Content>

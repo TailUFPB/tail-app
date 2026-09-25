@@ -57,7 +57,7 @@ export default function HomeContent({
       >
         <Image
           src="/tail.png"
-          alt="Abstract"
+          alt={t.common.altAbstract}
           width={700}
           height={700}
           className="w-40 h-auto lg:w-[700px]"
