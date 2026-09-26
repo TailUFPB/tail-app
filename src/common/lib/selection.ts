@@ -1,3 +1,5 @@
+import cycles from "@/data/selection.json";
+
 export type SelectionCycle = {
   label: string;
   opens_at: string | null;
@@ -12,23 +14,14 @@ export type SelectionStatus = "open" | "upcoming" | "closed";
 /** Brazil (João Pessoa) time, so deadlines read the same for every visitor. */
 export const SELECTION_TIME_ZONE = "America/Fortaleza";
 
-/** Cycles oldest first, as returned by tail-cms. Empty when the CMS is unreachable. */
-export async function fetchSelectionCycles(): Promise<SelectionCycle[]> {
-  const base = process.env.CMS_API_URL;
-  if (!base) return [];
-  try {
-    const response = await fetch(`${base}/selection-cycles`, {
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok) return [];
-    return ((await response.json()) as SelectionCycle[]).sort((a, b) =>
-      a.label.localeCompare(b.label, undefined, { numeric: true }),
-    );
-  } catch {
-    return [];
-  }
-}
+/**
+ * Every selection round, oldest first. Edit src/data/selection.json to change
+ * dates or links: opens_at/closes_at are ISO dates with the -03:00 offset,
+ * e.g. "2026-10-15T23:59:00-03:00".
+ */
+export const selectionCycles: SelectionCycle[] = [...cycles].sort((a, b) =>
+  a.label.localeCompare(b.label, undefined, { numeric: true }),
+);
 
 /** The cycle with the latest opening date: the one the apply button refers to. */
 export function currentCycle(cycles: SelectionCycle[]) {

@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { currentCycle, selectionStatus } from "../src/common/lib/selection";
+import {
+  currentCycle,
+  selectionCycles,
+  selectionStatus,
+} from "../src/common/lib/selection";
 
 const cycle = (
   label: string,
@@ -45,4 +49,45 @@ test("current cycle is the one that opens last", () => {
   ];
   assert.equal(currentCycle(cycles)?.label, "2026.2");
   assert.equal(currentCycle([cycle("2020.2", null, null)]), undefined);
+});
+
+test("selection.json is well formed", () => {
+  const labels = new Set<string>();
+  for (const cycle of selectionCycles) {
+    assert.ok(!labels.has(cycle.label), `duplicate label ${cycle.label}`);
+    labels.add(cycle.label);
+    assert.equal(
+      Boolean(cycle.opens_at),
+      Boolean(cycle.closes_at),
+      `${cycle.label}: set opens_at and closes_at together`,
+    );
+    for (const date of [cycle.opens_at, cycle.closes_at]) {
+      if (!date) continue;
+      assert.match(
+        date,
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?-03:00$/,
+        `${cycle.label}: use a date like 2026-10-15T23:59:00-03:00`,
+      );
+      assert.ok(
+        !Number.isNaN(Date.parse(date)),
+        `${cycle.label}: invalid date ${date}`,
+      );
+    }
+    if (cycle.opens_at && cycle.closes_at)
+      assert.ok(
+        Date.parse(cycle.closes_at) > Date.parse(cycle.opens_at),
+        `${cycle.label}: closes_at must be after opens_at`,
+      );
+    for (const url of [
+      cycle.apply_url,
+      cycle.instagram_url,
+      cycle.notebook_url,
+    ])
+      if (url)
+        assert.match(
+          url,
+          /^https:\/\//,
+          `${cycle.label}: links must start with https://`,
+        );
+  }
 });
