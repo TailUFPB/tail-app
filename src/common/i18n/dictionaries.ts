@@ -125,10 +125,6 @@ const en = {
         a: "No. The notebook phase shows us where you stand, not whether you're already an expert. Curiosity and willingness to learn matter more than what you know today.",
       },
       {
-        q: "When will I hear back?",
-        a: "Each phase's dates are in the schedule above, and final results come out on the results date shown at the top of the page.",
-      },
-      {
         q: "Can I apply again if I'm not selected?",
         a: "Yes. You can apply again in any future rotation.",
       },
@@ -305,10 +301,6 @@ const pt: typeof en = {
       {
         q: "Preciso já saber IA?",
         a: "Não. A fase dos notebooks mostra onde você está, não se você já é especialista. Curiosidade e vontade de aprender importam mais do que o que você sabe hoje.",
-      },
-      {
-        q: "Quando terei uma resposta?",
-        a: "As datas de cada fase estão no cronograma acima, e o resultado final sai na data de resultado mostrada no topo da página.",
       },
       {
         q: "Posso me inscrever de novo se não for selecionado?",
