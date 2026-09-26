@@ -50,10 +50,31 @@ const SKIP_NAMES = ["Teste de forms"];
 
 /**
  * The form does not ask whether a project is finished, so imports default to
- * false. Fill this in (project name -> status) once the directors answer; it is
- * applied to existing rows too, so a re-run updates them in place.
+ * false and the answer is recorded here, per project. Listed rather than
+ * defaulted to true because the next rotation will not necessarily be all
+ * finished. Applied to existing rows too, so a re-run updates them in place.
+ *
+ * 2025/2026: confirmed finished by the directors.
  */
-const COMPLETION: Record<string, boolean> = {};
+const COMPLETION: Record<string, boolean> = {
+  imobiliARIA: true,
+  "medway-analytics-api": true,
+  "Mapeamento Háptico para Acessibilidade Musical": true,
+  "Invoice Data Normalizer": true,
+  "Detecção Automática de Estatísticas para vídeos de Basquete Amador": true,
+  "Trainees 2026.1": true,
+  FiscalIA: true,
+  "Evolução de Classificadores Especializados: Continuidade e Expansão da Pesquisa de Doutorado em Oncologia Multimodal":
+    true,
+  SenteAI: true,
+  "Refino Tecidual na Classificação de mutações missense associadas ao câncer: Foco em Brca e Coad":
+    true,
+  PAUTA: true,
+  InterAI: true,
+  "Automação na Construção de Datasets de Emoções em Português: Uma Abordagem Baseada em LLMs.":
+    true,
+  "API para acompanhamento dos alunos Medway": true,
+};
 
 /** Answers that pack several URLs into one field. Keyed by project name. */
 const LINK_OVERRIDES: Record<string, string> = {
