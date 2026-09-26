@@ -114,7 +114,7 @@ export default function TailTalksSection() {
       </div>
 
       {/* Draggable Horizontal Carousel */}
-      <div className="relative mt-9">
+      <div className="relative -mx-8 mt-9 sm:-mx-12">
         {/* Subtle edge fades to indicate horizontal overflow (sit in the padding, not over the cards) */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#121212] to-transparent sm:w-12" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#121212] to-transparent sm:w-12" />
