@@ -1,0 +1,206 @@
+[
+  {
+    "id": "zippi-distributed-systems",
+    "edition": {
+      "pt": "Zippi",
+      "en": "Zippi"
+    },
+    "title": {
+      "pt": "Engenharia, Dados e Sistemas Distribuídos em Larga Escala",
+      "en": "Engineering, Data, and Large-Scale Distributed Systems"
+    },
+    "date": "11/03/2026 • 19:00",
+    "location": "Auditório do CI - UFPB",
+    "instagramUrl": "https://www.instagram.com/p/DVJtSX8FED7/",
+    "speakers": [
+      {
+        "name": "Bruno Dias",
+        "role": {
+          "pt": "Engineering Lead @ Zippi",
+          "en": "Engineering Lead @ Zippi"
+        },
+        "credentials": {
+          "pt": "15+ anos exp. | Software & Data Teams (UFPB)",
+          "en": "15+ yrs exp | Software & Data Teams (UFPB)"
+        },
+        "picture": "/images/tail-talks/bruno-dias.jpg"
+      },
+      {
+        "name": "Igor Natanael",
+        "role": {
+          "pt": "Software Engineer @ Zippi",
+          "en": "Software Engineer @ Zippi"
+        },
+        "credentials": {
+          "pt": "10+ anos exp. | Distributed Systems (UFCG)",
+          "en": "10+ yrs exp | Distributed Systems (UFCG)"
+        },
+        "picture": "/images/tail-talks/igor-natanael.jpg"
+      }
+    ]
+  },
+  {
+    "id": "vitor-silva-health-ai",
+    "edition": {
+      "pt": "IA na Saúde",
+      "en": "Healthcare AI"
+    },
+    "title": {
+      "pt": "Minha Trajetória e Pesquisas: IA Aplicada à Detecção de Problemas de Saúde",
+      "en": "My Journey & Research: AI Applied to Healthcare Diagnostics"
+    },
+    "date": "10/12/2025 • 19:00",
+    "location": "Google Meet",
+    "instagramUrl": "https://www.instagram.com/p/DSFSB2NEU5t/",
+    "speakers": [
+      {
+        "name": "Vitor Silva",
+        "role": {
+          "pt": "ML Engineer @ Aprix",
+          "en": "ML Engineer @ Aprix"
+        },
+        "credentials": {
+          "pt": "Fellow Estudar 2022 | Ex-Petrobras, Carrefour e Visagio",
+          "en": "Estudar Fellow 2022 | Ex-Petrobras, Carrefour & Visagio"
+        },
+        "picture": "/images/tail-talks/vitor-silva.jpg"
+      }
+    ]
+  },
+  {
+    "id": "nissan-sdv-stanford",
+    "edition": {
+      "pt": "Nissan & Stanford",
+      "en": "Nissan & Stanford"
+    },
+    "title": {
+      "pt": "Nissan Software-Defined Vehicles (SDVs) & Carreira no Vale do Silício",
+      "en": "Nissan Software-Defined Vehicles (SDVs) & Silicon Valley Career"
+    },
+    "date": "19/11/2025 • 17:00",
+    "location": "Liepe 04 - UFPB",
+    "instagramUrl": "https://www.instagram.com/p/DRLG9uYEYsW/",
+    "speakers": [
+      {
+        "name": "Luiz M. França-Neto",
+        "role": {
+          "pt": "Domain Head de R&D @ Nissan MC",
+          "en": "Domain Head of R&D @ Nissan MC"
+        },
+        "credentials": {
+          "pt": "Ph.D. Top 10 Stanford | Ex-Intel Labs (7 anos) & Western Digital (13 anos)",
+          "en": "Ph.D. Top 10 Stanford | Ex-Intel Labs (7 yrs) & Western Digital (13 yrs)"
+        },
+        "picture": "/images/tail-talks/luiz-franca-neto.jpg"
+      }
+    ]
+  },
+  {
+    "id": "mbzuai-ugrip-research",
+    "edition": {
+      "pt": "Pesquisa Internacional",
+      "en": "International Research"
+    },
+    "title": {
+      "pt": "UGRIP: Minha Experiência de Pesquisa na MBZUAI (Abu Dhabi)",
+      "en": "UGRIP: My Undergraduate Research Experience at MBZUAI (Abu Dhabi)"
+    },
+    "date": "10/09/2025 • 19:00",
+    "location": "Online • Google Meet",
+    "instagramUrl": "https://www.instagram.com/p/DOVinAWDtmD/",
+    "speakers": [
+      {
+        "name": "Matheus Ferracciú",
+        "role": {
+          "pt": "AI Researcher @ MBZUAI / Unicamp",
+          "en": "AI Researcher @ MBZUAI / Unicamp"
+        },
+        "credentials": {
+          "pt": "Engenharia da Computação - Unicamp | Fellow Estudar 2025",
+          "en": "Computer Engineering - Unicamp | Estudar Fellow 2025"
+        },
+        "picture": "/images/tail-talks/matheus-ferracciu.jpg"
+      }
+    ]
+  },
+  {
+    "id": "big-tech-career-panel",
+    "edition": {
+      "pt": "Amazon, Nubank & Oracle",
+      "en": "Amazon, Nubank & Oracle"
+    },
+    "title": {
+      "pt": "Como Entrar em Grandes Empresas?",
+      "en": "How to Break into Big Tech Companies?"
+    },
+    "date": "28/08/2025 • 13:00",
+    "location": "Auditório do CI - UFPB",
+    "instagramUrl": "https://www.instagram.com/p/DN32uf8Eb_J/",
+    "speakers": [
+      {
+        "name": "Carol Aguiar",
+        "role": {
+          "pt": "Software Dev Intern @ Amazon",
+          "en": "Software Dev Intern @ Amazon"
+        },
+        "credentials": {
+          "pt": "Membro da TAIL • Amazon",
+          "en": "TAIL Member • Amazon"
+        },
+        "picture": "/images/tail-talks/carol-aguiar.jpg"
+      },
+      {
+        "name": "Luiz Fernando",
+        "role": {
+          "pt": "ML Engineering @ Nubank",
+          "en": "ML Engineering @ Nubank"
+        },
+        "credentials": {
+          "pt": "Membro da TAIL • Nubank",
+          "en": "TAIL Member • Nubank"
+        },
+        "picture": "/images/tail-talks/luiz-fernando.jpg"
+      },
+      {
+        "name": "Victória Grisi",
+        "role": {
+          "pt": "Associate Consultant @ Oracle",
+          "en": "Associate Consultant @ Oracle"
+        },
+        "credentials": {
+          "pt": "Membro da TAIL • Oracle",
+          "en": "TAIL Member • Oracle"
+        },
+        "picture": "/images/VictoriaGrisi.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "game-theory-gemini",
+    "edition": {
+      "pt": "Teoria dos Jogos & IA",
+      "en": "Game Theory & AI"
+    },
+    "title": {
+      "pt": "Explodindo a Mente com a Teoria dos Jogos e o Gemini",
+      "en": "Mind-Blowing Game Theory and Decision Strategies with Gemini"
+    },
+    "date": "27/03/2025 • 19:00",
+    "location": "CI - UFPB",
+    "instagramUrl": "https://www.instagram.com/p/DHug5K0RajF/",
+    "speakers": [
+      {
+        "name": "Arnaldo Gualberto",
+        "role": {
+          "pt": "Especialista em IA & Ciência de Dados",
+          "en": "AI & Data Science Specialist"
+        },
+        "credentials": {
+          "pt": "Pesquisa em Estratégias de Decisão, LLMs e Teoria dos Jogos",
+          "en": "Research in Decision Strategies, LLMs & Game Theory"
+        },
+        "picture": "/images/tail-talks/arnaldo-gualberto.jpg"
+      }
+    ]
+  }
+]

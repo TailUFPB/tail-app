@@ -52,6 +52,16 @@ const en = {
   fellows: {
     title: "Estudar Fellows",
   },
+  tailTalks: {
+    eyebrow: "Community & Knowledge",
+    title: "TAIL Talks",
+    subtitle:
+      "Special editions bringing industry leaders, engineers, and researchers to share real-world experiences in technology.",
+    editionsBadge: "Editions",
+    guestsBadge: "Invited Speakers",
+    dragHint: "Drag to explore",
+    viewOnInstagram: "View post on Instagram",
+  },
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
     tagline: "Research group at UFPB, João Pessoa - PB.",
@@ -144,6 +154,16 @@ const pt: typeof en = {
   },
   fellows: {
     title: "Fellows da Estudar",
+  },
+  tailTalks: {
+    eyebrow: "Comunidade & Conhecimento",
+    title: "TAIL Talks",
+    subtitle:
+      "Encontros especiais que conectam líderes da indústria, engenheiros e pesquisadores para compartilhar experiências reais em tecnologia.",
+    editionsBadge: "Edições",
+    guestsBadge: "Convidados",
+    dragHint: "Arraste para explorar",
+    viewOnInstagram: "Ver post no Instagram",
   },
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
