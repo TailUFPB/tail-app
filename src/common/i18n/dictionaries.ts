@@ -109,6 +109,26 @@ const en = {
     files: "{label} rotation",
     notebook: "Notebook",
     noFiles: "No files for this rotation.",
+    faqTitle: "Frequently asked questions",
+    faqDescription: "Everything you need to know before applying to TAIL.",
+    faq: [
+      {
+        q: "Do I have to be a student at UFPB's Centro de Informática to apply?",
+        a: "No. TAIL has members studying all over the world, and our meetings are always remote. Twice a year we get together in person for a meetup in João Pessoa, PB.",
+      },
+      {
+        q: "Can I apply if I'm just starting college?",
+        a: "Yes. Some people have joined TAIL before they even started college. We're looking for people who are ready to learn and want to make a real impact on AI research and development.",
+      },
+      {
+        q: "What do I gain from joining TAIL?",
+        a: "A community of people who love making an impact and love teaching, and who are always ready to help you whenever you need it.",
+      },
+    ],
+    moreQuestions: "Still have questions?",
+    moreQuestionsText:
+      "Can't find what you're looking for? Send us an email and we'll get back to you.",
+    emailUs: "Email us",
   },
   team: {
     title: "Meet our team of doctors, masters and students.",
@@ -251,6 +271,26 @@ const pt: typeof en = {
     files: "Rotação {label}",
     notebook: "Notebook",
     noFiles: "Sem arquivos para esta rotação.",
+    faqTitle: "Perguntas frequentes",
+    faqDescription: "Tudo o que você precisa saber antes de se inscrever na TAIL.",
+    faq: [
+      {
+        q: "Preciso ser aluno do Centro de Informática da UFPB para me inscrever?",
+        a: "Não. A TAIL tem membros estudando em vários lugares do mundo, e nossas reuniões são sempre remotas. Duas vezes por ano nos encontramos presencialmente em João Pessoa, PB.",
+      },
+      {
+        q: "Posso me inscrever se estou começando a faculdade?",
+        a: "Sim. Já tivemos pessoas que entraram na TAIL antes mesmo de entrar na faculdade. Buscamos pessoas prontas para aprender e causar alto impacto em pesquisa e desenvolvimento de IA.",
+      },
+      {
+        q: "O que eu ganho entrando na TAIL?",
+        a: "Uma comunidade de pessoas que amam causar impacto e ensinar, e que estão sempre prontas para ajudar quando você precisar.",
+      },
+    ],
+    moreQuestions: "Ainda tem dúvidas?",
+    moreQuestionsText:
+      "Não encontrou o que procurava? Mande um e-mail e responderemos.",
+    emailUs: "Enviar e-mail",
   },
   team: {
     title: "Conheça nosso time de doutores, mestres e estudantes.",

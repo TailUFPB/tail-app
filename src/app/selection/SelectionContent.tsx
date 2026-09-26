@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import Section from "@/components/comp/Section";
 import ApplyPanel from "@/components/selection/ApplyPanel";
 import CycleFolder from "@/components/selection/CycleFolder";
+import Faq from "@/components/selection/Faq";
 import { useNow } from "@/components/selection/useNow";
 import {
   currentCycle,
@@ -163,6 +164,10 @@ export default function SelectionContent({
           </ul>
         </Section>
       )}
+
+      <Section secStyle="border-t border-[#232323]" contStyle="py-16 lg:py-24">
+        <Faq />
+      </Section>
     </main>
   );
 }
