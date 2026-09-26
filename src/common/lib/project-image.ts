@@ -1,5 +1,6 @@
-const DRIVE_THUMBNAIL_RE =
-  /^https?:\/\/drive\.google\.com\/thumbnail\?id=([^&]+)/i;
+const DRIVE_HOST_RE = /^https?:\/\/drive\.google\.com\//i;
+const DRIVE_FILE_PATH_RE = /\/file\/d\/([^/?#]+)/i;
+const DRIVE_ID_PARAM_RE = /[?&]id=([^&#]+)/i;
 
 const OPAQUE_BG = "#121212";
 
@@ -13,12 +14,21 @@ export type ProjectImageVariant = keyof typeof PROJECT_IMAGE_WIDTH;
 
 export { OPAQUE_BG };
 
-function extractDriveFileId(url: string): string | null {
-  const match = url.trim().match(DRIVE_THUMBNAIL_RE);
+/**
+ * File id out of any Google Drive URL shape we see in practice: `thumbnail?id=`,
+ * `open?id=` (what Google Forms uploads produce), `uc?export=view&id=` and
+ * `/file/d/<id>/view`. Returns null for anything that is not a Drive URL.
+ */
+export function extractDriveFileId(url: string): string | null {
+  const trimmed = url.trim();
+  if (!DRIVE_HOST_RE.test(trimmed)) return null;
+
+  const match =
+    trimmed.match(DRIVE_FILE_PATH_RE) ?? trimmed.match(DRIVE_ID_PARAM_RE);
   return match?.[1] ?? null;
 }
 
-function driveThumbnailUrl(fileId: string, width?: number): string {
+export function driveThumbnailUrl(fileId: string, width?: number): string {
   const base = `https://drive.google.com/thumbnail?id=${fileId}`;
   return width ? `${base}&sz=w${width}` : base;
 }

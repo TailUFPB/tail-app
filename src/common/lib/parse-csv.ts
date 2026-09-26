@@ -1,4 +1,6 @@
 // Utility to parse CSV data
+import Papa from "papaparse";
+
 export type ProjectFromCSV = {
   id_proj: string;
   nome_proj: string;
@@ -10,49 +12,50 @@ export type ProjectFromCSV = {
   descricao_proj: string;
 };
 
+/** Column order of `src/data/projects.csv`, used when writing the file back. */
+export const PROJECT_COLUMNS = [
+  "id_proj",
+  "nome_proj",
+  "tipo_proj",
+  "completo_proj",
+  "link_proj",
+  "imagem_proj_url",
+  "date",
+  "descricao_proj",
+] as const;
+
 export function parseCSV(csvText: string): ProjectFromCSV[] {
-  const lines = csvText.trim().split('\n');
-  const headers = lines[0].split(',');
-  
-  const projects: ProjectFromCSV[] = [];
-  
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line.trim()) continue;
-    
-    // Handle CSV parsing with proper quote handling
-    const values: string[] = [];
-    let currentValue = '';
-    let insideQuotes = false;
-    
-    for (let j = 0; j < line.length; j++) {
-      const char = line[j];
-      
-      if (char === '"') {
-        insideQuotes = !insideQuotes;
-      } else if (char === ',' && !insideQuotes) {
-        values.push(currentValue);
-        currentValue = '';
-      } else {
-        currentValue += char;
-      }
-    }
-    values.push(currentValue); // Push the last value
-    
-    if (values.length >= 8) {
-      projects.push({
-        id_proj: values[0],
-        nome_proj: values[1],
-        tipo_proj: values[2],
-        completo_proj: values[3]?.toLowerCase() === 'true',
-        link_proj: values[4],
-        imagem_proj_url: values[5],
-        date: values[6] || '2023',
-        descricao_proj: values[7],
-      });
-    }
-  }
-  
-  return projects;
+  // The file is a Google Sheets export and starts with a BOM; left in place it
+  // would turn the first header into "﻿id_proj".
+  const { data } = Papa.parse<Record<string, string>>(
+    csvText.replace(/^﻿/, ""),
+    { header: true, skipEmptyLines: true },
+  );
+
+  return data
+    .filter((row) => row.nome_proj?.trim())
+    .map((row) => ({
+      id_proj: row.id_proj ?? "",
+      nome_proj: row.nome_proj,
+      tipo_proj: row.tipo_proj ?? "",
+      completo_proj: row.completo_proj?.toLowerCase() === "true",
+      link_proj: row.link_proj ?? "",
+      imagem_proj_url: row.imagem_proj_url ?? "",
+      date: row.date || "2023",
+      descricao_proj: row.descricao_proj ?? "",
+    }));
 }
 
+export function serializeProjects(projects: ProjectFromCSV[]): string {
+  const rows = projects.map((project) => ({
+    ...project,
+    completo_proj: String(project.completo_proj),
+  }));
+
+  return (
+    Papa.unparse(rows, {
+      columns: [...PROJECT_COLUMNS],
+      newline: "\n",
+    }) + "\n"
+  );
+}
