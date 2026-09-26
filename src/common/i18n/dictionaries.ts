@@ -121,6 +121,30 @@ const en = {
         a: "Yes. Some people have joined TAIL before they even started college. We're looking for people who are ready to learn and want to make a real impact on AI research and development.",
       },
       {
+        q: "Do I need to know AI already?",
+        a: "No. The notebook phase shows us where you stand, not whether you're already an expert. Curiosity and willingness to learn matter more than what you know today.",
+      },
+      {
+        q: "How can I prepare for the notebook phase?",
+        a: "Every notebook we've used is public. Open any folder under \"Every rotation\" above and practice with it.",
+      },
+      {
+        q: "When will I hear back?",
+        a: "Each phase's dates are in the schedule above, and final results come out on the results date shown at the top of the page.",
+      },
+      {
+        q: "Can I apply again if I'm not selected?",
+        a: "Yes. You can apply again in any future rotation.",
+      },
+      {
+        q: "How much time does TAIL take each week?",
+        a: "Usually one meeting a week, though it depends on the directorate you join.",
+      },
+      {
+        q: "What do members actually do?",
+        a: "Each directorate researches the area it focuses on. Members build projects and do research together, and some of our work has recently been published at events.",
+      },
+      {
         q: "What do I gain from joining TAIL?",
         a: "A community of people who love making an impact and love teaching, and who are always ready to help you whenever you need it.",
       },
@@ -281,6 +305,30 @@ const pt: typeof en = {
       {
         q: "Posso me inscrever se estou começando a faculdade?",
         a: "Sim. Já tivemos pessoas que entraram na TAIL antes mesmo de entrar na faculdade. Buscamos pessoas prontas para aprender e causar alto impacto em pesquisa e desenvolvimento de IA.",
+      },
+      {
+        q: "Preciso já saber IA?",
+        a: "Não. A fase dos notebooks mostra onde você está, não se você já é especialista. Curiosidade e vontade de aprender importam mais do que o que você sabe hoje.",
+      },
+      {
+        q: "Como posso me preparar para a fase dos notebooks?",
+        a: "Todos os notebooks que usamos são públicos. Abra qualquer pasta em \"Todas as rotações\" acima e pratique com ela.",
+      },
+      {
+        q: "Quando terei uma resposta?",
+        a: "As datas de cada fase estão no cronograma acima, e o resultado final sai na data de resultado mostrada no topo da página.",
+      },
+      {
+        q: "Posso me inscrever de novo se não for selecionado?",
+        a: "Sim. Você pode se inscrever novamente em qualquer rotação futura.",
+      },
+      {
+        q: "Quanto tempo a TAIL ocupa por semana?",
+        a: "Normalmente uma reunião por semana, mas depende da diretoria da qual você faz parte.",
+      },
+      {
+        q: "O que os membros fazem na prática?",
+        a: "Cada diretoria pesquisa a área que propõe. Os membros desenvolvem projetos e pesquisas juntos, e alguns dos nossos trabalhos foram publicados recentemente em eventos.",
       },
       {
         q: "O que eu ganho entrando na TAIL?",
