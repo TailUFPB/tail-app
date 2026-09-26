@@ -21,12 +21,8 @@ export default function Faq() {
       </div>
 
       <div className="mt-12 divide-y divide-white/10">
-        {t.faq.map((item, i) => (
-          <details
-            key={item.q}
-            open={i === 0}
-            className="group py-6 first:pt-0"
-          >
+        {t.faq.map((item) => (
+          <details key={item.q} className="group py-6 first:pt-0">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md text-[17px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-bg [&::-webkit-details-marker]:hidden">
               {item.q}
               <PlusCircle
