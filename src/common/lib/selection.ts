@@ -7,19 +7,32 @@ export type SelectionCycle = {
   apply_url: string | null;
   instagram_url: string | null;
   notebook_url: string | null;
+  /** Optional dates for the phases after the application window. */
+  phases?: Partial<Record<"notebook" | "group" | "interview", DateRange>>;
+  /** When final results are announced. */
+  results_at?: string | null;
 };
 
+export type DateRange = { starts_at: string; ends_at: string };
 export type SelectionStatus = "open" | "upcoming" | "closed";
+export type PhaseState = "done" | "active" | "upcoming";
+
+/** Phase order on the page; the first phase is the application window. */
+export const PHASES = [
+  "application",
+  "notebook",
+  "group",
+  "interview",
+] as const;
 
 /** Brazil (João Pessoa) time, so deadlines read the same for every visitor. */
 export const SELECTION_TIME_ZONE = "America/Fortaleza";
 
 /**
- * Every selection round, oldest first. Edit src/data/selection.json to change
- * dates or links: opens_at/closes_at are ISO dates with the -03:00 offset,
- * e.g. "2026-10-15T23:59:00-03:00".
+ * Every rotation, oldest first. Edit src/data/selection.json to change dates
+ * or links. Dates are ISO with the -03:00 offset, e.g. "2026-10-15T23:59:00-03:00".
  */
-export const selectionCycles: SelectionCycle[] = [...cycles].sort((a, b) =>
+export const selectionCycles = [...(cycles as SelectionCycle[])].sort((a, b) =>
   a.label.localeCompare(b.label, undefined, { numeric: true }),
 );
 
@@ -38,6 +51,34 @@ export function selectionStatus(
   if (now < Date.parse(cycle.opens_at)) return "upcoming";
   if (now <= Date.parse(cycle.closes_at)) return "open";
   return "closed";
+}
+
+/** Date range per entry of PHASES; null where the rotation has no dates for it. */
+export function phaseRanges(cycle: SelectionCycle | undefined) {
+  if (!cycle) return PHASES.map(() => null);
+  return PHASES.map((phase): DateRange | null =>
+    phase === "application"
+      ? cycle.opens_at && cycle.closes_at
+        ? { starts_at: cycle.opens_at, ends_at: cycle.closes_at }
+        : null
+      : (cycle.phases?.[phase] ?? null),
+  );
+}
+
+export function phaseState(range: DateRange, now: number): PhaseState {
+  if (now < Date.parse(range.starts_at)) return "upcoming";
+  if (now <= Date.parse(range.ends_at)) return "active";
+  return "done";
+}
+
+/** The last date in the rotation's schedule; after it the rotation is over. */
+export function rotationEnd(cycle: SelectionCycle) {
+  const dates = [
+    cycle.closes_at,
+    cycle.results_at,
+    ...phaseRanges(cycle).map((range) => range?.ends_at),
+  ].filter((date): date is string => Boolean(date));
+  return Math.max(...dates.map(Date.parse));
 }
 
 const calendarStamp = (iso: string) =>
@@ -59,24 +100,28 @@ export function googleCalendarUrl(
   return `https://calendar.google.com/calendar/render?${params}`;
 }
 
-export function icsFile(
-  title: string,
-  opensAt: string,
-  closesAt: string,
-  details: string,
-) {
+export type CalendarEvent = {
+  title: string;
+  starts_at: string;
+  ends_at: string;
+};
+
+export function icsFile(events: CalendarEvent[], details: string) {
+  const stamp = calendarStamp(new Date().toISOString());
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//TAIL//Selection process//EN",
-    "BEGIN:VEVENT",
-    `UID:tail-selection-${calendarStamp(opensAt)}@tail`,
-    `DTSTAMP:${calendarStamp(new Date().toISOString())}`,
-    `DTSTART:${calendarStamp(opensAt)}`,
-    `DTEND:${calendarStamp(closesAt)}`,
-    `SUMMARY:${title}`,
-    `DESCRIPTION:${details.replace(/\n/g, "\\n")}`,
-    "END:VEVENT",
+    ...events.flatMap((event, i) => [
+      "BEGIN:VEVENT",
+      `UID:tail-selection-${calendarStamp(events[0].starts_at)}-${i}@tail`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${calendarStamp(event.starts_at)}`,
+      `DTEND:${calendarStamp(event.ends_at)}`,
+      `SUMMARY:${event.title}`,
+      `DESCRIPTION:${details.replace(/\n/g, "\\n")}`,
+      "END:VEVENT",
+    ]),
     "END:VCALENDAR",
   ].join("\r\n");
 }

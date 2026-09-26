@@ -8,6 +8,7 @@ const en = {
     projects: "Projects",
     team: "Team",
     selection: "Selection process",
+    apply: "Apply",
   },
   common: {
     learnMore: "Learn more",
@@ -44,11 +45,7 @@ const en = {
       "AI League in Paraíba",
       "AI League in Northeast",
     ],
-    metrics: [
-      "Historic Enrollments",
-      "Community Members",
-      "Projects",
-    ],
+    metrics: ["Historic Enrollments", "Community Members", "Projects"],
   },
   fellows: {
     title: "Estudar Fellows",
@@ -68,24 +65,32 @@ const en = {
       open: "Applications are open until {date}.",
       upcoming: "Applications open on {date}.",
       closed: "Applications are closed.",
-      unannounced: "Dates for the next round haven't been announced yet.",
-      nextRound: "We open twice a year. Follow our Instagram for the next dates.",
+      unannounced: "Dates for the next rotation haven't been announced yet.",
+      nextRound:
+        "We open twice a year. Follow our Instagram for the next dates.",
+      underway:
+        "The {label} rotation is under way. See the schedule below for the next phases.",
     },
     opens: "Opens",
     closes: "Closes",
     apply: "Apply now",
     applyOpensOn: "Opens {date}",
     applyClosed: "Applications closed",
-    addToGoogle: "Add to Google Calendar",
-    downloadIcs: "Download .ics",
+    addToGoogle: "Add deadline to Google Calendar",
+    downloadIcs: "Download full schedule (.ics)",
+    results: "Results",
     calendarTitle: "TAIL selection process",
     calendarDetails: "Applications for the TAIL selection process.",
     phasesTitle: "How it works",
+    scheduleFor: "Dates for the {label} rotation, in João Pessoa time.",
+    phaseNow: "Now",
+    phaseDone: "Done",
+    resultsOn: "Final results on {date}.",
     phases: [
       {
         name: "Initial screening",
         focus: "Application",
-        text: "Apply through the form while the round is open. We review every application before moving on to the notebooks.",
+        text: "Apply through the form while applications are open. We review every application before moving on to the notebooks.",
       },
       {
         name: "Notebook phase",
@@ -95,7 +100,7 @@ const en = {
       {
         name: "Group phase",
         focus: "Teamwork",
-        text: "We form random groups of four and give each one a random topic. Together you shape the idea for an MVP, so we can see how you work as a team, a skill everyone at TAIL needs.",
+        text: "We form random groups of five and give each one a random topic. Together you shape the idea for an MVP, so we can see how you work as a team, a skill everyone at TAIL needs.",
       },
       {
         name: "Interview",
@@ -103,13 +108,13 @@ const en = {
         text: "We interview each candidate with questions drawn from what we saw in the first phases, to get to know you and what you want to learn at TAIL.",
       },
     ],
-    archiveTitle: "Every round",
+    archiveTitle: "Every rotation",
     archiveDescription:
-      "Every phase 2 notebook we've used is public. Open a round to see its notebook on GitHub and its Instagram post.",
-    files: "Round {label}",
+      "Every phase 2 notebook we've used is public. Open a rotation to see its notebook on GitHub and its Instagram post.",
+    files: "{label} rotation",
     instagram: "Instagram",
     notebook: "Notebook",
-    noFiles: "No files for this round.",
+    noFiles: "No files for this rotation.",
   },
   team: {
     title: "Meet our team of doctors, masters and students.",
@@ -123,8 +128,7 @@ const en = {
   },
   projects: {
     allTitle: "All Projects",
-    allDescription:
-      "Explore our complete collection of {count} projects",
+    allDescription: "Explore our complete collection of {count} projects",
     search: "Search projects by name or description...",
     filters: "Filters",
     sortName: "Name",
@@ -152,6 +156,7 @@ const pt: typeof en = {
     projects: "Projetos",
     team: "Time",
     selection: "Processo seletivo",
+    apply: "Inscreva-se",
   },
   common: {
     learnMore: "Saiba mais",
@@ -188,11 +193,7 @@ const pt: typeof en = {
       "Liga de IA da Paraíba",
       "Liga de IA do Nordeste",
     ],
-    metrics: [
-      "Inscrições Históricas",
-      "Membros da Comunidade",
-      "Projetos",
-    ],
+    metrics: ["Inscrições Históricas", "Membros da Comunidade", "Projetos"],
   },
   fellows: {
     title: "Fellows da Estudar",
@@ -212,24 +213,32 @@ const pt: typeof en = {
       open: "Inscrições abertas até {date}.",
       upcoming: "Inscrições abrem em {date}.",
       closed: "Inscrições encerradas.",
-      unannounced: "As datas da próxima seleção ainda não foram divulgadas.",
-      nextRound: "Abrimos duas vezes por ano. Acompanhe nosso Instagram para as próximas datas.",
+      unannounced: "As datas da próxima rotação ainda não foram divulgadas.",
+      nextRound:
+        "Abrimos duas vezes por ano. Acompanhe nosso Instagram para as próximas datas.",
+      underway:
+        "A rotação {label} está em andamento. Veja o cronograma abaixo para as próximas fases.",
     },
     opens: "Abertura",
     closes: "Encerramento",
     apply: "Inscreva-se",
     applyOpensOn: "Abre em {date}",
     applyClosed: "Inscrições encerradas",
-    addToGoogle: "Adicionar ao Google Agenda",
-    downloadIcs: "Baixar .ics",
+    addToGoogle: "Adicionar prazo ao Google Agenda",
+    downloadIcs: "Baixar cronograma completo (.ics)",
+    results: "Resultado",
     calendarTitle: "Processo seletivo TAIL",
     calendarDetails: "Inscrições para o processo seletivo da TAIL.",
     phasesTitle: "Como funciona",
+    scheduleFor: "Datas da rotação {label}, no horário de João Pessoa.",
+    phaseNow: "Agora",
+    phaseDone: "Concluída",
+    resultsOn: "Resultado final em {date}.",
     phases: [
       {
         name: "Triagem inicial",
         focus: "Inscrição",
-        text: "Inscreva-se pelo formulário enquanto a seleção estiver aberta. Analisamos cada inscrição antes da fase dos notebooks.",
+        text: "Inscreva-se pelo formulário enquanto as inscrições estiverem abertas. Analisamos cada inscrição antes da fase dos notebooks.",
       },
       {
         name: "Fase dos notebooks",
@@ -239,7 +248,7 @@ const pt: typeof en = {
       {
         name: "Fase em grupo",
         focus: "Trabalho em equipe",
-        text: "Formamos grupos aleatórios de quatro pessoas, cada um com um tema sorteado. Juntos, vocês desenvolvem a ideia de um MVP, e assim vemos como você trabalha em equipe, algo essencial para todos na TAIL.",
+        text: "Formamos grupos aleatórios de cinco pessoas, cada um com um tema sorteado. Juntos, vocês desenvolvem a ideia de um MVP, e assim vemos como você trabalha em equipe, algo essencial para todos na TAIL.",
       },
       {
         name: "Entrevista",
@@ -247,13 +256,13 @@ const pt: typeof en = {
         text: "Entrevistamos cada candidato com perguntas baseadas no que observamos nas fases anteriores, para conhecer você e o que quer aprender na TAIL.",
       },
     ],
-    archiveTitle: "Todas as seleções",
+    archiveTitle: "Todas as rotações",
     archiveDescription:
-      "Todos os notebooks da 2ª fase que usamos são públicos. Abra uma seleção para ver o notebook no GitHub e o post no Instagram.",
-    files: "Seleção {label}",
+      "Todos os notebooks da 2ª fase que usamos são públicos. Abra uma rotação para ver o notebook no GitHub e o post no Instagram.",
+    files: "Rotação {label}",
     instagram: "Instagram",
     notebook: "Notebook",
-    noFiles: "Sem arquivos para esta seleção.",
+    noFiles: "Sem arquivos para esta rotação.",
   },
   team: {
     title: "Conheça nosso time de doutores, mestres e estudantes.",
@@ -267,8 +276,7 @@ const pt: typeof en = {
   },
   projects: {
     allTitle: "Todos os Projetos",
-    allDescription:
-      "Explore nossa coleção completa de {count} projetos",
+    allDescription: "Explore nossa coleção completa de {count} projetos",
     search: "Busque projetos por nome ou descrição...",
     filters: "Filtros",
     sortName: "Nome",

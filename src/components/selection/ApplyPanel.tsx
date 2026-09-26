@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CalendarPlus, Download, Lock } from "lucide-react";
 import {
   googleCalendarUrl,
   icsFile,
+  phaseRanges,
+  rotationEnd,
   selectionStatus,
+  type CalendarEvent,
   type SelectionCycle,
 } from "@/lib/selection";
 import { useT } from "@/providers/LanguageProvider";
+import { useNow } from "./useNow";
 
 export default function ApplyPanel({
   cycle,
@@ -20,18 +23,16 @@ export default function ApplyPanel({
   formatDate: (iso: string) => string;
 }) {
   const t = useT().selection;
-  const [now, setNow] = useState(serverNow);
-
-  // Re-check every 30s so the button unlocks or locks at the exact deadline.
-  useEffect(() => {
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useNow(serverNow);
 
   const status = selectionStatus(cycle, now);
   const dated = cycle?.opens_at && cycle.closes_at ? cycle : undefined;
   const canApply = status === "open" && Boolean(cycle?.apply_url);
+  // Applications can be closed while the later phases are still running.
+  const underway = Boolean(
+    dated && status === "closed" && now <= rotationEnd(dated),
+  );
+  const showSchedule = Boolean(dated && (status !== "closed" || underway));
 
   const statusLine = !dated
     ? t.status.unannounced
@@ -43,17 +44,18 @@ export default function ApplyPanel({
 
   const downloadIcs = () => {
     if (!dated) return;
-    const blob = new Blob(
-      [
-        icsFile(
-          t.calendarTitle,
-          dated.opens_at!,
-          dated.closes_at!,
-          t.calendarDetails,
-        ),
-      ],
-      { type: "text/calendar" },
+    const events: CalendarEvent[] = phaseRanges(dated).flatMap((range, i) =>
+      range ? [{ title: `TAIL: ${t.phases[i].name}`, ...range }] : [],
     );
+    if (dated.results_at)
+      events.push({
+        title: `TAIL: ${t.results}`,
+        starts_at: dated.results_at,
+        ends_at: dated.results_at,
+      });
+    const blob = new Blob([icsFile(events, t.calendarDetails)], {
+      type: "text/calendar",
+    });
     const url = URL.createObjectURL(blob);
     const link = Object.assign(document.createElement("a"), {
       href: url,
@@ -64,7 +66,7 @@ export default function ApplyPanel({
   };
 
   return (
-    <div className="w-full max-w-[380px] border-l border-primary/40 pl-6">
+    <div className="w-full max-w-[380px] border-l border-[#20c5fe]/40 pl-6">
       <p className="flex items-start gap-2.5 text-[15px] font-medium text-white">
         <span
           aria-hidden="true"
@@ -72,7 +74,7 @@ export default function ApplyPanel({
             status === "open"
               ? "bg-primary shadow-glow motion-safe:animate-pulse"
               : status === "upcoming"
-                ? "bg-primary/60"
+                ? "bg-[#20c5fe]/60"
                 : "bg-neutral"
           }`}
         />
@@ -80,16 +82,24 @@ export default function ApplyPanel({
       </p>
       {(status === "closed" || !dated) && (
         <p className="mt-1 pl-[18px] text-sm text-neutral">
-          {t.status.nextRound}
+          {underway
+            ? t.status.underway.replace("{label}", dated!.label)
+            : t.status.nextRound}
         </p>
       )}
 
-      {dated && status !== "closed" && (
+      {showSchedule && dated && (
         <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm tabular-nums">
           <dt className="text-neutral">{t.opens}</dt>
           <dd className="text-white/90">{formatDate(dated.opens_at!)}</dd>
           <dt className="text-neutral">{t.closes}</dt>
           <dd className="text-white/90">{formatDate(dated.closes_at!)}</dd>
+          {dated.results_at && (
+            <>
+              <dt className="text-neutral">{t.results}</dt>
+              <dd className="text-white/90">{formatDate(dated.results_at)}</dd>
+            </>
+          )}
         </dl>
       )}
 
@@ -115,7 +125,7 @@ export default function ApplyPanel({
         </button>
       )}
 
-      {dated && status !== "closed" && (
+      {showSchedule && dated && (
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
           <a
             href={googleCalendarUrl(

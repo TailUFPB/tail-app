@@ -2,6 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   currentCycle,
+  phaseRanges,
+  phaseState,
+  rotationEnd,
   selectionCycles,
   selectionStatus,
 } from "../src/common/lib/selection";
@@ -51,43 +54,86 @@ test("current cycle is the one that opens last", () => {
   assert.equal(currentCycle([cycle("2020.2", null, null)]), undefined);
 });
 
+test("phases follow the application window and report their state", () => {
+  const c = {
+    ...cycle(
+      "2026.2",
+      "2026-10-01T00:00:00-03:00",
+      "2026-10-15T23:59:00-03:00",
+    ),
+    phases: {
+      notebook: {
+        starts_at: "2026-10-17T00:00:00-03:00",
+        ends_at: "2026-10-24T23:59:00-03:00",
+      },
+    },
+    results_at: "2026-11-20T18:00:00-03:00",
+  };
+  const [application, notebook, group] = phaseRanges(c);
+  assert.equal(application?.ends_at, c.closes_at);
+  assert.equal(notebook?.starts_at, c.phases.notebook.starts_at);
+  assert.equal(group, null);
+  const at = (iso: string) => Date.parse(iso);
+  assert.equal(
+    phaseState(notebook!, at("2026-10-16T12:00:00-03:00")),
+    "upcoming",
+  );
+  assert.equal(
+    phaseState(notebook!, at("2026-10-20T12:00:00-03:00")),
+    "active",
+  );
+  assert.equal(phaseState(notebook!, at("2026-10-25T00:00:00-03:00")), "done");
+  assert.equal(rotationEnd(c), at(c.results_at));
+});
+
+const DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?-03:00$/;
+
 test("selection.json is well formed", () => {
   const labels = new Set<string>();
-  for (const cycle of selectionCycles) {
-    assert.ok(!labels.has(cycle.label), `duplicate label ${cycle.label}`);
-    labels.add(cycle.label);
+  for (const c of selectionCycles) {
+    assert.ok(!labels.has(c.label), `duplicate label ${c.label}`);
+    labels.add(c.label);
     assert.equal(
-      Boolean(cycle.opens_at),
-      Boolean(cycle.closes_at),
-      `${cycle.label}: set opens_at and closes_at together`,
+      Boolean(c.opens_at),
+      Boolean(c.closes_at),
+      `${c.label}: set opens_at and closes_at together`,
     );
-    for (const date of [cycle.opens_at, cycle.closes_at]) {
-      if (!date) continue;
+    const dates = [
+      c.opens_at,
+      c.closes_at,
+      ...Object.values(c.phases ?? {}).flatMap((r) => [r.starts_at, r.ends_at]),
+      c.results_at,
+    ].filter((d): d is string => Boolean(d));
+    for (const date of dates) {
       assert.match(
         date,
-        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?-03:00$/,
-        `${cycle.label}: use a date like 2026-10-15T23:59:00-03:00`,
+        DATE,
+        `${c.label}: use a date like 2026-10-15T23:59:00-03:00, got ${date}`,
       );
       assert.ok(
         !Number.isNaN(Date.parse(date)),
-        `${cycle.label}: invalid date ${date}`,
+        `${c.label}: invalid date ${date}`,
       );
     }
-    if (cycle.opens_at && cycle.closes_at)
+    // Phases run in order, each one ending after it starts.
+    const ordered = [
+      ...phaseRanges(c).flatMap((r) => (r ? [r.starts_at, r.ends_at] : [])),
+      c.results_at,
+    ]
+      .filter((d): d is string => Boolean(d))
+      .map(Date.parse);
+    ordered.forEach((time, i) =>
       assert.ok(
-        Date.parse(cycle.closes_at) > Date.parse(cycle.opens_at),
-        `${cycle.label}: closes_at must be after opens_at`,
-      );
-    for (const url of [
-      cycle.apply_url,
-      cycle.instagram_url,
-      cycle.notebook_url,
-    ])
+        i === 0 || time >= ordered[i - 1],
+        `${c.label}: dates must be in phase order`,
+      ),
+    );
+    for (const url of [c.apply_url, c.instagram_url, c.notebook_url])
       if (url)
         assert.match(
           url,
           /^https:\/\//,
-          `${cycle.label}: links must start with https://`,
+          `${c.label}: links must start with https://`,
         );
   }
 });
