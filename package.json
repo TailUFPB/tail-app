@@ -9,6 +9,7 @@
     "lint": "next lint",
     "sync-data": "python3 scripts/sync_tail_data.py",
     "head:demo": "tsx scripts/seed-head.ts",
+    "import-projects": "tsx scripts/import-projects.ts",
     "test:head": "tsx --test tests/head.test.ts",
     "typecheck": "tsc --noEmit"
   },
