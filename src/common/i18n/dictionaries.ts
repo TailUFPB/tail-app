@@ -18,7 +18,7 @@ const en = {
     ds: "Data Science",
   },
   home: {
-    title: ["Tech AI League", "from UFPB"],
+    title: ["Technology and", "Artificial Intelligence", "League from UFPB"],
     description:
       "Community of students and professionals dedicated to the development of Artificial Intelligence.",
     aboutTail: {
@@ -111,7 +111,7 @@ const pt: typeof en = {
     ds: "Ciência de Dados",
   },
   home: {
-    title: ["Tech AI League", "da UFPB"],
+    title: ["Liga de Tecnologia e", "Inteligência Artificial", "da UFPB"],
     description:
       "Comunidade de estudantes e profissionais dedicada ao desenvolvimento de Inteligência Artificial.",
     aboutTail: {
