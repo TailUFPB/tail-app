@@ -95,12 +95,8 @@ const AbstractFig: React.FC<FigProps> = ({ width = 420, height = 327 }) => {
         transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
         <motion.div
-          animate={reduceMotion ? undefined : { y: hovered ? -14 : [0, -8, 0] }}
-          transition={
-            hovered
-              ? { duration: 0.3, ease: "easeInOut" }
-              : { duration: 4, repeat: Infinity, ease: "easeInOut" }
-          }
+          animate={reduceMotion ? undefined : { y: hovered ? -14 : 0 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
         >
           <Image
             src="/tail-network.png"
