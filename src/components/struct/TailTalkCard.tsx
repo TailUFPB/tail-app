@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Calendar, Instagram, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar } from "lucide-react";
 import type { Language } from "@/common/i18n/dictionaries";
 
 export interface TailTalkSpeaker {
@@ -44,15 +44,11 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
       className="group relative flex h-[395px] w-[330px] shrink-0 select-none flex-col justify-between overflow-hidden rounded-2xl border border-[#2a2c2e] bg-[#161718] p-6 transition-colors duration-300 hover:border-[#20c5fe]/50 hover:shadow-[0_0_30px_rgba(32,197,254,0.10)] sm:w-[365px]"
     >
       <div>
-        {/* Top category/company badge + Instagram icon (matching neutral tone before hover) */}
+        {/* Top category/company badge */}
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a2c2e] bg-[#1c1e1f] px-3 py-1 text-[11px] font-medium tracking-wide text-[var(--head-muted)] transition-colors duration-300 group-hover:border-[#20c5fe]/40 group-hover:text-[#20c5fe]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--head-muted)] transition-colors duration-300 group-hover:bg-[#20c5fe]" />
             {talk.edition[lang]}
-          </span>
-
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2a2c2e] bg-[#1c1e1f] text-[var(--head-muted)] transition-colors duration-300 group-hover:border-[#20c5fe]/40 group-hover:text-[#20c5fe]">
-            <Instagram size={15} />
           </span>
         </div>
 
@@ -130,14 +126,10 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
 
       {/* Footer metadata & CTA */}
       <div className="border-t border-[#26282a] pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--head-muted)]">
+        <div className="flex items-center gap-2 text-[11.5px] text-[var(--head-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <Calendar size={13} className="text-[#20c5fe]" />
             {talk.date}
-          </span>
-          <span className="inline-flex items-center gap-1 truncate">
-            <MapPin size={13} className="shrink-0 text-[#20c5fe]" />
-            <span className="truncate">{talk.location}</span>
           </span>
         </div>
 
