@@ -7,6 +7,7 @@ const en = {
     home: "Home",
     projects: "Projects",
     team: "Team",
+    selection: "Selection process",
   },
   common: {
     learnMore: "Learn more",
@@ -55,9 +56,8 @@ const en = {
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
     tagline: "Research group at UFPB, João Pessoa - PB.",
-    site: "Site",
+    site: "TAIL",
     contact: "Contact",
-    admin: "Admin sign-in",
     rights: "All rights reserved.",
   },
   team: {
@@ -100,6 +100,7 @@ const pt: typeof en = {
     home: "Início",
     projects: "Projetos",
     team: "Time",
+    selection: "Processo seletivo",
   },
   common: {
     learnMore: "Saiba mais",
@@ -148,9 +149,8 @@ const pt: typeof en = {
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
     tagline: "Grupo de pesquisa na UFPB, João Pessoa - PB.",
-    site: "Site",
+    site: "TAIL",
     contact: "Contato",
-    admin: "Entrar como admin",
     rights: "Todos os direitos reservados.",
   },
   team: {
