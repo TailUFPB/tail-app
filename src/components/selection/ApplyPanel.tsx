@@ -1,12 +1,9 @@
 "use client";
 
-import { Download, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import {
-  icsFile,
-  phaseRanges,
   rotationEnd,
   selectionStatus,
-  type CalendarEvent,
   type SelectionCycle,
 } from "@/lib/selection";
 import { useT } from "@/providers/LanguageProvider";
@@ -40,29 +37,6 @@ export default function ApplyPanel({
       : status === "upcoming"
         ? t.status.upcoming.replace("{date}", formatDate(dated.opens_at!))
         : t.status.closed;
-
-  const downloadIcs = () => {
-    if (!dated) return;
-    const events: CalendarEvent[] = phaseRanges(dated).flatMap((range, i) =>
-      range ? [{ title: `TAIL: ${t.phases[i].name}`, ...range }] : [],
-    );
-    if (dated.results_at)
-      events.push({
-        title: `TAIL: ${t.results}`,
-        starts_at: dated.results_at,
-        ends_at: dated.results_at,
-      });
-    const blob = new Blob([icsFile(events, t.calendarDetails)], {
-      type: "text/calendar",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = Object.assign(document.createElement("a"), {
-      href: url,
-      download: `tail-selection-${dated.label}.ics`,
-    });
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <div className="w-full max-w-[380px] border-l border-[#20c5fe]/40 pl-6">
@@ -121,17 +95,6 @@ export default function ApplyPanel({
           {status === "upcoming" && dated
             ? t.applyOpensOn.replace("{date}", formatDate(dated.opens_at!))
             : t.applyClosed}
-        </button>
-      )}
-
-      {showSchedule && dated && (
-        <button
-          type="button"
-          onClick={downloadIcs}
-          className="mt-4 flex items-center gap-1.5 text-[13px] text-[#a2a5a7] transition-colors hover:text-primary"
-        >
-          <Download size={14} aria-hidden="true" />
-          {t.downloadIcs}
         </button>
       )}
     </div>

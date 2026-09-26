@@ -115,11 +115,6 @@ export default function SelectionContent({
                 {range && (
                   <p className="mt-4 flex items-center gap-2 text-[13px] tabular-nums text-white/80">
                     {formatRange(range.starts_at, range.ends_at)}
-                    {state === "active" && (
-                      <span className="rounded-full bg-[#20c5fe]/15 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                        {t.phaseNow}
-                      </span>
-                    )}
                   </p>
                 )}
                 <h3

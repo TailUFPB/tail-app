@@ -79,32 +79,3 @@ export function rotationEnd(cycle: SelectionCycle) {
   ].filter((date): date is string => Boolean(date));
   return Math.max(...dates.map(Date.parse));
 }
-
-const calendarStamp = (iso: string) =>
-  new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
-
-export type CalendarEvent = {
-  title: string;
-  starts_at: string;
-  ends_at: string;
-};
-
-export function icsFile(events: CalendarEvent[], details: string) {
-  const stamp = calendarStamp(new Date().toISOString());
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//TAIL//Selection process//EN",
-    ...events.flatMap((event, i) => [
-      "BEGIN:VEVENT",
-      `UID:tail-selection-${calendarStamp(events[0].starts_at)}-${i}@tail`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART:${calendarStamp(event.starts_at)}`,
-      `DTEND:${calendarStamp(event.ends_at)}`,
-      `SUMMARY:${event.title}`,
-      `DESCRIPTION:${details.replace(/\n/g, "\\n")}`,
-      "END:VEVENT",
-    ]),
-    "END:VCALENDAR",
-  ].join("\r\n");
-}
