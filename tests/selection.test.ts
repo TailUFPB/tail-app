@@ -18,7 +18,6 @@ const cycle = (
   opens_at,
   closes_at,
   apply_url: null,
-  instagram_url: null,
   notebook_url: null,
 });
 
@@ -128,7 +127,7 @@ test("selection.json is well formed", () => {
         `${c.label}: dates must be in phase order`,
       ),
     );
-    for (const url of [c.apply_url, c.instagram_url, c.notebook_url])
+    for (const url of [c.apply_url, c.notebook_url])
       if (url)
         assert.match(
           url,

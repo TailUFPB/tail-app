@@ -1,8 +1,7 @@
 "use client";
 
-import { CalendarPlus, Download, Lock } from "lucide-react";
+import { Download, Lock } from "lucide-react";
 import {
-  googleCalendarUrl,
   icsFile,
   phaseRanges,
   rotationEnd,
@@ -126,30 +125,14 @@ export default function ApplyPanel({
       )}
 
       {showSchedule && dated && (
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
-          <a
-            href={googleCalendarUrl(
-              t.calendarTitle,
-              dated.opens_at!,
-              dated.closes_at!,
-              t.calendarDetails,
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[#a2a5a7] transition-colors hover:text-primary"
-          >
-            <CalendarPlus size={14} aria-hidden="true" />
-            {t.addToGoogle}
-          </a>
-          <button
-            type="button"
-            onClick={downloadIcs}
-            className="inline-flex items-center gap-1.5 text-[#a2a5a7] transition-colors hover:text-primary"
-          >
-            <Download size={14} aria-hidden="true" />
-            {t.downloadIcs}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={downloadIcs}
+          className="mt-4 flex items-center gap-1.5 text-[13px] text-[#a2a5a7] transition-colors hover:text-primary"
+        >
+          <Download size={14} aria-hidden="true" />
+          {t.downloadIcs}
+        </button>
       )}
     </div>
   );

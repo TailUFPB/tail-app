@@ -5,7 +5,6 @@ export type SelectionCycle = {
   opens_at: string | null;
   closes_at: string | null;
   apply_url: string | null;
-  instagram_url: string | null;
   notebook_url: string | null;
   /** Optional dates for the phases after the application window. */
   phases?: Partial<Record<"notebook" | "group" | "interview", DateRange>>;
@@ -83,22 +82,6 @@ export function rotationEnd(cycle: SelectionCycle) {
 
 const calendarStamp = (iso: string) =>
   new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
-
-export function googleCalendarUrl(
-  title: string,
-  opensAt: string,
-  closesAt: string,
-  details: string,
-) {
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: title,
-    dates: `${calendarStamp(opensAt)}/${calendarStamp(closesAt)}`,
-    details,
-    ctz: SELECTION_TIME_ZONE,
-  });
-  return `https://calendar.google.com/calendar/render?${params}`;
-}
 
 export type CalendarEvent = {
   title: string;
