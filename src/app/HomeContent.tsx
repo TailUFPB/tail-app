@@ -16,6 +16,7 @@ import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import StatsSection from "@/components/struct/StatsSection";
 import FellowsSection from "@/components/struct/FellowsSection";
+import TailTalksSection from "@/components/struct/TailTalksSection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import MainTitle from "@/components/comp/MainTitle";
 
@@ -69,6 +70,7 @@ export default function HomeContent({
         description={t.home.excellence.description}
       />
       <FellowsSection />
+      <TailTalksSection />
       <TopicSection>
         <TopicCard
           icon={<Award size={24} />}

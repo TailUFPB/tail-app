@@ -21,7 +21,8 @@ type ProjectsGridProps = {
 };
 
 type SortOption = "name-asc" | "name-desc" | "type-asc" | "type-desc" | "date-asc" | "date-desc";
-type FilterType = "all" | "Aplicação" | "Educativo" | "Outro";
+/** "all", or any `tipo_proj` present in the data. */
+type FilterType = string;
 type FilterStatus = "all" | "completed" | "in-progress";
 
 export default function ProjectsGrid({

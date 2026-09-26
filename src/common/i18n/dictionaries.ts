@@ -23,7 +23,7 @@ const en = {
     ds: "Data Science",
   },
   home: {
-    title: ["Tech AI League", "from UFPB"],
+    title: ["Technology and", "Artificial Intelligence", "League from UFPB"],
     description:
       "Community of students and professionals dedicated to the development of Artificial Intelligence.",
     aboutTail: {
@@ -56,6 +56,16 @@ const en = {
   },
   fellows: {
     title: "Estudar Fellows",
+  },
+  tailTalks: {
+    eyebrow: "Community & Knowledge",
+    title: "TAIL Talks",
+    subtitle:
+      "Special editions bringing industry leaders, engineers, and researchers to share real-world experiences in technology.",
+    editionsBadge: "Editions",
+    guestsBadge: "Invited Speakers",
+    dragHint: "Drag to explore",
+    viewOnInstagram: "View post on Instagram",
   },
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
@@ -550,7 +560,7 @@ const pt: typeof en = {
     ds: "Ciência de Dados",
   },
   home: {
-    title: ["Tech AI League", "da UFPB"],
+    title: ["Liga de Tecnologia e", "Inteligência Artificial", "da UFPB"],
     description:
       "Comunidade de estudantes e profissionais dedicada ao desenvolvimento de Inteligência Artificial.",
     aboutTail: {
@@ -583,6 +593,16 @@ const pt: typeof en = {
   },
   fellows: {
     title: "Fellows da Estudar",
+  },
+  tailTalks: {
+    eyebrow: "Comunidade & Conhecimento",
+    title: "TAIL Talks",
+    subtitle:
+      "Encontros especiais que conectam líderes da indústria, engenheiros e pesquisadores para compartilhar experiências reais em tecnologia.",
+    editionsBadge: "Edições",
+    guestsBadge: "Convidados",
+    dragHint: "Arraste para explorar",
+    viewOnInstagram: "Ver post no Instagram",
   },
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
