@@ -40,6 +40,13 @@ const Header = () => {
               <HeaderLink href="/team">{t.nav.team}</HeaderLink>
 
               <HeaderLink href="/blog">HEAD <span className="head-nav-dot" /></HeaderLink>
+
+              <Link
+                href="/selection"
+                className="ml-2 inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-semibold text-[#06202b] transition-[transform,background-color] duration-150 hover:bg-[#4fd3fe] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {t.nav.apply}
+              </Link>
             </div>
           </div>
           <ToggleLang />
