@@ -66,6 +66,8 @@ const en = {
     guestsBadge: "Invited Speakers",
     dragHint: "Drag to explore",
     viewOnInstagram: "View post on Instagram",
+    previous: "Previous TAIL Talk",
+    next: "Next TAIL Talk",
   },
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
@@ -603,6 +605,8 @@ const pt: typeof en = {
     guestsBadge: "Convidados",
     dragHint: "Arraste para explorar",
     viewOnInstagram: "Ver post no Instagram",
+    previous: "TAIL Talk anterior",
+    next: "Próximo TAIL Talk",
   },
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",

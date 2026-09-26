@@ -95,7 +95,7 @@ export default function TailTalksSection() {
             <button
               type="button"
               onClick={() => scrollByStep("prev")}
-              aria-label="Previous TAIL Talk"
+              aria-label={t.tailTalks.previous}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2a2c2e] bg-[#161718] text-[var(--head-text)] transition-colors hover:border-[#20c5fe]/60 hover:text-[#20c5fe]"
             >
               <ChevronLeft size={18} />
@@ -104,7 +104,7 @@ export default function TailTalksSection() {
             <button
               type="button"
               onClick={() => scrollByStep("next")}
-              aria-label="Next TAIL Talk"
+              aria-label={t.tailTalks.next}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2a2c2e] bg-[#161718] text-[var(--head-text)] transition-colors hover:border-[#20c5fe]/60 hover:text-[#20c5fe]"
             >
               <ChevronRight size={18} />
