@@ -42,6 +42,15 @@ async function initialize() {
       id TEXT PRIMARY KEY, post_id TEXT NOT NULL REFERENCES head_posts(id), mime TEXT NOT NULL,
       size INTEGER NOT NULL, name TEXT NOT NULL
     )`,
+      // Keyed by translation_key so every language edition shares one count.
+      `CREATE TABLE IF NOT EXISTS head_likes (
+      translation_key TEXT NOT NULL, visitor TEXT NOT NULL, created_at TEXT NOT NULL,
+      PRIMARY KEY (translation_key, visitor)
+    )`,
+      `CREATE TABLE IF NOT EXISTS head_shares (
+      translation_key TEXT NOT NULL, visitor TEXT NOT NULL, target TEXT NOT NULL, created_at TEXT NOT NULL,
+      PRIMARY KEY (translation_key, visitor, target)
+    )`,
     ],
     "write",
   );

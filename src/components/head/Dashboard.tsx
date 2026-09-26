@@ -2,10 +2,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Plus, Star, ArrowUpRight } from "lucide-react";
+import { Plus, Star, ArrowUpRight, Heart, Share2 } from "lucide-react";
 import { postStatus, dateLabel, type Post } from "@/lib/head/types";
+import type { ReactionCounts } from "@/lib/head/reactions";
 import { UnderlineFilter } from "./UnderlineFilter";
-export function Dashboard({ posts }: { posts: Post[] }) {
+export function Dashboard({
+  posts,
+  reactions = {},
+}: {
+  posts: Post[];
+  reactions?: ReactionCounts;
+}) {
   const router = useRouter();
   const [filter, setFilter] = useState("All posts");
   const [busy, setBusy] = useState(false);
@@ -31,6 +38,8 @@ export function Dashboard({ posts }: { posts: Post[] }) {
       setBusy(false);
     }
   }
+  const countOf = (post: Post) =>
+    reactions[post.translationKey || post.id] ?? { likes: 0, shares: 0 };
   const visible = posts.filter(
     (post) => filter === "All posts" || postStatus(post) === filter,
   );
@@ -71,6 +80,7 @@ export function Dashboard({ posts }: { posts: Post[] }) {
               <tr>
                 <th>Post</th>
                 <th>Status</th>
+                <th className="head-hide-mobile">Reactions</th>
                 <th className="head-hide-mobile">Last saved</th>
                 <th>
                   <span className="sr-only">Actions</span>
@@ -101,6 +111,21 @@ export function Dashboard({ posts }: { posts: Post[] }) {
                         JSON.stringify(post.draft) && (
                         <small>Unpublished edits</small>
                       )}
+                  </td>
+                  <td className="head-hide-mobile">
+                    {post.live ? (
+                      <span
+                        className="head-reaction-counts"
+                        aria-label={`${countOf(post).likes} likes, ${countOf(post).shares} forwards (all languages)`}
+                      >
+                        <Heart size={13} aria-hidden="true" />
+                        {countOf(post).likes}
+                        <Share2 size={13} aria-hidden="true" />
+                        {countOf(post).shares}
+                      </span>
+                    ) : (
+                      "-"
+                    )}
                   </td>
                   <td className="head-hide-mobile">
                     {dateLabel(post.savedAt)}

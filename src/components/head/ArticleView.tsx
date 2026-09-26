@@ -9,14 +9,17 @@ import {
 import { articleHeadings } from "@/lib/head/markdown";
 import { Contents } from "./Contents";
 import { Markdown } from "./Markdown";
-import { ShareButton } from "./ShareButton";
+import { Reactions } from "./Reactions";
+import type { Reactions as ReactionCounts } from "@/lib/head/reactions";
 
 export function ArticleView({
   article,
   preview = false,
+  reactions,
 }: {
   article: Article;
   preview?: boolean;
+  reactions?: ReactionCounts;
 }) {
   return (
     <article
@@ -71,7 +74,13 @@ export function ArticleView({
                 ` · Updated ${dateLabel(article.updatedAt, article.language)}`}
             </span>
           </div>
-          {!preview && <ShareButton />}
+          {!preview && reactions && (
+            <Reactions
+              slug={article.slug}
+              title={article.title}
+              initial={reactions}
+            />
+          )}
         </div>
       </header>
       {article.cover && (

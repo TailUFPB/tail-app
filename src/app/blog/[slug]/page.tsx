@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { listArticles } from "@/lib/head/store";
+import { reactionsFor, VISITOR_COOKIE } from "@/lib/head/reactions";
 import { ArticleView } from "@/components/head/ArticleView";
 import { selectArticleVersions } from "@/lib/head/types";
 import { StoryCard } from "@/components/head/StoryCard";
@@ -47,6 +49,10 @@ export default async function ArticlePage({
   const articles = await listArticles();
   const article = articles.find((post) => post.slug === slug);
   if (!article) notFound();
+  const reactions = await reactionsFor(
+    article.slug,
+    (await cookies()).get(VISITOR_COOKIE)?.value ?? null,
+  );
   const related = selectArticleVersions(
     articles.filter(
       (post) =>
@@ -64,7 +70,7 @@ export default async function ArticlePage({
   return (
     <main id="main-content" className="head-scope head-public">
       <div className="head-container">
-        <ArticleView article={article} />
+        <ArticleView article={article} reactions={reactions} />
         {related.length > 0 && (
           <section className="head-related">
             <div className="head-section-heading">
