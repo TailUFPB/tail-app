@@ -68,7 +68,6 @@ const en = {
     tagline: "Research group at UFPB, João Pessoa - PB.",
     site: "Site",
     contact: "Contact",
-    admin: "Admin sign-in",
     rights: "All rights reserved.",
   },
   team: {
@@ -172,7 +171,6 @@ const pt: typeof en = {
     tagline: "Grupo de pesquisa na UFPB, João Pessoa - PB.",
     site: "Site",
     contact: "Contato",
-    admin: "Entrar como admin",
     rights: "Todos os direitos reservados.",
   },
   team: {
