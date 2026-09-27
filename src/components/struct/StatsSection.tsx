@@ -3,10 +3,13 @@
 import Section from "@/components/comp/Section";
 import StatCard from "@/components/struct/StatCard";
 import STATS from "@/data/stats.json";
-import { useT } from "@/providers/LanguageProvider";
+import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function StatsSection() {
-  const t = useT();
+  const { t, lang } = useLanguage();
+  const formattedUpdateData = new Intl.DateTimeFormat(lang, {
+    dateStyle: "long",
+  }).format(new Date(STATS.updateData));
 
   return (
     <Section
@@ -37,6 +40,10 @@ export default function StatsSection() {
           ))}
         </div>
       </div>
+
+      <p className="text-sm text-muted-foreground">
+        {t.stats.lastUpdated}: {formattedUpdateData}
+      </p>
     </Section>
   );
 }

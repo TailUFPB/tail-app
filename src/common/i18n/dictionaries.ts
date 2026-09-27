@@ -48,6 +48,7 @@ const en = {
       "Community Members",
       "Projects",
     ],
+    lastUpdated: "Last updated",
   },
   fellows: {
     title: "Estudar Fellows",
@@ -151,6 +152,7 @@ const pt: typeof en = {
       "Membros da Comunidade",
       "Projetos",
     ],
+    lastUpdated: "Última atualização",
   },
   fellows: {
     title: "Fellows da Estudar",
