@@ -12,15 +12,15 @@
     ],
     "metrics": [
         {
-            "value": "1200+",
+            "value": "1000+",
             "label": "Historic Enrollments"
         },
         {
-            "value": "200+",
+            "value": "220+",
             "label": "Community Members"
         },
         {
-            "value": "50+",
+            "value": "45+",
             "label": "Projects"
         }
     ],
