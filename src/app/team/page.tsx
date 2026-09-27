@@ -8,6 +8,8 @@ import CycleTeamSection from "@/components/struct/CycleTeamSection";
 import { useT } from "@/providers/LanguageProvider";
 import TEACHERS from "@/data/teachers.json";
 import FOUNDERS from "@/data/founders.json";
+import PRESIDENCE_2026_2 from "@/data/2026-2/presidence.json";
+import DIRECTORS_2026_2 from "@/data/2026-2/directors.json";
 import PRESIDENCE_2026_1 from "@/data/2026-1/presidence.json";
 import DIRECTORS_2026_1 from "@/data/2026-1/directors.json";
 import PRESIDENCE_2025 from "@/data/2025/presidence.json";
@@ -23,6 +25,10 @@ export default function Page() {
   const t = useT();
 
   const cycleData = {
+    "2026-2": {
+      presidence: PRESIDENCE_2026_2,
+      directors: DIRECTORS_2026_2,
+    },
     "2026-1": {
       presidence: PRESIDENCE_2026_1,
       directors: DIRECTORS_2026_1,
@@ -45,7 +51,14 @@ export default function Page() {
     },
   };
 
-  const availableCycles = ["2026-1", "2025", "2024-2", "2023-2", "2023-1"];
+  const availableCycles = [
+    "2026-2",
+    "2026-1",
+    "2025",
+    "2024-2",
+    "2023-2",
+    "2023-1",
+  ];
 
   return (
     <main className="w-full">
@@ -91,7 +104,6 @@ export default function Page() {
       <CycleTeamSection
         cycleData={cycleData}
         availableCycles={availableCycles}
-        defaultCycle="2026-1"
       />
     </main>
   );

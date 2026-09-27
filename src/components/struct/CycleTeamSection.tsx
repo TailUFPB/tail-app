@@ -25,6 +25,20 @@ type CycleData = {
   };
 };
 
+/** Shrinks columns until the last row has 0 or 2+ items, never a lone 1. */
+function getSafeColumns(count: number, preferred = 4) {
+  if (count <= preferred) return count || preferred;
+  let cols = preferred;
+  while (cols > 2 && count % cols === 1) cols--;
+  return cols;
+}
+
+/** Container width that fits exactly `preferred` avatars per row (WhoCard width + gap-12/3rem), so flex-wrap breaks lines there and justify-center centers the remainder. */
+function rowWidth(count: number, preferred: number, cardRem: number) {
+  const cols = getSafeColumns(count, preferred);
+  return `calc(${cols} * ${cardRem}rem + ${cols - 1} * 3rem)`;
+}
+
 type CycleTeamSectionProps = {
   cycleData: CycleData;
   availableCycles: string[];
@@ -42,6 +56,12 @@ export default function CycleTeamSection({
   );
 
   const currentData = cycleData[selectedCycle];
+  const presidenceNames = new Set(
+    currentData?.presidence.map((member) => member.name),
+  );
+  const directors = currentData?.directors.filter(
+    (member) => !presidenceNames.has(member.name),
+  );
 
   return (
     <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
@@ -85,8 +105,16 @@ export default function CycleTeamSection({
       <p className="mt-8">
         <span>{t.team.directors}</span>
       </p>
-      <div className="flex justify-center flex-row gap-12 max-w-[800px] flex-wrap">
-        {currentData?.directors.map((member, index) => (
+      <div
+        className="flex flex-wrap justify-center gap-12 mx-auto w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
+        style={
+          {
+            "--w-mobile": rowWidth(directors?.length ?? 0, 2, 4),
+            "--w-desktop": rowWidth(directors?.length ?? 0, 4, 7),
+          } as React.CSSProperties
+        }
+      >
+        {directors?.map((member, index) => (
           <WhoCard
             key={index}
             name={member.name}
