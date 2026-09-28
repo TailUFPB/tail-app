@@ -1,15 +1,15 @@
 [
     {
         "name": "Itamar Rocha",
-        "picture": "/images/Itamar.jpg"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Itamar.jpg"
     },
     {
         "name": "João Pedro",
-        "picture": "/images/JoaoPedro.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JoaoPedro.png"
     },
     {
         "name": "Guilherme Jácome",
-        "picture": "/images/JoaoPedro.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Guilherme.png"
     },
     {
         "name": "Rômulo Henri",
@@ -17,11 +17,11 @@
     },
     {
         "name": "Kaiky Maia",
-        "picture": "/images/KaikyMaia.jpeg"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/KaikyMaia.jpeg"
     },
     {
         "name": "Felipe Duarte",
-        "picture": "/images/Felipe.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Felipe.png"
     },
     {
         "name": "Nicholas Rodriguês",
