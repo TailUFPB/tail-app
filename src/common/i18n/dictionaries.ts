@@ -7,6 +7,8 @@ const en = {
     home: "Home",
     projects: "Projects",
     team: "Team",
+    selection: "Selection process",
+    apply: "Apply",
   },
   common: {
     learnMore: "Learn more",
@@ -48,11 +50,7 @@ const en = {
       "AI League in Paraíba",
       "AI League in Northeast",
     ],
-    metrics: [
-      "Historic Enrollments",
-      "Community Members",
-      "Projects",
-    ],
+    metrics: ["Historic Enrollments", "Community Members", "Projects"],
     lastUpdated: "Last updated",
   },
   fellows: {
@@ -73,9 +71,98 @@ const en = {
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
     tagline: "Research group at UFPB, João Pessoa - PB.",
-    site: "Site",
+    site: "TAIL",
     contact: "Contact",
     rights: "All rights reserved.",
+  },
+  selection: {
+    title: "Selection process",
+    description:
+      "TAIL opens applications twice a year. Four phases show us what you know, how you work with others, and what you want from the league.",
+    status: {
+      open: "Applications are open until {date}.",
+      upcoming: "Applications open on {date}.",
+      closed: "Applications are closed.",
+      unannounced: "Dates for the next rotation haven't been announced yet.",
+      nextRound:
+        "We open twice a year. Follow our Instagram for the next dates.",
+      underway:
+        "The {label} rotation is under way. See the schedule below for the next phases.",
+    },
+    opens: "Opens",
+    closes: "Closes",
+    apply: "Apply now",
+    applyOpensOn: "Opens {date}",
+    applyClosed: "Applications closed",
+    results: "Results",
+    phasesTitle: "How it works",
+    scheduleFor: "Dates for the {label} rotation, in João Pessoa time.",
+    phaseDone: "Done",
+    resultsOn: "Final results on {date}.",
+    phases: [
+      {
+        name: "Initial screening",
+        focus: "Application",
+        text: "Apply through the form while applications are open. We review every application before moving on to the notebooks.",
+      },
+      {
+        name: "Notebook phase",
+        focus: "Technical knowledge",
+        text: "You get Jupyter notebooks with questions on machine learning, data science, computer vision and more. They show us where you stand in technology and AI.",
+      },
+      {
+        name: "Group phase",
+        focus: "Teamwork",
+        text: "We form random groups of five and give each one a random topic. Together you shape the idea for an MVP, so we can see how you work as a team, a skill everyone at TAIL needs.",
+      },
+      {
+        name: "Interview",
+        focus: "Goals",
+        text: "We interview each candidate with questions drawn from what we saw in the first phases, to get to know you and what you want to get out of TAIL.",
+      },
+    ],
+    archiveTitle: "Every rotation",
+    archiveDescription:
+      "Every phase 2 notebook we've used is public. Open a rotation to see its notebook on GitHub.",
+    files: "{label} rotation",
+    notebook: "Notebook",
+    noFiles: "No files for this rotation.",
+    faqTitle: "Frequently asked questions",
+    faqDescription: "Everything you need to know before applying to TAIL.",
+    faq: [
+      {
+        q: "Do I have to be a student at UFPB's Centro de Informática to apply?",
+        a: "No. TAIL has members studying all over the world, and our meetings are always remote. Twice a year we get together in person for a meetup in João Pessoa, PB.",
+      },
+      {
+        q: "Can I apply if I'm just starting college?",
+        a: "Yes. Some people have joined TAIL before they even started college. We're looking for people who are ready to learn and want to make a real impact on AI research and development.",
+      },
+      {
+        q: "Do I need to know AI already?",
+        a: "No. The notebook phase shows us where you stand, not whether you're already an expert. Curiosity and willingness to learn matter more than what you know today.",
+      },
+      {
+        q: "Can I apply again if I'm not selected?",
+        a: "Yes. You can apply again in any future rotation.",
+      },
+      {
+        q: "How much time does TAIL take each week?",
+        a: "Usually one meeting a week, though it depends on the directorate you join.",
+      },
+      {
+        q: "What do members actually do?",
+        a: "Each directorate researches the area it focuses on. Members build projects and do research together, and some of our work has recently been published at events.",
+      },
+      {
+        q: "What do I gain from joining TAIL?",
+        a: "A community of people who love making an impact and love teaching, and who are always ready to help you whenever you need it.",
+      },
+    ],
+    moreQuestions: "Still have questions?",
+    moreQuestionsText:
+      "Can't find what you're looking for? Send us an email and we'll get back to you.",
+    emailUs: "Email us",
   },
   team: {
     title: "Meet our team of doctors, masters and students.",
@@ -89,8 +176,7 @@ const en = {
   },
   projects: {
     allTitle: "All Projects",
-    allDescription:
-      "Explore our complete collection of {count} projects",
+    allDescription: "Explore our complete collection of {count} projects",
     search: "Search projects by name or description...",
     filters: "Filters",
     sortName: "Name",
@@ -546,6 +632,8 @@ const pt: typeof en = {
     home: "Início",
     projects: "Projetos",
     team: "Time",
+    selection: "Processo seletivo",
+    apply: "Inscreva-se",
   },
   common: {
     learnMore: "Saiba mais",
@@ -587,11 +675,7 @@ const pt: typeof en = {
       "Liga de IA da Paraíba",
       "Liga de IA do Nordeste",
     ],
-    metrics: [
-      "Inscrições Históricas",
-      "Membros da Comunidade",
-      "Projetos",
-    ],
+    metrics: ["Inscrições Históricas", "Membros da Comunidade", "Projetos"],
     lastUpdated: "Última atualização",
   },
   fellows: {
@@ -612,9 +696,98 @@ const pt: typeof en = {
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
     tagline: "Grupo de pesquisa na UFPB, João Pessoa - PB.",
-    site: "Site",
+    site: "TAIL",
     contact: "Contato",
     rights: "Todos os direitos reservados.",
+  },
+  selection: {
+    title: "Processo seletivo",
+    description:
+      "A TAIL abre inscrições duas vezes por ano. Quatro fases mostram o que você sabe, como trabalha em equipe e o que espera da liga.",
+    status: {
+      open: "Inscrições abertas até {date}.",
+      upcoming: "Inscrições abrem em {date}.",
+      closed: "Inscrições encerradas.",
+      unannounced: "As datas da próxima rotação ainda não foram divulgadas.",
+      nextRound:
+        "Abrimos duas vezes por ano. Acompanhe nosso Instagram para as próximas datas.",
+      underway:
+        "A rotação {label} está em andamento. Veja o cronograma abaixo para as próximas fases.",
+    },
+    opens: "Abertura",
+    closes: "Encerramento",
+    apply: "Inscreva-se",
+    applyOpensOn: "Abre em {date}",
+    applyClosed: "Inscrições encerradas",
+    results: "Resultado",
+    phasesTitle: "Como funciona",
+    scheduleFor: "Datas da rotação {label}, no horário de João Pessoa.",
+    phaseDone: "Concluída",
+    resultsOn: "Resultado final em {date}.",
+    phases: [
+      {
+        name: "Triagem inicial",
+        focus: "Inscrição",
+        text: "Inscreva-se pelo formulário enquanto as inscrições estiverem abertas. Analisamos cada inscrição antes da fase dos notebooks.",
+      },
+      {
+        name: "Fase dos notebooks",
+        focus: "Conhecimento técnico",
+        text: "Você recebe notebooks Jupyter com questões de aprendizado de máquina, ciência de dados, visão computacional e mais. Eles mostram onde você está em tecnologia e IA.",
+      },
+      {
+        name: "Fase em grupo",
+        focus: "Trabalho em equipe",
+        text: "Formamos grupos aleatórios de cinco pessoas, cada um com um tema sorteado. Juntos, vocês desenvolvem a ideia de um MVP, e assim vemos como você trabalha em equipe, algo essencial para todos na TAIL.",
+      },
+      {
+        name: "Entrevista",
+        focus: "Objetivos",
+        text: "Entrevistamos cada candidato com perguntas baseadas no que observamos nas fases anteriores, para conhecer você e o que quer levar da TAIL.",
+      },
+    ],
+    archiveTitle: "Todas as rotações",
+    archiveDescription:
+      "Todos os notebooks da 2ª fase que usamos são públicos. Abra uma rotação para ver o notebook no GitHub.",
+    files: "Rotação {label}",
+    notebook: "Notebook",
+    noFiles: "Sem arquivos para esta rotação.",
+    faqTitle: "Perguntas frequentes",
+    faqDescription: "Tudo o que você precisa saber antes de se inscrever na TAIL.",
+    faq: [
+      {
+        q: "Preciso ser aluno do Centro de Informática da UFPB para me inscrever?",
+        a: "Não. A TAIL tem membros estudando em vários lugares do mundo, e nossas reuniões são sempre remotas. Duas vezes por ano nos encontramos presencialmente em João Pessoa, PB.",
+      },
+      {
+        q: "Posso me inscrever se estou começando a faculdade?",
+        a: "Sim. Já tivemos pessoas que entraram na TAIL antes mesmo de entrar na faculdade. Buscamos pessoas prontas para aprender e causar alto impacto em pesquisa e desenvolvimento de IA.",
+      },
+      {
+        q: "Preciso já saber IA?",
+        a: "Não. A fase dos notebooks mostra onde você está, não se você já é especialista. Curiosidade e vontade de aprender importam mais do que o que você sabe hoje.",
+      },
+      {
+        q: "Posso me inscrever de novo se não for selecionado?",
+        a: "Sim. Você pode se inscrever novamente em qualquer rotação futura.",
+      },
+      {
+        q: "Quanto tempo a TAIL ocupa por semana?",
+        a: "Normalmente uma reunião por semana, mas depende da diretoria da qual você faz parte.",
+      },
+      {
+        q: "O que os membros fazem na prática?",
+        a: "Cada diretoria pesquisa a área que propõe. Os membros desenvolvem projetos e pesquisas juntos, e alguns dos nossos trabalhos foram publicados recentemente em eventos.",
+      },
+      {
+        q: "O que eu ganho entrando na TAIL?",
+        a: "Uma comunidade de pessoas que amam causar impacto e ensinar, e que estão sempre prontas para ajudar quando você precisar.",
+      },
+    ],
+    moreQuestions: "Ainda tem dúvidas?",
+    moreQuestionsText:
+      "Não encontrou o que procurava? Mande um e-mail e responderemos.",
+    emailUs: "Enviar e-mail",
   },
   team: {
     title: "Conheça nosso time de doutores, mestres e estudantes.",
@@ -628,8 +801,7 @@ const pt: typeof en = {
   },
   projects: {
     allTitle: "Todos os Projetos",
-    allDescription:
-      "Explore nossa coleção completa de {count} projetos",
+    allDescription: "Explore nossa coleção completa de {count} projetos",
     search: "Busque projetos por nome ou descrição...",
     filters: "Filtros",
     sortName: "Nome",

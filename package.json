@@ -12,6 +12,7 @@
     "import-projects": "tsx scripts/import-projects.ts",
     "test:head": "tsx --test tests/head.test.ts",
     "test:i18n": "tsx --test tests/i18n.test.ts",
+    "test:selection": "tsx --test tests/selection.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

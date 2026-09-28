@@ -35,6 +35,7 @@ const Footer = () => {
     { href: "/projects", label: t.nav.projects },
     { href: "/team", label: t.nav.team },
     { href: "/blog", label: "HEAD" },
+    { href: "/selection", label: t.nav.selection },
   ];
 
   return (
