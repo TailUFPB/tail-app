@@ -19,14 +19,11 @@ import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import MainTitle from "@/components/comp/MainTitle";
+import { HeadCta } from "@/components/head/HeadCta";
 
 import { useT } from "@/providers/LanguageProvider";
 
-export default function HomeContent({
-  latestStories,
-}: {
-  latestStories: React.ReactNode;
-}) {
+export default function HomeContent() {
   const t = useT();
 
   return (
@@ -37,7 +34,7 @@ export default function HomeContent({
       >
         <AbstractFig />
       </MainSection>
-      {latestStories}
+      <HeadCta />
       <TopicSection>
         <TopicCard
           icon={<TrendingUp size={24} />}
