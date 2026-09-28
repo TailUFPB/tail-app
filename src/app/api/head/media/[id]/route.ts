@@ -2,7 +2,7 @@ import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
 import { currentActor } from "@/lib/head/auth";
 import { getMedia, byteRange } from "@/lib/head/media";
-import { failure } from "@/lib/head/http";
+import { failure, requestLanguage } from "@/lib/head/http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(
@@ -44,6 +44,6 @@ export async function GET(
       headers,
     });
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }

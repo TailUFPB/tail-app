@@ -81,9 +81,7 @@ export async function currentActor(): Promise<Actor | null> {
 }
 export async function requireAdmin(ownerOnly = false) {
   const actor = await currentActor();
-  if (!actor)
-    throw new HeadError("Sign in with an approved GitHub account.", 401);
-  if (ownerOnly && !actor.owner)
-    throw new HeadError("Only organization owners can manage access.", 403);
+  if (!actor) throw new HeadError("notApproved", 401);
+  if (ownerOnly && !actor.owner) throw new HeadError("ownersOnly", 403);
   return actor;
 }

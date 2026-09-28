@@ -11,6 +11,7 @@
     "head:demo": "tsx scripts/seed-head.ts",
     "import-projects": "tsx scripts/import-projects.ts",
     "test:head": "tsx --test tests/head.test.ts",
+    "test:i18n": "tsx --test tests/i18n.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,24 +1,30 @@
 "use client";
 import { useState } from "react";
 import { Check, Link } from "lucide-react";
+import { useT } from "@/providers/LanguageProvider";
 export function ShareButton() {
+  const t = useT();
   const [message, setMessage] = useState("");
   return (
     <div className="head-share">
       <button
         type="button"
         className="head-icon-button"
-        aria-label="Copy article link"
+        aria-label={t.blog.article.copyLink}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(window.location.href);
-            setMessage("Link copied");
+            setMessage(t.blog.article.linkCopied);
           } catch {
-            setMessage("Copy this page’s address to share.");
+            setMessage(t.blog.article.copyFallback);
           }
         }}
       >
-        {message === "Link copied" ? <Check size={18} /> : <Link size={18} />}
+        {message === t.blog.article.linkCopied ? (
+          <Check size={18} />
+        ) : (
+          <Link size={18} />
+        )}
       </button>
       <span role="status">{message}</span>
     </div>

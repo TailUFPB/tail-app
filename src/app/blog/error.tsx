@@ -1,11 +1,13 @@
 "use client";
+import { useT } from "@/providers/LanguageProvider";
 export default function ErrorPage({ reset }: { reset: () => void }) {
+  const t = useT();
   return (
     <main className="head-scope head-container head-empty">
-      <h1>Posts are taking a moment.</h1>
-      <p>We couldn’t load HEAD. Please try again.</p>
+      <h1>{t.blog.error.title}</h1>
+      <p>{t.blog.error.body}</p>
       <button className="head-button" onClick={reset}>
-        Try again
+        {t.common.tryAgain}
       </button>
     </main>
   );

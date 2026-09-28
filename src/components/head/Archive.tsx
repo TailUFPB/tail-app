@@ -10,28 +10,19 @@ import {
 } from "@/lib/head/types";
 import { StoryCard } from "./StoryCard";
 import { UnderlineFilter } from "./UnderlineFilter";
+import { useT } from "@/providers/LanguageProvider";
+import { categoryLabel } from "@/common/i18n/labels";
 
-/* Enquanto o jornal não publica, o grid abaixo do vazio diz o que vem aqui. */
-const UPCOMING = [
-  {
-    title: "Research",
-    note: "Papers and readings from the academic board, written out of TAIL and ARIA projects.",
-  },
-  {
-    title: "Projects",
-    note: "How each project was built, what worked, and what was dropped along the way.",
-  },
-  {
-    title: "Community",
-    note: "Classes, meetups, and the people who pass through the league each cycle.",
-  },
-];
+/* "All posts" and the category names travel in the URL, so they stay in
+   English; only their labels follow the interface language. */
+const ALL = "All posts";
 
 export function Archive({ articles }: { articles: Article[] }) {
+  const t = useT();
   const router = useRouter();
   const params = useSearchParams();
   const query = params.get("q") || "";
-  const category = params.get("category") || "All posts";
+  const category = params.get("category") || ALL;
   const language = params.get("language") || "all";
   const count = Math.max(6, Number(params.get("count")) || 6);
   const [search, setSearch] = useState(query);
@@ -40,7 +31,7 @@ export function Archive({ articles }: { articles: Article[] }) {
   const update = (values: Record<string, string>) => {
     const next = new URLSearchParams(params.toString());
     for (const [key, value] of Object.entries(values))
-      value && value !== "all" && value !== "All posts"
+      value && value !== "all" && value !== ALL
         ? next.set(key, value)
         : next.delete(key);
     if (!values.count) next.delete("count");
@@ -51,16 +42,14 @@ export function Archive({ articles }: { articles: Article[] }) {
   const filtered = selectArticleVersions(
     articles.filter(
       (article) =>
-        (category === "All posts" || article.category === category) &&
+        (category === ALL || article.category === category) &&
         (language === "all" || article.language === language) &&
         `${article.title} ${article.summary} ${article.markdown}`
           .toLocaleLowerCase()
           .includes(query.toLocaleLowerCase()),
     ),
   );
-  const isFiltered = Boolean(
-    query || category !== "All posts" || language !== "all",
-  );
+  const isFiltered = Boolean(query || category !== ALL || language !== "all");
   const featured = isFiltered
     ? undefined
     : selectArticleVersions(articles).find((article) => article.featured);
@@ -74,26 +63,35 @@ export function Archive({ articles }: { articles: Article[] }) {
       )}
       <section
         className="head-archive"
-        aria-label="Browse posts"
+        aria-label={t.blog.archive.browseLabel}
         aria-busy={pending}
       >
         <div className="head-section-heading">
           <div>
-            <span className="head-eyebrow">THE JOURNAL</span>
+            <span className="head-eyebrow">{t.blog.archive.eyebrow}</span>
             <h2>
-              {isFiltered ? "Find your next idea." : "Fresh perspectives."}
+              {isFiltered
+                ? t.blog.archive.titleFiltered
+                : t.blog.archive.titleDefault}
             </h2>
           </div>
           <span className="head-count" aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? "post" : "posts"}
+            {filtered.length}{" "}
+            {filtered.length === 1
+              ? t.blog.archive.countOne
+              : t.blog.archive.countOther}
           </span>
         </div>
         <div className="head-discovery">
           <UnderlineFilter
-            options={["All posts", ...categories]}
+            options={[ALL, ...categories].map((option) => ({
+              value: option,
+              label:
+                option === ALL ? t.labels.allPosts : categoryLabel(t, option),
+            }))}
             value={category}
             onChange={(value) => update({ category: value })}
-            label="Filter by category"
+            label={t.blog.archive.filterCategory}
           />
           <div className="head-search-tools">
             <form
@@ -105,24 +103,24 @@ export function Archive({ articles }: { articles: Article[] }) {
             >
               <Search size={17} aria-hidden="true" />
               <input
-                aria-label="Search posts"
-                placeholder="Search posts…"
+                aria-label={t.blog.archive.searchLabel}
+                placeholder={t.blog.archive.searchPlaceholder}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
-              <button aria-label="Submit search" type="submit">
+              <button aria-label={t.blog.archive.submitSearch} type="submit">
                 ↵
               </button>
             </form>
             <select
               className="head-select"
-              aria-label="Filter by language"
+              aria-label={t.blog.archive.filterLanguage}
               value={language}
               onChange={(event) => update({ language: event.target.value })}
             >
-              <option value="all">All languages</option>
-              <option value="en">English</option>
-              <option value="pt">Português</option>
+              <option value="all">{t.labels.allLanguages}</option>
+              <option value="en">{t.labels.languages.en}</option>
+              <option value="pt">{t.labels.languages.pt}</option>
             </select>
           </div>
         </div>
@@ -134,7 +132,8 @@ export function Archive({ articles }: { articles: Article[] }) {
               startTransition(() => router.replace("/blog", { scroll: false }));
             }}
           >
-            <X size={14} /> Clear filters{query && ` · “${query}”`}
+            <X size={14} /> {t.blog.archive.clearFilters}
+            {query && ` · “${query}”`}
           </button>
         )}
         {stories.length ? (
@@ -151,7 +150,7 @@ export function Archive({ articles }: { articles: Article[] }) {
                   disabled={pending}
                   onClick={() => update({ count: String(count + 6) })}
                 >
-                  Load more posts <ArrowDown size={16} />
+                  {t.blog.archive.loadMore} <ArrowDown size={16} />
                 </button>
               </div>
             )}
@@ -162,29 +161,29 @@ export function Archive({ articles }: { articles: Article[] }) {
               <span className="head-empty-mark">h.</span>
               <h3>
                 {isFiltered
-                  ? "No posts match. Yet."
-                  : "Good things start with an idea."}
+                  ? t.blog.archive.emptyFilteredTitle
+                  : t.blog.archive.emptyTitle}
               </h3>
               <p>
                 {isFiltered
-                  ? "Try a different search, category, or language."
-                  : "Our next chapter is taking shape. Research, projects, and posts from TAIL will live here."}
+                  ? t.blog.archive.emptyFilteredBody
+                  : t.blog.archive.emptyBody}
               </p>
               {!isFiltered && (
                 <Link className="head-button" href="/projects">
-                  Meanwhile, see the projects →
+                  {t.blog.archive.seeProjects}
                 </Link>
               )}
             </div>
             {!isFiltered && (
               <div className="mt-16 grid grid-cols-1 gap-[2px] bg-[#1c1e1f] md:grid-cols-3">
-                {UPCOMING.map((item) => (
+                {t.blog.archive.upcoming.map((item) => (
                   <div
                     key={item.title}
                     className="flex flex-col gap-3 bg-fg px-[26px] pb-8 pt-7"
                   >
                     <span className="font-mono text-[9px] tracking-[0.14em] text-[var(--head-cyan)]">
-                      WHAT&rsquo;S COMING HERE
+                      {t.blog.archive.upcomingEyebrow}
                     </span>
                     <p className="text-[19px] font-semibold tracking-[-0.04em] text-[var(--head-text)]">
                       {item.title}

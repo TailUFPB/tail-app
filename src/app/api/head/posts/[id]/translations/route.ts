@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/head/auth";
 import { createTranslation } from "@/lib/head/store";
-import { failure, readJson, verifyOrigin } from "@/lib/head/http";
+import {
+  failure,
+  readJson,
+  requestLanguage,
+  verifyOrigin,
+} from "@/lib/head/http";
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -18,6 +23,6 @@ export async function POST(
       { status: 201 },
     );
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }

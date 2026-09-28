@@ -21,7 +21,7 @@ const Header = () => {
             <div className="flex flex-row gap-0 w-full justify-center items-center text-white/80 hover:text-primary transition-all duration-300">
               <Image
                 src="/tail.png"
-                alt="Logo"
+                alt={t.common.altLogo}
                 width={60}
                 height={60}
                 className="h-10 w-auto transition-all duration-300 hover:scale-90"

@@ -1,11 +1,9 @@
+"use client";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import {
-  dateLabel,
-  languages,
-  readingTime,
-  type Article,
-} from "@/lib/head/types";
+import { dateLabel, readingTime, type Article } from "@/lib/head/types";
+import { useLanguage } from "@/providers/LanguageProvider";
+import { categoryLabel, languageLabel } from "@/common/i18n/labels";
 import { articleHeadings } from "@/lib/head/markdown";
 import { Contents } from "./Contents";
 import { Markdown } from "./Markdown";
@@ -18,6 +16,7 @@ export function ArticleView({
   article: Article;
   preview?: boolean;
 }) {
+  const { lang, t } = useLanguage();
   return (
     <article
       className="head-article"
@@ -25,21 +24,24 @@ export function ArticleView({
     >
       {!preview && (
         <Link href="/blog" className="head-text-link head-back">
-          <ArrowLeft size={16} /> All posts
+          <ArrowLeft size={16} /> {t.blog.article.allPosts}
         </Link>
       )}
       {article.demo && (
-        <div className="head-sample-note">
-          Sample post · Illustrative content for exploring HEAD.
-        </div>
+        <div className="head-sample-note">{t.blog.article.sampleNote}</div>
       )}
       <header className="head-article-header">
         <div className="head-eyebrow">
-          <span>{article.category}</span>
-          <span className="head-language">{languages[article.language]}</span>
+          <span>{categoryLabel(t, article.category)}</span>
+          <span className="head-language">
+            {languageLabel(t, article.language)}
+          </span>
         </div>
         {!preview && (article.translations?.length || 0) > 1 && (
-          <nav className="head-language-versions" aria-label="Article language">
+          <nav
+            className="head-language-versions"
+            aria-label={t.blog.article.languageNav}
+          >
             {article.translations?.map((version) => (
               <Link
                 key={version.language}
@@ -49,26 +51,28 @@ export function ArticleView({
                   version.language === article.language ? "page" : undefined
                 }
               >
-                {version.language === "en" ? "English" : "Português (BR)"}
+                {t.labels.languagesLong[version.language]}
               </Link>
             ))}
           </nav>
         )}
-        <h1>{article.title || "Your post starts here."}</h1>
+        <h1>{article.title || t.blog.article.titleFallback}</h1>
         <p className="head-article-summary">
-          {article.summary || "Add a short introduction to invite readers in."}
+          {article.summary || t.blog.article.summaryFallback}
         </p>
         <div className="head-article-meta">
           <span className="head-author-avatar" aria-hidden="true">
             {article.authors[0]?.slice(0, 1) || "T"}
           </span>
           <div>
-            <strong>{article.authors.join(" & ") || "Author"}</strong>
+            <strong>
+              {article.authors.join(" & ") || t.blog.article.authorFallback}
+            </strong>
             <span>
-              {dateLabel(article.publishedAt, article.language)} ·{" "}
-              {readingTime(article.markdown)} min read
+              {dateLabel(article.publishedAt, lang)} ·{" "}
+              {readingTime(article.markdown)} {t.blog.article.minRead}
               {article.updatedAt &&
-                ` · Updated ${dateLabel(article.updatedAt, article.language)}`}
+                ` · ${t.blog.article.updated} ${dateLabel(article.updatedAt, lang)}`}
             </span>
           </div>
           {!preview && <ShareButton />}
@@ -96,11 +100,12 @@ export function ArticleView({
             h.
           </span>
           <p>
-            Words & ideas by <strong>{article.authors.join(" & ")}</strong>
+            {t.blog.article.credit}{" "}
+            <strong>{article.authors.join(" & ")}</strong>
           </p>
           {article.relatedUrl && (
             <a className="head-text-link" href={article.relatedUrl}>
-              {article.relatedLabel || "Explore more"}{" "}
+              {article.relatedLabel || t.blog.article.exploreMore}{" "}
               <ArrowUpRight size={17} />
             </a>
           )}

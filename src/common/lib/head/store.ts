@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Row, Transaction } from "@libsql/client";
 import { database } from "./db";
+import type { ErrorKey } from "@/common/i18n/errors";
 import {
   blankContent,
   contentSchema,
@@ -14,10 +15,11 @@ import {
 
 export class HeadError extends Error {
   constructor(
-    message: string,
+    public key: ErrorKey,
     public status = 400,
+    public params: Record<string, string> = {},
   ) {
-    super(message);
+    super(key);
   }
 }
 function decode(row: Row): Post {
@@ -83,7 +85,7 @@ export async function getPost(id: string) {
       await database()
     ).execute({ sql: "SELECT * FROM head_posts WHERE id = ?", args: [id] })
   ).rows[0];
-  if (!row) throw new HeadError("Post not found.", 404);
+  if (!row) throw new HeadError("postNotFound", 404);
   return decode(row);
 }
 export async function listArticles(): Promise<Article[]> {
@@ -168,7 +170,7 @@ export async function createTranslation(
         args: [id],
       })
     ).rows[0];
-    if (!row) throw new HeadError("Post not found.", 404);
+    if (!row) throw new HeadError("postNotFound", 404);
     const source = decode(row);
     const existing = (
       await tx.execute({
@@ -234,13 +236,10 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
         args: [id],
       })
     ).rows[0];
-    if (!row) throw new HeadError("Post not found.", 404);
+    if (!row) throw new HeadError("postNotFound", 404);
     const post = decode(row);
     if (post.version !== input.version)
-      throw new HeadError(
-        "This post changed in another session. Copy your changes, then reload before saving.",
-        409,
-      );
+      throw new HeadError("versionConflict", 409);
     const now = new Date().toISOString();
     if (input.action === "save") {
       const content = contentSchema.parse(input.content);
@@ -248,16 +247,12 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
         content.language !== post.draft.language &&
         (post.publishedAt || post.scheduledAt)
       )
-        throw new HeadError(
-          "Create a separate language version instead of changing a published or scheduled article's language.",
-        );
+        throw new HeadError("languageLocked");
       const slug = input.slug || post.slug;
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120)
-        throw new HeadError(
-          "Use a short URL with lowercase letters, numbers, and hyphens.",
-        );
+        throw new HeadError("invalidSlug");
       if (post.publishedAt && slug !== post.slug)
-        throw new HeadError("A published post keeps its original URL.");
+        throw new HeadError("slugLocked");
       if (
         JSON.stringify(content) !== JSON.stringify(post.draft) ||
         slug !== post.slug
@@ -280,19 +275,15 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
         !post.draft.markdown.trim() ||
         !post.draft.authors.length
       )
-        throw new HeadError(
-          "Add a title, summary, author, and article text before publishing.",
-        );
+        throw new HeadError("missingFields");
       if (post.draft.cover && !post.draft.coverAlt.trim())
-        throw new HeadError("Add a description for the cover image.");
+        throw new HeadError("missingCoverAlt");
       if (!post.publishedAt && post.previewVersion !== post.version)
-        throw new HeadError(
-          "Preview the current draft before its first publication.",
-        );
+        throw new HeadError("previewRequired");
       if (input.action === "schedule") {
         const when = new Date(input.scheduledAt || "");
         if (!Number.isFinite(when.getTime()) || when.getTime() <= Date.now())
-          throw new HeadError("Choose a publication time in the future.");
+          throw new HeadError("scheduleInPast");
         await tx.execute({
           sql: "UPDATE head_posts SET scheduled = draft, scheduled_at = ?, version = version + 1 WHERE id = ?",
           args: [when.toISOString(), id],
@@ -332,7 +323,7 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
           args: [input.revisionId || "", id],
         })
       ).rows[0];
-      if (!previous) throw new HeadError("Revision not found.", 404);
+      if (!previous) throw new HeadError("revisionNotFound", 404);
       await revision(tx, id, post.draft, "Before restore", actor);
       await tx.execute({
         sql: "UPDATE head_posts SET draft = ?, saved_at = ?, version = version + 1, preview_version = NULL WHERE id = ?",
@@ -345,17 +336,14 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
           id,
         ],
       });
-    } else throw new HeadError("Unknown post action.");
+    } else throw new HeadError("unknownAction");
     await tx.commit();
   } catch (error) {
     await tx.rollback();
     if (String(error).includes("head_language_version"))
-      throw new HeadError(
-        "This post already has a version in that language. Open its existing version.",
-        409,
-      );
+      throw new HeadError("languageVersionExists", 409);
     if (String(error).includes("UNIQUE constraint"))
-      throw new HeadError("Another post already uses that URL.", 409);
+      throw new HeadError("slugTaken", 409);
     throw error;
   } finally {
     tx.close();
@@ -365,8 +353,7 @@ export async function mutatePost(id: string, input: Mutation, actor: string) {
 export async function featurePost(id: string, featured: boolean) {
   const db = await database();
   const post = await getPost(id);
-  if (featured && !post.live)
-    throw new HeadError("Publish this post before featuring it.");
+  if (featured && !post.live) throw new HeadError("publishBeforeFeature");
   await db.batch(
     [
       ...(featured

@@ -3,7 +3,12 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/head/auth";
 import { featurePost, getPost, mutatePost, revisions } from "@/lib/head/store";
 import { contentSchema } from "@/lib/head/types";
-import { failure, readJson, verifyOrigin } from "@/lib/head/http";
+import {
+  failure,
+  readJson,
+  requestLanguage,
+  verifyOrigin,
+} from "@/lib/head/http";
 const schema = z.object({
   action: z.enum([
     "save",
@@ -21,7 +26,7 @@ const schema = z.object({
   revisionId: z.string().uuid().optional(),
 });
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
@@ -34,7 +39,7 @@ export async function GET(
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }
 export async function PUT(
@@ -52,7 +57,7 @@ export async function PUT(
       ),
     );
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }
 export async function PATCH(
@@ -68,6 +73,6 @@ export async function PATCH(
     await featurePost((await params).id, featured);
     return NextResponse.json({ ok: true });
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }
