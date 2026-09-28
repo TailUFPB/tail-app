@@ -15,8 +15,8 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
   const folder = (
     <>
       {/* back */}
-      <span className="absolute left-0 top-0 h-7 w-[104px] rounded-t-[14px] bg-[#1b86f2]" />
-      <span className="absolute inset-x-0 bottom-0 top-5 rounded-[16px] rounded-tl-none bg-[#1b86f2]" />
+      <span className="absolute left-0 top-0 h-7 w-[104px] rounded-t-[14px] bg-[#0a325a]" />
+      <span className="absolute inset-x-0 bottom-0 top-5 rounded-[16px] rounded-tl-none bg-[#0a325a]" />
 
       {cycle.notebook_url && (
         <span
@@ -29,7 +29,7 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
 
       {/* front */}
       <span
-        className={`absolute inset-x-0 bottom-0 block h-[104px] origin-bottom rounded-[16px] bg-gradient-to-b from-[#20c5fe] to-[#2159f0] p-4 shadow-[0_18px_30px_-12px_rgba(33,89,240,0.55)] ${EASE} group-hover:[transform:rotateX(-14deg)] group-focus-visible:[transform:rotateX(-14deg)]`}
+        className={`absolute inset-x-0 bottom-0 block h-[104px] origin-bottom rounded-[16px] bg-gradient-to-b from-[#0c495e] to-[#0c2159] p-4 shadow-[0_18px_30px_-12px_rgba(12,33,89,0.3)] ${EASE} group-hover:[transform:rotateX(-14deg)] group-focus-visible:[transform:rotateX(-14deg)]`}
       >
         <span className="block text-[15px] font-semibold text-white">
           {title}

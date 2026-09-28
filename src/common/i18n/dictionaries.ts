@@ -7,7 +7,7 @@ const en = {
     home: "Home",
     projects: "Projects",
     team: "Team",
-    selection: "Selection process",
+    selection: "TAIL App",
     apply: "Apply",
   },
   common: {
