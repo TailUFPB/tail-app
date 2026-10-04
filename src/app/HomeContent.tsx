@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   TrendingUp,
   Map,
@@ -18,6 +17,7 @@ import StatsSection from "@/components/struct/StatsSection";
 import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
 import AbstractFig from "@/components/figures/AbstractFig";
+import WhaleNetworkGraph from "@/components/figures/WhaleNetworkGraph";
 import MainTitle from "@/components/comp/MainTitle";
 import { HeadCta } from "@/components/head/HeadCta";
 
@@ -52,14 +52,11 @@ export default function HomeContent() {
       <AboutSection
         title={t.home.aboutTail.title}
         description={t.home.aboutTail.description}
+        contStyle="px-8 py-6 lg:px-12 lg:py-6 lg:gap-12"
       >
-        <Image
-          src="/tail.png"
-          alt={t.common.altAbstract}
-          width={700}
-          height={700}
-          className="w-40 h-auto lg:w-[700px]"
-        />
+        <div className="w-60 sm:w-96 lg:w-[480px]">
+          <WhaleNetworkGraph />
+        </div>
       </AboutSection>
       <StatsSection />
       <AboutSection
