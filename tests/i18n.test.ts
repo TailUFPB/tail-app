@@ -42,3 +42,14 @@ test("every English string has a Portuguese counterpart", () => {
   };
   walk(dictionaries.en, dictionaries.pt, "dictionary");
 });
+
+test("every whale network member resolves to a label in both languages", async () => {
+  const { default: whale } = await import("../src/data/whale-network.json");
+  for (const { member } of whale.nodes) {
+    for (const lang of ["en", "pt"] as const) {
+      const labels = dictionaries[lang].whaleNetwork;
+      assert.ok(member.role in labels.roles, `${member.name}: unknown role "${member.role}"`);
+      assert.ok(member.diretoria in labels.squads, `${member.name}: unknown squad "${member.diretoria}"`);
+    }
+  }
+});

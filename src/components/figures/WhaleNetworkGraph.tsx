@@ -5,12 +5,17 @@ import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useT } from "@/providers/LanguageProvider";
+import type { Dictionary } from "@/common/i18n/dictionaries";
 import whaleDataRaw from "@/data/whale-network.json";
+
+type WhaleNetworkLabels = Dictionary["whaleNetwork"];
 
 export interface NetworkMember {
   name: string;
-  role: string;
-  diretoria: string;
+  role: keyof WhaleNetworkLabels["roles"];
+  // Presidents carry their term year, shown after the role label.
+  year?: string;
+  diretoria: keyof WhaleNetworkLabels["squads"];
   rotation: string;
   picture: string;
 }
@@ -35,13 +40,13 @@ interface WhaleNetworkGraphProps {
 }
 
 const SQUAD_COLORS: { [key: string]: { stroke: string; bg: string; text: string; glow: string } } = {
-  NLP: { stroke: "#20C5FE", bg: "rgba(32, 197, 254, 0.15)", text: "#7DD3FC", glow: "rgba(32, 197, 254, 0.55)" },
-  "CV // Sports": { stroke: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)", text: "#BAE6FD", glow: "rgba(56, 189, 248, 0.55)" },
-  BioInfo: { stroke: "#2DD4BF", bg: "rgba(45, 212, 191, 0.15)", text: "#99F6E4", glow: "rgba(45, 212, 191, 0.55)" },
-  Dados: { stroke: "#60A5FA", bg: "rgba(96, 165, 250, 0.15)", text: "#BFDBFE", glow: "rgba(96, 165, 250, 0.55)" },
-  MLOps: { stroke: "#818CF8", bg: "rgba(129, 140, 248, 0.15)", text: "#C7D2FE", glow: "rgba(129, 140, 248, 0.55)" },
-  Trainees: { stroke: "#00E3FF", bg: "rgba(0, 227, 255, 0.15)", text: "#A5F3FC", glow: "rgba(0, 227, 255, 0.55)" },
-  Fundadores: { stroke: "#E0F2FE", bg: "rgba(32, 197, 254, 0.22)", text: "#F0F9FF", glow: "rgba(32, 197, 254, 0.75)" },
+  nlp: { stroke: "#20C5FE", bg: "rgba(32, 197, 254, 0.15)", text: "#7DD3FC", glow: "rgba(32, 197, 254, 0.55)" },
+  cv: { stroke: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)", text: "#BAE6FD", glow: "rgba(56, 189, 248, 0.55)" },
+  bioinfo: { stroke: "#2DD4BF", bg: "rgba(45, 212, 191, 0.15)", text: "#99F6E4", glow: "rgba(45, 212, 191, 0.55)" },
+  data: { stroke: "#60A5FA", bg: "rgba(96, 165, 250, 0.15)", text: "#BFDBFE", glow: "rgba(96, 165, 250, 0.55)" },
+  mlops: { stroke: "#818CF8", bg: "rgba(129, 140, 248, 0.15)", text: "#C7D2FE", glow: "rgba(129, 140, 248, 0.55)" },
+  trainees: { stroke: "#00E3FF", bg: "rgba(0, 227, 255, 0.15)", text: "#A5F3FC", glow: "rgba(0, 227, 255, 0.55)" },
+  founders: { stroke: "#E0F2FE", bg: "rgba(32, 197, 254, 0.22)", text: "#F0F9FF", glow: "rgba(32, 197, 254, 0.75)" },
 };
 
 const DEFAULT_SQUAD_COLOR = {
@@ -50,6 +55,11 @@ const DEFAULT_SQUAD_COLOR = {
   text: "#7DD3FC",
   glow: "rgba(32, 197, 254, 0.5)",
 };
+
+function roleLabel(member: NetworkMember, labels: WhaleNetworkLabels) {
+  const role = labels.roles[member.role];
+  return member.year ? `${role} ${member.year}` : role;
+}
 
 export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphProps) {
   const t = useT();
@@ -336,7 +346,7 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                     e.stopPropagation();
                     handleNodeClick(node.id);
                   }}
-                  aria-label={`${node.member.name} - ${node.member.role}`}
+                  aria-label={`${node.member.name} - ${roleLabel(node.member, t.whaleNetwork)}`}
                 >
                   {/* Outer pulse ring on focused node */}
                   {isFocused && (
@@ -433,10 +443,10 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                   {selectedNode.member.name}
                 </p>
                 <p className="mt-0.5 truncate text-xs text-[#a2a5a7]">
-                  {selectedNode.member.role.replace(/\s*\([^)]*\)/, "").trim()}
+                  {roleLabel(selectedNode.member, t.whaleNetwork)}
                   <span className="mx-1.5 text-[#303234]">/</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-                    {selectedNode.member.diretoria}
+                    {t.whaleNetwork.squads[selectedNode.member.diretoria]}
                   </span>
                 </p>
               </div>

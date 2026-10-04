@@ -7,8 +7,8 @@
       "y": 36,
       "member": {
         "name": "Humberto Nunes",
-        "role": "Diretor (NLP)",
-        "diretoria": "NLP",
+        "role": "director",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/HumbertoNunes.png"
       }
@@ -19,8 +19,8 @@
       "y": 56,
       "member": {
         "name": "Beatriz Almeida",
-        "role": "Líder (NLP)",
-        "diretoria": "NLP",
+        "role": "lead",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/BeatrizAlmeida.png"
       }
@@ -31,8 +31,8 @@
       "y": 74,
       "member": {
         "name": "Brenno Henrique",
-        "role": "Líder (NLP)",
-        "diretoria": "NLP",
+        "role": "lead",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/BrennoHenrique.png"
       }
@@ -43,8 +43,8 @@
       "y": 80,
       "member": {
         "name": "João Bosco Duarte",
-        "role": "Líder (MLOps)",
-        "diretoria": "MLOps",
+        "role": "lead",
+        "diretoria": "mlops",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoBoscoDuarte.png"
       }
@@ -55,8 +55,8 @@
       "y": 86,
       "member": {
         "name": "Cauã Lacerda",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/CauaLacerda.png"
       }
@@ -67,8 +67,8 @@
       "y": 96,
       "member": {
         "name": "Guilherme Souza",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/GuilhermeSouza.png"
       }
@@ -79,8 +79,8 @@
       "y": 110,
       "member": {
         "name": "Larissa Gondim",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/LarissaGondim.png"
       }
@@ -91,8 +91,8 @@
       "y": 130,
       "member": {
         "name": "Miguel Mochizuki",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/MiguelMochizuki.png"
       }
@@ -103,8 +103,8 @@
       "y": 154,
       "member": {
         "name": "Hugo Vasconcelos",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/HugoVasconcelos.png"
       }
@@ -115,8 +115,8 @@
       "y": 100,
       "member": {
         "name": "Jonatas Miguel",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/JonatasMiguel.png"
       }
@@ -127,8 +127,8 @@
       "y": 152,
       "member": {
         "name": "Luis Carlos Veloso",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/LuisCarlosVeloso.png"
       }
@@ -139,8 +139,8 @@
       "y": 120,
       "member": {
         "name": "Pedro Henrique Queiroz",
-        "role": "Membro (NLP)",
-        "diretoria": "NLP",
+        "role": "member",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/PedroHenriqueQueiroz.png"
       }
@@ -151,8 +151,8 @@
       "y": 196,
       "member": {
         "name": "Joyce Xavier",
-        "role": "Diretora (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "directorF",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoyceXavier.png"
       }
@@ -163,8 +163,8 @@
       "y": 127,
       "member": {
         "name": "Ana Carolina Souza",
-        "role": "Líder (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "lead",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/AnaCarolinaSouza.png"
       }
@@ -175,8 +175,8 @@
       "y": 134,
       "member": {
         "name": "Bertrand Lira",
-        "role": "Membro (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "member",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/BertrandLira.png"
       }
@@ -187,8 +187,8 @@
       "y": 156,
       "member": {
         "name": "Pedro Lopes",
-        "role": "Membro (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "member",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/PedroLopes.png"
       }
@@ -199,8 +199,8 @@
       "y": 182,
       "member": {
         "name": "Ruan Campelo",
-        "role": "Membro (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "member",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/RuanCampelo.png"
       }
@@ -211,8 +211,8 @@
       "y": 187,
       "member": {
         "name": "Vinícius Vieira",
-        "role": "Membro (BioInfo)",
-        "diretoria": "BioInfo",
+        "role": "member",
+        "diretoria": "bioinfo",
         "rotation": "2026.2",
         "picture": "/images/rotation/ViniciusVieira.png"
       }
@@ -223,8 +223,8 @@
       "y": 236,
       "member": {
         "name": "Sofia Oliveira",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/SofiaOliveira.png"
       }
@@ -235,8 +235,8 @@
       "y": 213,
       "member": {
         "name": "Samuel Ismael",
-        "role": "Líder (Trainees)",
-        "diretoria": "Trainees",
+        "role": "lead",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/SamuelIsmael.png"
       }
@@ -247,8 +247,8 @@
       "y": 218,
       "member": {
         "name": "Adiel Emilson",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/AdielEmilson.png"
       }
@@ -259,8 +259,9 @@
       "y": 246,
       "member": {
         "name": "Guilherme Jácome",
-        "role": "Presidente 2024",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2024",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/GuilhermeJacome.png"
       }
@@ -271,8 +272,8 @@
       "y": 252,
       "member": {
         "name": "Joaquim Germano",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaquimGermano.png"
       }
@@ -283,8 +284,8 @@
       "y": 268,
       "member": {
         "name": "Maria Mariana Melo",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/MariaMarianaMelo.png"
       }
@@ -295,8 +296,9 @@
       "y": 210,
       "member": {
         "name": "Ícaro Mori",
-        "role": "Presidente 2025",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2025",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/IcaroMori.jpg"
       }
@@ -307,8 +309,8 @@
       "y": 302,
       "member": {
         "name": "João Pedro Vasconcelos",
-        "role": "Fundador",
-        "diretoria": "Fundadores",
+        "role": "founder",
+        "diretoria": "founders",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoPedroVasconcelos.png"
       }
@@ -319,8 +321,9 @@
       "y": 168,
       "member": {
         "name": "Kaiky Maia",
-        "role": "Presidente 2026",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2026",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/KaikyMaia.jpeg"
       }
@@ -331,8 +334,9 @@
       "y": 226,
       "member": {
         "name": "Rômulo Henrique",
-        "role": "Presidente 2026",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2026",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/RomuloHenrique.png"
       }
@@ -343,8 +347,8 @@
       "y": 306,
       "member": {
         "name": "Itamar Rocha",
-        "role": "Fundador & Ex-Presidente",
-        "diretoria": "Fundadores",
+        "role": "founderFormerPresident",
+        "diretoria": "founders",
         "rotation": "2026.2",
         "picture": "/images/rotation/ItamarRocha.png"
       }
@@ -355,8 +359,8 @@
       "y": 386,
       "member": {
         "name": "Wallace Lucena",
-        "role": "Fundador",
-        "diretoria": "Fundadores",
+        "role": "founder",
+        "diretoria": "founders",
         "rotation": "2026.2",
         "picture": "/images/rotation/WallaceLucena.png"
       }
@@ -367,8 +371,8 @@
       "y": 466,
       "member": {
         "name": "Manuel Ferreira",
-        "role": "Fundador",
-        "diretoria": "Fundadores",
+        "role": "founder",
+        "diretoria": "founders",
         "rotation": "2026.2",
         "picture": "/images/rotation/ManuelFerreira.png"
       }
@@ -379,8 +383,8 @@
       "y": 36,
       "member": {
         "name": "Carlos Vitor",
-        "role": "Diretor (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "director",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/CarlosVitor.png"
       }
@@ -391,8 +395,8 @@
       "y": 56,
       "member": {
         "name": "Sarah Calixto",
-        "role": "Líder (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "lead",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/SarahCalixto.png"
       }
@@ -403,8 +407,8 @@
       "y": 74,
       "member": {
         "name": "João Vitor Chaves",
-        "role": "Membro (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "member",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoVitorChaves.png"
       }
@@ -415,8 +419,8 @@
       "y": 80,
       "member": {
         "name": "João Vitor Sampaio",
-        "role": "Membro (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "member",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoVitorSampaio.png"
       }
@@ -427,8 +431,8 @@
       "y": 100,
       "member": {
         "name": "Marco Filho",
-        "role": "Membro (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "member",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/MarcoFilho.png"
       }
@@ -439,8 +443,8 @@
       "y": 152,
       "member": {
         "name": "Pedro Veloso",
-        "role": "Membro (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "member",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/PedroVeloso.png"
       }
@@ -451,8 +455,8 @@
       "y": 120,
       "member": {
         "name": "Thiago Lorhan",
-        "role": "Membro (CV // Sports)",
-        "diretoria": "CV // Sports",
+        "role": "member",
+        "diretoria": "cv",
         "rotation": "2026.2",
         "picture": "/images/rotation/ThiagoLorhan.png"
       }
@@ -463,8 +467,8 @@
       "y": 196,
       "member": {
         "name": "Wesley Vieira",
-        "role": "Diretor (Dados)",
-        "diretoria": "Dados",
+        "role": "director",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/WesleyVieira.png"
       }
@@ -475,8 +479,8 @@
       "y": 127,
       "member": {
         "name": "Maria Eduarda Vitorino",
-        "role": "Líder (Dados)",
-        "diretoria": "Dados",
+        "role": "lead",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/MariaEduardaVitorino.png"
       }
@@ -487,8 +491,8 @@
       "y": 134,
       "member": {
         "name": "Adriano Dias",
-        "role": "Membro (Dados)",
-        "diretoria": "Dados",
+        "role": "member",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/AdrianoDias.png"
       }
@@ -499,8 +503,8 @@
       "y": 156,
       "member": {
         "name": "Davi Alves",
-        "role": "Membro (Dados)",
-        "diretoria": "Dados",
+        "role": "member",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/DaviAlves.png"
       }
@@ -511,8 +515,8 @@
       "y": 182,
       "member": {
         "name": "Vivianny Khatly",
-        "role": "Diretora",
-        "diretoria": "Diretoria",
+        "role": "directorF",
+        "diretoria": "board",
         "rotation": "2026.2",
         "picture": "/images/rotation/ViviannyKhatly.jpeg"
       }
@@ -523,8 +527,8 @@
       "y": 187,
       "member": {
         "name": "Sofia Pontes",
-        "role": "Membro (Dados)",
-        "diretoria": "Dados",
+        "role": "member",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/SofiaPontes.png"
       }
@@ -535,8 +539,8 @@
       "y": 154,
       "member": {
         "name": "Fernando d'Ávila",
-        "role": "Membro (MLOps)",
-        "diretoria": "MLOps",
+        "role": "member",
+        "diretoria": "mlops",
         "rotation": "2026.2",
         "picture": "/images/rotation/FernandoDavila.png"
       }
@@ -547,8 +551,8 @@
       "y": 130,
       "member": {
         "name": "João Gabriel Oliveira",
-        "role": "Membro (MLOps)",
-        "diretoria": "MLOps",
+        "role": "member",
+        "diretoria": "mlops",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoGabrielOliveira.png"
       }
@@ -559,8 +563,8 @@
       "y": 110,
       "member": {
         "name": "Maria Rita Figueiredo",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/MariaRitaFigueiredo.png"
       }
@@ -571,8 +575,8 @@
       "y": 96,
       "member": {
         "name": "Nicole Costa",
-        "role": "Membro (MLOps)",
-        "diretoria": "MLOps",
+        "role": "member",
+        "diretoria": "mlops",
         "rotation": "2026.2",
         "picture": "/images/rotation/NicoleCosta.png"
       }
@@ -583,8 +587,8 @@
       "y": 86,
       "member": {
         "name": "Sérgio Cauã Santos",
-        "role": "Membro (MLOps)",
-        "diretoria": "MLOps",
+        "role": "member",
+        "diretoria": "mlops",
         "rotation": "2026.2",
         "picture": "/images/rotation/SergioCauaSantos.png"
       }
@@ -595,8 +599,8 @@
       "y": 236,
       "member": {
         "name": "Caio Chacon",
-        "role": "Diretor (Trainees)",
-        "diretoria": "Trainees",
+        "role": "director",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/CaioChacon.png"
       }
@@ -607,8 +611,8 @@
       "y": 213,
       "member": {
         "name": "Guilherme Lopes",
-        "role": "Líder (Trainees)",
-        "diretoria": "Trainees",
+        "role": "lead",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/GuilhermeLopes.png"
       }
@@ -619,8 +623,8 @@
       "y": 218,
       "member": {
         "name": "Gabriel Campelo",
-        "role": "Diretor (NLP)",
-        "diretoria": "NLP",
+        "role": "director",
+        "diretoria": "nlp",
         "rotation": "2026.2",
         "picture": "/images/rotation/GabrielCampelo.png"
       }
@@ -631,8 +635,9 @@
       "y": 246,
       "member": {
         "name": "Humberto",
-        "role": "Presidente 2023",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2023",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/Humberto.jpg"
       }
@@ -643,8 +648,8 @@
       "y": 252,
       "member": {
         "name": "José Eduardo Marinho",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoseEduardoMarinho.png"
       }
@@ -655,8 +660,8 @@
       "y": 268,
       "member": {
         "name": "Juliana Barreto",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/JulianaBarreto.png"
       }
@@ -667,8 +672,9 @@
       "y": 210,
       "member": {
         "name": "Tales Nobre",
-        "role": "Presidente 2025",
-        "diretoria": "Presidência",
+        "role": "president",
+        "year": "2025",
+        "diretoria": "presidency",
         "rotation": "2026.2",
         "picture": "/images/rotation/TalesNobre.png"
       }
@@ -679,8 +685,8 @@
       "y": 302,
       "member": {
         "name": "Felipe Honorato",
-        "role": "Fundador",
-        "diretoria": "Fundadores",
+        "role": "founder",
+        "diretoria": "founders",
         "rotation": "2026.2",
         "picture": "/images/rotation/FelipeHonorato.png"
       }
@@ -691,8 +697,8 @@
       "y": 163,
       "member": {
         "name": "Gabriel Bringel",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/GabrielBringel.png"
       }
@@ -703,8 +709,8 @@
       "y": 163,
       "member": {
         "name": "João Gabriel Lima",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/JoaoGabrielLima.png"
       }
@@ -715,8 +721,8 @@
       "y": 171,
       "member": {
         "name": "Eduardo Antônio",
-        "role": "Membro (Trainees)",
-        "diretoria": "Trainees",
+        "role": "member",
+        "diretoria": "trainees",
         "rotation": "2026.2",
         "picture": "/images/rotation/EduardoAntonio.png"
       }
@@ -727,8 +733,8 @@
       "y": 171,
       "member": {
         "name": "Mateus Correia",
-        "role": "Membro (Dados)",
-        "diretoria": "Dados",
+        "role": "member",
+        "diretoria": "data",
         "rotation": "2026.2",
         "picture": "/images/rotation/MateusCorreia.png"
       }

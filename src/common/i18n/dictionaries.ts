@@ -69,6 +69,26 @@ const en = {
   },
   whaleNetwork: {
     close: "Close card",
+    roles: {
+      member: "Member",
+      lead: "Lead",
+      director: "Director",
+      directorF: "Director",
+      president: "President",
+      founder: "Founder",
+      founderFormerPresident: "Founder & Former President",
+    },
+    squads: {
+      nlp: "NLP",
+      cv: "CV // Sports",
+      bioinfo: "BioInfo",
+      data: "Data",
+      mlops: "MLOps",
+      trainees: "Trainees",
+      founders: "Founders",
+      presidency: "Presidency",
+      board: "Board",
+    },
   },
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
@@ -696,6 +716,26 @@ const pt: typeof en = {
   },
   whaleNetwork: {
     close: "Fechar card",
+    roles: {
+      member: "Membro",
+      lead: "Líder",
+      director: "Diretor",
+      directorF: "Diretora",
+      president: "Presidente",
+      founder: "Fundador",
+      founderFormerPresident: "Fundador & Ex-Presidente",
+    },
+    squads: {
+      nlp: "NLP",
+      cv: "CV // Sports",
+      bioinfo: "BioInfo",
+      data: "Dados",
+      mlops: "MLOps",
+      trainees: "Trainees",
+      founders: "Fundadores",
+      presidency: "Presidência",
+      board: "Diretoria",
+    },
   },
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",
