@@ -12,6 +12,7 @@ interface AboutSectionProps {
   children?: React.ReactNode;
   secStyle?: string;
   navLink?: string;
+  contStyle?: string;
 }
 
 const AboutSection: React.FC<AboutSectionProps> = ({
@@ -20,15 +21,15 @@ const AboutSection: React.FC<AboutSectionProps> = ({
   children = null,
   secStyle = "bg-fg",
   navLink = null,
+  contStyle = "px-16 py-8 lg:p-12 lg:px-16 lg:gap-24",
 }) => {
   const t = useT();
 
   return (
     <Section
       secStyle={secStyle}
-      contStyle="flex px-16 py-8 lg:p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-16 justify-between
-        lg:flex-nowrap lg:items-center lg:gap-24"
+      contStyle={`flex gap-8 rounded mb-4 flex-wrap justify-between
+        lg:flex-nowrap lg:items-center ${contStyle}`}
     >
       <div className="lg:py-4">
         <h3 className="text-lg mb-3">{title}</h3>
