@@ -1485,10 +1485,6 @@
 .tail-mobile-menu a[aria-current="page"] {
   color: #20c5fe;
 }
-.tail-mobile-menu a.tail-mobile-apply {
-  color: #20c5fe;
-  font-weight: 600;
-}
 /* Responsive reading and editing. */
 @media (min-width: 500px) {
   .tail-mobile-menu {

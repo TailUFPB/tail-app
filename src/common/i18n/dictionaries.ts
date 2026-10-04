@@ -8,7 +8,6 @@ const en = {
     projects: "Projects",
     team: "Team",
     selection: "TAIL App",
-    apply: "Apply",
   },
   common: {
     learnMore: "Learn more",
@@ -633,7 +632,6 @@ const pt: typeof en = {
     projects: "Projetos",
     team: "Time",
     selection: "Processo seletivo",
-    apply: "Inscreva-se",
   },
   common: {
     learnMore: "Saiba mais",
