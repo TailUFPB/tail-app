@@ -67,6 +67,9 @@ const en = {
     previous: "Previous TAIL Talk",
     next: "Next TAIL Talk",
   },
+  whaleNetwork: {
+    close: "Close card",
+  },
   footer: {
     brand: "TAIL - Technology and Artificial Intelligence League",
     tagline: "Research group at UFPB, João Pessoa - PB.",
@@ -690,6 +693,9 @@ const pt: typeof en = {
     viewOnInstagram: "Ver post no Instagram",
     previous: "TAIL Talk anterior",
     next: "Próximo TAIL Talk",
+  },
+  whaleNetwork: {
+    close: "Fechar card",
   },
   footer: {
     brand: "TAIL - Liga de Tecnologia e Inteligência Artificial",

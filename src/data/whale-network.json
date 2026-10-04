@@ -1,0 +1,1227 @@
+{
+  "viewBox": "0 0 808 503",
+  "nodes": [
+    {
+      "id": "node_1",
+      "x": 36,
+      "y": 36,
+      "member": {
+        "name": "Humberto Nunes",
+        "role": "Diretor (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/HumbertoNunes.png"
+      }
+    },
+    {
+      "id": "node_2",
+      "x": 74,
+      "y": 56,
+      "member": {
+        "name": "Beatriz Almeida",
+        "role": "Líder (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/BeatrizAlmeida.png"
+      }
+    },
+    {
+      "id": "node_3",
+      "x": 112,
+      "y": 74,
+      "member": {
+        "name": "Brenno Henrique",
+        "role": "Líder (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/BrennoHenrique.png"
+      }
+    },
+    {
+      "id": "node_4",
+      "x": 152,
+      "y": 80,
+      "member": {
+        "name": "João Bosco Duarte",
+        "role": "Líder (MLOps)",
+        "diretoria": "MLOps",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoBoscoDuarte.png"
+      }
+    },
+    {
+      "id": "node_5",
+      "x": 192,
+      "y": 86,
+      "member": {
+        "name": "Cauã Lacerda",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/CauaLacerda.png"
+      }
+    },
+    {
+      "id": "node_6",
+      "x": 234,
+      "y": 96,
+      "member": {
+        "name": "Guilherme Souza",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/GuilhermeSouza.png"
+      }
+    },
+    {
+      "id": "node_7",
+      "x": 276,
+      "y": 110,
+      "member": {
+        "name": "Larissa Gondim",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/LarissaGondim.png"
+      }
+    },
+    {
+      "id": "node_8",
+      "x": 318,
+      "y": 130,
+      "member": {
+        "name": "Miguel Mochizuki",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MiguelMochizuki.png"
+      }
+    },
+    {
+      "id": "node_9",
+      "x": 356,
+      "y": 154,
+      "member": {
+        "name": "Hugo Vasconcelos",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/HugoVasconcelos.png"
+      }
+    },
+    {
+      "id": "node_10",
+      "x": 54,
+      "y": 100,
+      "member": {
+        "name": "Jonatas Miguel",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JonatasMiguel.png"
+      }
+    },
+    {
+      "id": "node_11",
+      "x": 68,
+      "y": 152,
+      "member": {
+        "name": "Luis Carlos Veloso",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/LuisCarlosVeloso.png"
+      }
+    },
+    {
+      "id": "node_12",
+      "x": 117,
+      "y": 120,
+      "member": {
+        "name": "Pedro Henrique Queiroz",
+        "role": "Membro (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/PedroHenriqueQueiroz.png"
+      }
+    },
+    {
+      "id": "node_13",
+      "x": 104,
+      "y": 196,
+      "member": {
+        "name": "Joyce Xavier",
+        "role": "Diretora (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoyceXavier.png"
+      }
+    },
+    {
+      "id": "node_14",
+      "x": 163,
+      "y": 127,
+      "member": {
+        "name": "Ana Carolina Souza",
+        "role": "Líder (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/AnaCarolinaSouza.png"
+      }
+    },
+    {
+      "id": "node_15",
+      "x": 208,
+      "y": 134,
+      "member": {
+        "name": "Bertrand Lira",
+        "role": "Membro (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/BertrandLira.png"
+      }
+    },
+    {
+      "id": "node_16",
+      "x": 275,
+      "y": 156,
+      "member": {
+        "name": "Pedro Lopes",
+        "role": "Membro (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/PedroLopes.png"
+      }
+    },
+    {
+      "id": "node_17",
+      "x": 313,
+      "y": 182,
+      "member": {
+        "name": "Ruan Campelo",
+        "role": "Membro (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/RuanCampelo.png"
+      }
+    },
+    {
+      "id": "node_18",
+      "x": 173,
+      "y": 187,
+      "member": {
+        "name": "Vinícius Vieira",
+        "role": "Membro (BioInfo)",
+        "diretoria": "BioInfo",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/ViniciusVieira.png"
+      }
+    },
+    {
+      "id": "node_19",
+      "x": 144,
+      "y": 236,
+      "member": {
+        "name": "Sofia Oliveira",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/SofiaOliveira.png"
+      }
+    },
+    {
+      "id": "node_20",
+      "x": 219,
+      "y": 213,
+      "member": {
+        "name": "Samuel Ismael",
+        "role": "Líder (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/SamuelIsmael.png"
+      }
+    },
+    {
+      "id": "node_21",
+      "x": 272,
+      "y": 218,
+      "member": {
+        "name": "Adiel Emilson",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/AdielEmilson.png"
+      }
+    },
+    {
+      "id": "node_22",
+      "x": 322,
+      "y": 246,
+      "member": {
+        "name": "Guilherme Jácome",
+        "role": "Presidente 2024",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/GuilhermeJacome.png"
+      }
+    },
+    {
+      "id": "node_23",
+      "x": 196,
+      "y": 252,
+      "member": {
+        "name": "Joaquim Germano",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaquimGermano.png"
+      }
+    },
+    {
+      "id": "node_24",
+      "x": 252,
+      "y": 268,
+      "member": {
+        "name": "Maria Mariana Melo",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MariaMarianaMelo.png"
+      }
+    },
+    {
+      "id": "node_25",
+      "x": 356,
+      "y": 210,
+      "member": {
+        "name": "Ícaro Mori",
+        "role": "Presidente 2025",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/IcaroMori.jpg"
+      }
+    },
+    {
+      "id": "node_26",
+      "x": 306,
+      "y": 302,
+      "member": {
+        "name": "João Pedro Vasconcelos",
+        "role": "Fundador",
+        "diretoria": "Fundadores",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoPedroVasconcelos.png"
+      }
+    },
+    {
+      "id": "node_27",
+      "x": 404,
+      "y": 168,
+      "member": {
+        "name": "Kaiky Maia",
+        "role": "Presidente 2026",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/KaikyMaia.jpeg"
+      }
+    },
+    {
+      "id": "node_28",
+      "x": 404,
+      "y": 226,
+      "member": {
+        "name": "Rômulo Henrique",
+        "role": "Presidente 2026",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/RomuloHenrique.png"
+      }
+    },
+    {
+      "id": "node_29",
+      "x": 404,
+      "y": 306,
+      "member": {
+        "name": "Itamar Rocha",
+        "role": "Fundador & Ex-Presidente",
+        "diretoria": "Fundadores",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/ItamarRocha.png"
+      }
+    },
+    {
+      "id": "node_30",
+      "x": 404,
+      "y": 386,
+      "member": {
+        "name": "Wallace Lucena",
+        "role": "Fundador",
+        "diretoria": "Fundadores",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/WallaceLucena.png"
+      }
+    },
+    {
+      "id": "node_31",
+      "x": 404,
+      "y": 466,
+      "member": {
+        "name": "Manuel Ferreira",
+        "role": "Fundador",
+        "diretoria": "Fundadores",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/ManuelFerreira.png"
+      }
+    },
+    {
+      "id": "node_32",
+      "x": 772,
+      "y": 36,
+      "member": {
+        "name": "Carlos Vitor",
+        "role": "Diretor (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/CarlosVitor.png"
+      }
+    },
+    {
+      "id": "node_33",
+      "x": 734,
+      "y": 56,
+      "member": {
+        "name": "Sarah Calixto",
+        "role": "Líder (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/SarahCalixto.png"
+      }
+    },
+    {
+      "id": "node_34",
+      "x": 696,
+      "y": 74,
+      "member": {
+        "name": "João Vitor Chaves",
+        "role": "Membro (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoVitorChaves.png"
+      }
+    },
+    {
+      "id": "node_35",
+      "x": 656,
+      "y": 80,
+      "member": {
+        "name": "João Vitor Sampaio",
+        "role": "Membro (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoVitorSampaio.png"
+      }
+    },
+    {
+      "id": "node_36",
+      "x": 754,
+      "y": 100,
+      "member": {
+        "name": "Marco Filho",
+        "role": "Membro (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MarcoFilho.png"
+      }
+    },
+    {
+      "id": "node_37",
+      "x": 740,
+      "y": 152,
+      "member": {
+        "name": "Pedro Veloso",
+        "role": "Membro (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/PedroVeloso.png"
+      }
+    },
+    {
+      "id": "node_38",
+      "x": 691,
+      "y": 120,
+      "member": {
+        "name": "Thiago Lorhan",
+        "role": "Membro (CV // Sports)",
+        "diretoria": "CV // Sports",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/ThiagoLorhan.png"
+      }
+    },
+    {
+      "id": "node_39",
+      "x": 704,
+      "y": 196,
+      "member": {
+        "name": "Wesley Vieira",
+        "role": "Diretor (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/WesleyVieira.png"
+      }
+    },
+    {
+      "id": "node_40",
+      "x": 645,
+      "y": 127,
+      "member": {
+        "name": "Maria Eduarda Vitorino",
+        "role": "Líder (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MariaEduardaVitorino.png"
+      }
+    },
+    {
+      "id": "node_41",
+      "x": 600,
+      "y": 134,
+      "member": {
+        "name": "Adriano Dias",
+        "role": "Membro (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/AdrianoDias.png"
+      }
+    },
+    {
+      "id": "node_42",
+      "x": 533,
+      "y": 156,
+      "member": {
+        "name": "Davi Alves",
+        "role": "Membro (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/DaviAlves.png"
+      }
+    },
+    {
+      "id": "node_43",
+      "x": 495,
+      "y": 182,
+      "member": {
+        "name": "Vivianny Khatly",
+        "role": "Diretora",
+        "diretoria": "Diretoria",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/ViviannyKhatly.jpeg"
+      }
+    },
+    {
+      "id": "node_44",
+      "x": 635,
+      "y": 187,
+      "member": {
+        "name": "Sofia Pontes",
+        "role": "Membro (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/SofiaPontes.png"
+      }
+    },
+    {
+      "id": "node_45",
+      "x": 452,
+      "y": 154,
+      "member": {
+        "name": "Fernando d'Ávila",
+        "role": "Membro (MLOps)",
+        "diretoria": "MLOps",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/FernandoDavila.png"
+      }
+    },
+    {
+      "id": "node_46",
+      "x": 490,
+      "y": 130,
+      "member": {
+        "name": "João Gabriel Oliveira",
+        "role": "Membro (MLOps)",
+        "diretoria": "MLOps",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoGabrielOliveira.png"
+      }
+    },
+    {
+      "id": "node_47",
+      "x": 532,
+      "y": 110,
+      "member": {
+        "name": "Maria Rita Figueiredo",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MariaRitaFigueiredo.png"
+      }
+    },
+    {
+      "id": "node_48",
+      "x": 574,
+      "y": 96,
+      "member": {
+        "name": "Nicole Costa",
+        "role": "Membro (MLOps)",
+        "diretoria": "MLOps",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/NicoleCosta.png"
+      }
+    },
+    {
+      "id": "node_49",
+      "x": 616,
+      "y": 86,
+      "member": {
+        "name": "Sérgio Cauã Santos",
+        "role": "Membro (MLOps)",
+        "diretoria": "MLOps",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/SergioCauaSantos.png"
+      }
+    },
+    {
+      "id": "node_50",
+      "x": 664,
+      "y": 236,
+      "member": {
+        "name": "Caio Chacon",
+        "role": "Diretor (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/CaioChacon.png"
+      }
+    },
+    {
+      "id": "node_51",
+      "x": 589,
+      "y": 213,
+      "member": {
+        "name": "Guilherme Lopes",
+        "role": "Líder (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/GuilhermeLopes.png"
+      }
+    },
+    {
+      "id": "node_52",
+      "x": 536,
+      "y": 218,
+      "member": {
+        "name": "Gabriel Campelo",
+        "role": "Diretor (NLP)",
+        "diretoria": "NLP",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/GabrielCampelo.png"
+      }
+    },
+    {
+      "id": "node_53",
+      "x": 486,
+      "y": 246,
+      "member": {
+        "name": "Humberto",
+        "role": "Presidente 2023",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/Humberto.jpg"
+      }
+    },
+    {
+      "id": "node_54",
+      "x": 612,
+      "y": 252,
+      "member": {
+        "name": "José Eduardo Marinho",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoseEduardoMarinho.png"
+      }
+    },
+    {
+      "id": "node_55",
+      "x": 556,
+      "y": 268,
+      "member": {
+        "name": "Juliana Barreto",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JulianaBarreto.png"
+      }
+    },
+    {
+      "id": "node_56",
+      "x": 452,
+      "y": 210,
+      "member": {
+        "name": "Tales Nobre",
+        "role": "Presidente 2025",
+        "diretoria": "Presidência",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/TalesNobre.png"
+      }
+    },
+    {
+      "id": "node_57",
+      "x": 502,
+      "y": 302,
+      "member": {
+        "name": "Felipe Honorato",
+        "role": "Fundador",
+        "diretoria": "Fundadores",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/FelipeHonorato.png"
+      }
+    },
+    {
+      "id": "node_58",
+      "x": 134,
+      "y": 163,
+      "member": {
+        "name": "Gabriel Bringel",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/GabrielBringel.png"
+      }
+    },
+    {
+      "id": "node_59",
+      "x": 674,
+      "y": 163,
+      "member": {
+        "name": "João Gabriel Lima",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/JoaoGabrielLima.png"
+      }
+    },
+    {
+      "id": "node_60",
+      "x": 233,
+      "y": 171,
+      "member": {
+        "name": "Eduardo Antônio",
+        "role": "Membro (Trainees)",
+        "diretoria": "Trainees",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/EduardoAntonio.png"
+      }
+    },
+    {
+      "id": "node_61",
+      "x": 575,
+      "y": 171,
+      "member": {
+        "name": "Mateus Correia",
+        "role": "Membro (Dados)",
+        "diretoria": "Dados",
+        "rotation": "2026.2",
+        "picture": "/images/rotation/MateusCorreia.png"
+      }
+    }
+  ],
+  "edges": [
+    [
+      "node_1",
+      "node_10"
+    ],
+    [
+      "node_1",
+      "node_2"
+    ],
+    [
+      "node_10",
+      "node_11"
+    ],
+    [
+      "node_10",
+      "node_12"
+    ],
+    [
+      "node_10",
+      "node_13"
+    ],
+    [
+      "node_11",
+      "node_12"
+    ],
+    [
+      "node_11",
+      "node_13"
+    ],
+    [
+      "node_12",
+      "node_14"
+    ],
+    [
+      "node_12",
+      "node_2"
+    ],
+    [
+      "node_12",
+      "node_3"
+    ],
+    [
+      "node_12",
+      "node_4"
+    ],
+    [
+      "node_13",
+      "node_18"
+    ],
+    [
+      "node_13",
+      "node_19"
+    ],
+    [
+      "node_14",
+      "node_15"
+    ],
+    [
+      "node_14",
+      "node_18"
+    ],
+    [
+      "node_14",
+      "node_4"
+    ],
+    [
+      "node_15",
+      "node_16"
+    ],
+    [
+      "node_15",
+      "node_18"
+    ],
+    [
+      "node_15",
+      "node_20"
+    ],
+    [
+      "node_15",
+      "node_5"
+    ],
+    [
+      "node_15",
+      "node_6"
+    ],
+    [
+      "node_16",
+      "node_17"
+    ],
+    [
+      "node_16",
+      "node_21"
+    ],
+    [
+      "node_16",
+      "node_6"
+    ],
+    [
+      "node_16",
+      "node_7"
+    ],
+    [
+      "node_17",
+      "node_25"
+    ],
+    [
+      "node_17",
+      "node_8"
+    ],
+    [
+      "node_18",
+      "node_19"
+    ],
+    [
+      "node_18",
+      "node_23"
+    ],
+    [
+      "node_19",
+      "node_20"
+    ],
+    [
+      "node_19",
+      "node_23"
+    ],
+    [
+      "node_2",
+      "node_3"
+    ],
+    [
+      "node_20",
+      "node_21"
+    ],
+    [
+      "node_20",
+      "node_22"
+    ],
+    [
+      "node_21",
+      "node_22"
+    ],
+    [
+      "node_21",
+      "node_23"
+    ],
+    [
+      "node_21",
+      "node_25"
+    ],
+    [
+      "node_22",
+      "node_24"
+    ],
+    [
+      "node_22",
+      "node_29"
+    ],
+    [
+      "node_23",
+      "node_24"
+    ],
+    [
+      "node_24",
+      "node_26"
+    ],
+    [
+      "node_25",
+      "node_28"
+    ],
+    [
+      "node_26",
+      "node_29"
+    ],
+    [
+      "node_26",
+      "node_30"
+    ],
+    [
+      "node_27",
+      "node_28"
+    ],
+    [
+      "node_27",
+      "node_45"
+    ],
+    [
+      "node_27",
+      "node_46"
+    ],
+    [
+      "node_27",
+      "node_8"
+    ],
+    [
+      "node_27",
+      "node_9"
+    ],
+    [
+      "node_28",
+      "node_29"
+    ],
+    [
+      "node_28",
+      "node_56"
+    ],
+    [
+      "node_29",
+      "node_30"
+    ],
+    [
+      "node_29",
+      "node_53"
+    ],
+    [
+      "node_29",
+      "node_57"
+    ],
+    [
+      "node_3",
+      "node_4"
+    ],
+    [
+      "node_30",
+      "node_31"
+    ],
+    [
+      "node_30",
+      "node_57"
+    ],
+    [
+      "node_32",
+      "node_33"
+    ],
+    [
+      "node_32",
+      "node_36"
+    ],
+    [
+      "node_33",
+      "node_34"
+    ],
+    [
+      "node_33",
+      "node_38"
+    ],
+    [
+      "node_34",
+      "node_35"
+    ],
+    [
+      "node_34",
+      "node_38"
+    ],
+    [
+      "node_35",
+      "node_38"
+    ],
+    [
+      "node_35",
+      "node_40"
+    ],
+    [
+      "node_35",
+      "node_49"
+    ],
+    [
+      "node_36",
+      "node_37"
+    ],
+    [
+      "node_36",
+      "node_38"
+    ],
+    [
+      "node_36",
+      "node_39"
+    ],
+    [
+      "node_37",
+      "node_38"
+    ],
+    [
+      "node_37",
+      "node_39"
+    ],
+    [
+      "node_38",
+      "node_40"
+    ],
+    [
+      "node_39",
+      "node_44"
+    ],
+    [
+      "node_39",
+      "node_50"
+    ],
+    [
+      "node_4",
+      "node_5"
+    ],
+    [
+      "node_40",
+      "node_41"
+    ],
+    [
+      "node_40",
+      "node_44"
+    ],
+    [
+      "node_41",
+      "node_42"
+    ],
+    [
+      "node_41",
+      "node_44"
+    ],
+    [
+      "node_41",
+      "node_48"
+    ],
+    [
+      "node_41",
+      "node_49"
+    ],
+    [
+      "node_41",
+      "node_51"
+    ],
+    [
+      "node_42",
+      "node_43"
+    ],
+    [
+      "node_42",
+      "node_47"
+    ],
+    [
+      "node_42",
+      "node_48"
+    ],
+    [
+      "node_42",
+      "node_52"
+    ],
+    [
+      "node_43",
+      "node_46"
+    ],
+    [
+      "node_43",
+      "node_56"
+    ],
+    [
+      "node_44",
+      "node_50"
+    ],
+    [
+      "node_44",
+      "node_54"
+    ],
+    [
+      "node_45",
+      "node_46"
+    ],
+    [
+      "node_46",
+      "node_47"
+    ],
+    [
+      "node_47",
+      "node_48"
+    ],
+    [
+      "node_48",
+      "node_49"
+    ],
+    [
+      "node_5",
+      "node_6"
+    ],
+    [
+      "node_50",
+      "node_51"
+    ],
+    [
+      "node_50",
+      "node_54"
+    ],
+    [
+      "node_51",
+      "node_52"
+    ],
+    [
+      "node_51",
+      "node_53"
+    ],
+    [
+      "node_52",
+      "node_53"
+    ],
+    [
+      "node_52",
+      "node_54"
+    ],
+    [
+      "node_52",
+      "node_56"
+    ],
+    [
+      "node_53",
+      "node_55"
+    ],
+    [
+      "node_54",
+      "node_55"
+    ],
+    [
+      "node_55",
+      "node_57"
+    ],
+    [
+      "node_6",
+      "node_7"
+    ],
+    [
+      "node_7",
+      "node_8"
+    ],
+    [
+      "node_8",
+      "node_9"
+    ],
+    [
+      "node_58",
+      "node_13"
+    ],
+    [
+      "node_58",
+      "node_14"
+    ],
+    [
+      "node_58",
+      "node_12"
+    ],
+    [
+      "node_59",
+      "node_39"
+    ],
+    [
+      "node_59",
+      "node_40"
+    ],
+    [
+      "node_59",
+      "node_38"
+    ],
+    [
+      "node_25",
+      "node_29"
+    ],
+    [
+      "node_29",
+      "node_56"
+    ],
+    [
+      "node_60",
+      "node_20"
+    ],
+    [
+      "node_60",
+      "node_16"
+    ],
+    [
+      "node_60",
+      "node_15"
+    ],
+    [
+      "node_61",
+      "node_51"
+    ],
+    [
+      "node_61",
+      "node_42"
+    ],
+    [
+      "node_61",
+      "node_41"
+    ]
+  ]
+}
