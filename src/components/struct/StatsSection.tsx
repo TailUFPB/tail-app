@@ -7,9 +7,14 @@ import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function StatsSection() {
   const { t, lang } = useLanguage();
-  const formattedUpdateData = new Intl.DateTimeFormat(lang, {
-    dateStyle: "long",
-  }).format(new Date(STATS.updateData));
+  // stats.json is overwritten by `npm run sync-data` from tail-data, which may
+  // drop or mangle updateData; skip the line rather than crash the home page.
+  const updatedAt = new Date(
+    (STATS as { updateData?: string }).updateData ?? NaN,
+  );
+  const formattedUpdateData = Number.isNaN(updatedAt.getTime())
+    ? null
+    : new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(updatedAt);
 
   return (
     <Section
@@ -41,9 +46,11 @@ export default function StatsSection() {
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        {t.stats.lastUpdated}: {formattedUpdateData}
-      </p>
+      {formattedUpdateData && (
+        <p className="text-sm text-muted-foreground">
+          {t.stats.lastUpdated}: {formattedUpdateData}
+        </p>
+      )}
     </Section>
   );
 }
