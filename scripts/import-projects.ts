@@ -45,8 +45,11 @@ const TYPE_MAP: Record<string, string> = {
   "EDU (Trainee)": "EDU",
 };
 
-/** Test submissions and other rows that must never reach the site. */
-const SKIP_NAMES = ["Teste de forms"];
+/**
+ * Test submissions and duplicates that must never reach the site. SenteAI is
+ * the same project as "Mapeamento Háptico para Acessibilidade Musical".
+ */
+const SKIP_NAMES = ["Teste de forms", "SenteAI"];
 
 /**
  * The form does not ask whether a project is finished, so imports default to
@@ -66,7 +69,6 @@ const COMPLETION: Record<string, boolean> = {
   FiscalIA: true,
   "Evolução de Classificadores Especializados: Continuidade e Expansão da Pesquisa de Doutorado em Oncologia Multimodal":
     true,
-  SenteAI: true,
   "Refino Tecidual na Classificação de mutações missense associadas ao câncer: Foco em Brca e Coad":
     true,
   PAUTA: true,
