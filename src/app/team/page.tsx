@@ -82,6 +82,7 @@ export default function Page() {
         description={t.team.description}
         backgroundStyle={"bg-tail-day-2025 brightness-[0.3]"}
         main
+        padStyle="py-[98px] lg:py-[178px]"
       ></HeroSection>
       <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
         <p>

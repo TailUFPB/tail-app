@@ -7,6 +7,7 @@ interface HeroSectionProps {
   children?: React.ReactNode;
   backgroundStyle?: string;
   main?: boolean;
+  padStyle?: string;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({
@@ -15,12 +16,13 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   children,
   backgroundStyle,
   main,
+  padStyle,
 }) => {
   return (
     <Section
       secStyle={`relative`}
       contStyle={`flex flex-col text-center p-12 justify-between rounded ${
-        main ? "lg:py-32" : "lg:py-16"
+        padStyle ?? (main ? "lg:py-32" : "lg:py-16")
       } mb-4 gap-4 flex-wrap lg:flex-nowrap  lg:px-8`}
     >
       <div
