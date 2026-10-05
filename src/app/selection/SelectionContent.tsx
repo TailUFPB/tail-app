@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Check } from "lucide-react";
 import Section from "@/components/comp/Section";
 import ApplyPanel from "@/components/selection/ApplyPanel";
@@ -25,6 +26,10 @@ export default function SelectionContent({
   const { lang, t: dictionary } = useLanguage();
   const t = dictionary.selection;
   const now = useNow(serverNow);
+  // The server metadata is English; keep the tab title in the chosen language.
+  useEffect(() => {
+    document.title = `${t.title} - TAIL`;
+  }, [t.title]);
   const current = currentCycle(cycles);
   const ranges = phaseRanges(current);
   const states = ranges.map((range) => range && phaseState(range, now));
