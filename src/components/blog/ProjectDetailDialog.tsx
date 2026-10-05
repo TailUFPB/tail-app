@@ -36,7 +36,7 @@ export default function ProjectDetailDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {project && (
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-0 gap-0 border-gray-800 bg-[#121212]">
+      <DialogContent className="block max-w-2xl max-h-[90vh] overflow-y-auto p-0 gap-0 border-gray-800 bg-[#121212]">
         {showImage ? (
           <ProjectImage
             url={project.imagem_proj_url}
