@@ -107,7 +107,7 @@ const config = {
         "custom-gradient":
           "linear-gradient(180deg, #121212 0%, #08313F50 100%)",
         "meet-image": "url('/images/work-meet.jpeg')",
-        "tail-day-2025": "url('/images/tail-day-2025.jpg')",
+        "tail-day-2025": "url('/images/tail-day2025.jpeg')",
       },
     },
   },
