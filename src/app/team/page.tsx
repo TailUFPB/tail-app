@@ -20,6 +20,11 @@ import PRESIDENCE_2023_2 from "@/data/2023-2/presidence.json";
 import DIRECTORS_2023_2 from "@/data/2023-2/directors.json";
 import PRESIDENCE_2023_1 from "@/data/2023-1/presidence.json";
 import DIRECTORS_2023_1 from "@/data/2023-1/directors.json";
+import PRESIDENCE_2022_2 from "@/data/2022-2/presidence.json";
+import PRESIDENCE_2022_1 from "@/data/2022-1/presidence.json";
+import PRESIDENCE_2021_2 from "@/data/2021-2/presidence.json";
+import PRESIDENCE_2021_1 from "@/data/2021-1/presidence.json";
+import PRESIDENCE_2020_2 from "@/data/2020-2/presidence.json";
 
 export default function Page() {
   const t = useT();
@@ -49,6 +54,11 @@ export default function Page() {
       presidence: PRESIDENCE_2023_1,
       directors: DIRECTORS_2023_1,
     },
+    "2022-2": { presidence: PRESIDENCE_2022_2 },
+    "2022-1": { presidence: PRESIDENCE_2022_1 },
+    "2021-2": { presidence: PRESIDENCE_2021_2 },
+    "2021-1": { presidence: PRESIDENCE_2021_1 },
+    "2020-2": { presidence: PRESIDENCE_2020_2 },
   };
 
   const availableCycles = [
@@ -58,6 +68,11 @@ export default function Page() {
     "2024-2",
     "2023-2",
     "2023-1",
+    "2022-2",
+    "2022-1",
+    "2021-2",
+    "2021-1",
+    "2020-2",
   ];
 
   return (
