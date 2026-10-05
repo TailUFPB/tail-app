@@ -9,12 +9,12 @@ interface FellowCardProps {
 const FellowCard: React.FC<FellowCardProps> = ({ name, picture }) => {
   return (
     <div className="group flex min-w-0 flex-col items-center gap-2.5">
-      <div className="relative aspect-square w-full overflow-hidden rounded-full bg-[#1c1e1f]">
+      <div className="relative aspect-square w-4/5 overflow-hidden rounded-full bg-[#1c1e1f]">
         <Image
           src={picture}
           alt={name}
           fill
-          sizes="(max-width: 768px) 25vw, 120px"
+          sizes="(max-width: 768px) 20vw, 96px"
           className="object-cover object-center grayscale-[0.45] transition duration-300 ease-out group-hover:grayscale-0"
         />
       </div>
