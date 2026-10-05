@@ -12,8 +12,8 @@
         "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Guilherme.png"
     },
     {
-        "name": "Rômulo Henri",
-        "picture": "/images/Romulo.png"
+        "name": "Rômulo Duarte",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/RomuloDuarte.jpeg"
     },
     {
         "name": "Kaiky Maia",
@@ -21,14 +21,14 @@
     },
     {
         "name": "Felipe Duarte",
-        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Felipe.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-app/public/images/techfellows/Felipe.png"
     },
     {
         "name": "Nicholas Rodriguês",
-        "picture": "/images/Nicholas.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-app/public/images/techfellows/Nicholas.png"
     },
     {
         "name": "Miguel Mochizuki",
-        "picture": "/images/Miguel.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-app/public/images/techfellows/Miguel.png"
     }
 ]
