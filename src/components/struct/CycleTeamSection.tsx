@@ -21,7 +21,7 @@ type TeamMember = {
 type CycleData = {
   [year: string]: {
     presidence: TeamMember[];
-    directors: TeamMember[];
+    directors?: TeamMember[];
   };
 };
 
@@ -59,7 +59,7 @@ export default function CycleTeamSection({
   const presidenceNames = new Set(
     currentData?.presidence.map((member) => member.name),
   );
-  const directors = currentData?.directors.filter(
+  const directors = (currentData?.directors ?? []).filter(
     (member) => !presidenceNames.has(member.name),
   );
 
@@ -102,27 +102,31 @@ export default function CycleTeamSection({
         ))}
       </div>
 
-      <p className="mt-8">
-        <span>{t.team.directors}</span>
-      </p>
-      <div
-        className="flex flex-wrap justify-center gap-12 mx-auto w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
-        style={
-          {
-            "--w-mobile": rowWidth(directors?.length ?? 0, 2, 4),
-            "--w-desktop": rowWidth(directors?.length ?? 0, 4, 7),
-          } as React.CSSProperties
-        }
-      >
-        {directors?.map((member, index) => (
-          <WhoCard
-            key={index}
-            name={member.name}
-            link={member.link}
-            photo={member.picture}
-          />
-        ))}
-      </div>
+      {directors.length > 0 && (
+        <>
+          <p className="mt-8">
+            <span>{t.team.directors}</span>
+          </p>
+          <div
+            className="flex flex-wrap justify-center gap-12 mx-auto w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
+            style={
+              {
+                "--w-mobile": rowWidth(directors.length, 2, 4),
+                "--w-desktop": rowWidth(directors.length, 4, 7),
+              } as React.CSSProperties
+            }
+          >
+            {directors.map((member, index) => (
+              <WhoCard
+                key={index}
+                name={member.name}
+                link={member.link}
+                photo={member.picture}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </Section>
   );
 }
