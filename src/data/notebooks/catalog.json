@@ -1,0 +1,672 @@
+{
+  "repository": "TailUFPB/processo2fase",
+  "revision": "aa69d48387ba6c695a6172dc4c7b70941e4833d5",
+  "notebooks": [
+    {
+      "period": "2026.2",
+      "path": "2026.2/Fase2_SEUNOME_2026_2.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "A Jornada do Cão Pelo",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Contagem de caminhos com obstáculos"
+        },
+        {
+          "id": "q-2",
+          "title": "Compressão de Strings",
+          "startCell": 14,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Validação, compressão e descompressão de strings"
+        },
+        {
+          "id": "q-3",
+          "title": "Dados",
+          "startCell": 19,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória · dinossauros"
+        },
+        {
+          "id": "q-4",
+          "title": "Machine Learning",
+          "startCell": 33,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Regressão linear e KNN · músicas do Spotify"
+        },
+        {
+          "id": "q-5",
+          "title": "Processamento de (Qualquer) Linguagem Natural (Real ou Não)",
+          "startCell": 62,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Classificação de mensagens em língua fictícia"
+        },
+        {
+          "id": "q-6",
+          "title": "Visão Computacional",
+          "startCell": 73,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Segmentação de áreas alagadas em imagens de satélite"
+        },
+        {
+          "id": "q-extra",
+          "title": "Machine Learning — Dados do Mundo Real",
+          "startCell": 85,
+          "extra": true,
+          "topic": "ml",
+          "subject": "Preparação de dados e classificação · Olist"
+        }
+      ]
+    },
+    {
+      "period": "2026.1",
+      "path": "2026.1/Fase2_SEUNOME_2026_1.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Dígitos Proibidos",
+          "startCell": 10,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Busca numérica com restrições de dígitos"
+        },
+        {
+          "id": "q-2",
+          "title": "Cálculo dos Dígitos Verificadores do Novo CNPJ Alfanumérico",
+          "startCell": 15,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings e cálculo de dígitos verificadores"
+        },
+        {
+          "id": "q-3",
+          "title": "Dados",
+          "startCell": 21,
+          "extra": false,
+          "topic": "data",
+          "subject": "Limpeza e análise · California Housing"
+        },
+        {
+          "id": "q-4",
+          "title": "Machine Learning",
+          "startCell": 44,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Perceptron, Naive Bayes e KNN"
+        },
+        {
+          "id": "q-5",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 54,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Análise de avaliações de jogos"
+        },
+        {
+          "id": "q-6",
+          "title": "Visão Computacional",
+          "startCell": 89,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Segmentação de cristais por cor"
+        },
+        {
+          "id": "q-7",
+          "title": "Sudoku",
+          "startCell": 112,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Resolução de Sudoku"
+        }
+      ]
+    },
+    {
+      "period": "2025",
+      "path": "2025/Fase2_SEUNOME_2025.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Pokemon Types",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Mapeamento de tipos Pokémon"
+        },
+        {
+          "id": "q-2",
+          "title": "Gerador de Sentenças para GLC",
+          "startCell": 14,
+          "extra": false,
+          "topic": "formal",
+          "subject": "Gramáticas livres de contexto · geração de sentenças"
+        },
+        {
+          "id": "q-3",
+          "title": "Dados",
+          "startCell": 17,
+          "extra": false,
+          "topic": "data",
+          "subject": "Limpeza e análise · California Housing"
+        },
+        {
+          "id": "q-4",
+          "title": "Machine Learning",
+          "startCell": 40,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Regressão e classificação"
+        },
+        {
+          "id": "q-5",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 49,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Análise de avaliações de jogos"
+        },
+        {
+          "id": "q-6",
+          "title": "Visão Computacional",
+          "startCell": 84,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Processamento digital de imagens"
+        },
+        {
+          "id": "q-7",
+          "title": "Reiforcement Learning",
+          "startCell": 111,
+          "extra": false,
+          "topic": "rl",
+          "subject": "Q-learning e taxas de exploração"
+        }
+      ]
+    },
+    {
+      "period": "2024.2",
+      "path": "2024.2/Fase2_SEUNOME_2024_2.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Pacman",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Lógica de programação · Pacman"
+        },
+        {
+          "id": "q-2",
+          "title": "Técnicas de Busca em Listas",
+          "startCell": 14,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Busca linear, binária e por saltos"
+        },
+        {
+          "id": "q-3",
+          "title": "Autômato de Pilha",
+          "startCell": 27,
+          "extra": false,
+          "topic": "formal",
+          "subject": "Autômato de pilha"
+        },
+        {
+          "id": "q-4",
+          "title": "Análise de Dados",
+          "startCell": 33,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória e estatística"
+        },
+        {
+          "id": "q-5",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 56,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Análise de avaliações de jogos"
+        },
+        {
+          "id": "q-6",
+          "title": "Visão Computacional",
+          "startCell": 91,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Processamento de imagens"
+        },
+        {
+          "id": "q-7",
+          "title": "Machine Learning",
+          "startCell": 106,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Aprendizado supervisionado e não supervisionado"
+        }
+      ]
+    },
+    {
+      "period": "2024.1",
+      "path": "2024.1/Fase2_SEUNOME_2024_1.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Verificação de Permutação de Letras em Pares de Palavras",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · anagramas e contagem"
+        },
+        {
+          "id": "q-2",
+          "title": "Busca Linear e Ordenada",
+          "startCell": 14,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Busca linear e binária"
+        },
+        {
+          "id": "q-3",
+          "title": "Cifra de Vigenère",
+          "startCell": 24,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Criptografia · cifra de Vigenère"
+        },
+        {
+          "id": "q-4",
+          "title": "Validação de CPF",
+          "startCell": 32,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Validação de CPF"
+        },
+        {
+          "id": "q-5",
+          "title": "Análise de Dados",
+          "startCell": 39,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória e estatística"
+        },
+        {
+          "id": "q-6",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 64,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Processamento de textos"
+        },
+        {
+          "id": "q-7",
+          "title": "Visão Computacional",
+          "startCell": 99,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Processamento de imagens"
+        },
+        {
+          "id": "q-8",
+          "title": "Reinforcement Learning (Questão extra)",
+          "startCell": 116,
+          "extra": true,
+          "topic": "rl",
+          "subject": "Q-learning em ambiente de grade"
+        }
+      ]
+    },
+    {
+      "period": "2023.2",
+      "path": "2023.2/Fase2_SEUNOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "TAILUFPB",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · manipulação de caracteres"
+        },
+        {
+          "id": "q-2",
+          "title": "K-ésimo maior elemento",
+          "startCell": 18,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Listas · ordenação e seleção"
+        },
+        {
+          "id": "q-3",
+          "title": "Análise de Dados",
+          "startCell": 27,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise de indicadores de suicídio"
+        },
+        {
+          "id": "q-4",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 48,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Processamento de textos"
+        },
+        {
+          "id": "q-5",
+          "title": "Visão Computacional",
+          "startCell": 82,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Processamento de imagens"
+        },
+        {
+          "id": "q-extra",
+          "title": "Deixe a imaginação fluir",
+          "startCell": 102,
+          "extra": true,
+          "topic": "open",
+          "subject": "Desafio autoral"
+        }
+      ]
+    },
+    {
+      "period": "2023.1",
+      "path": "2023.1/Fase2_SEUNOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "TAILUFPB",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · manipulação de caracteres"
+        },
+        {
+          "id": "q-2",
+          "title": "Primeiro caractere único",
+          "startCell": 19,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · frequência de caracteres"
+        },
+        {
+          "id": "q-3",
+          "title": "Joias e Pedras",
+          "startCell": 29,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · contagem e pertinência"
+        },
+        {
+          "id": "q-4",
+          "title": "Análise de Dados",
+          "startCell": 39,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória · Titanic"
+        },
+        {
+          "id": "q-5",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 63,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Processamento e classificação de textos"
+        }
+      ]
+    },
+    {
+      "period": "2022.2",
+      "path": "2022.2/Fase2_SEU_NOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Palíndromos (Strings)",
+          "startCell": 8,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · palíndromos"
+        },
+        {
+          "id": "q-2",
+          "title": "Soma de dois inteiros (Listas)",
+          "startCell": 20,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Listas · soma de dois inteiros"
+        },
+        {
+          "id": "q-3",
+          "title": "Rota do aspirador de pó (Strings)",
+          "startCell": 29,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Strings · simulação de movimentos"
+        },
+        {
+          "id": "q-4",
+          "title": "Análise de dados",
+          "startCell": 38,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória · câncer de mama"
+        },
+        {
+          "id": "q-5",
+          "title": "Organização, Feature Engineering e Classificação de dados",
+          "startCell": 43,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Engenharia de atributos e classificação"
+        },
+        {
+          "id": "q-6",
+          "title": "Alterar cores dentro de uma máscara (Visão Computacional)",
+          "startCell": 55,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Máscaras e canais de cor"
+        },
+        {
+          "id": "q-7",
+          "title": "Detecção de usuários depressivos (Processamento de linguagem natural) [Nível Difícil]",
+          "startCell": 70,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Classificação de textos de usuários"
+        }
+      ]
+    },
+    {
+      "period": "2022.1",
+      "path": "2022.1/Fase2_SEUNOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Python Básico",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Python · inversão de strings"
+        },
+        {
+          "id": "q-2",
+          "title": "Análise de Dados",
+          "startCell": 12,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise de salários em ciência de dados"
+        },
+        {
+          "id": "q-3",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 33,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Processamento de textos"
+        },
+        {
+          "id": "q-4",
+          "title": "Visão Computacional",
+          "startCell": 63,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Manipulação de imagens"
+        },
+        {
+          "id": "q-5",
+          "title": "Aprendizagem por Reforço",
+          "startCell": 79,
+          "extra": false,
+          "topic": "rl",
+          "subject": "Exploração e aproveitamento"
+        }
+      ]
+    },
+    {
+      "period": "2021.1",
+      "path": "2021.1/Fase2_SEUNOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Python Básico",
+          "startCell": 9,
+          "extra": false,
+          "topic": "algorithms",
+          "subject": "Python · listas e filas"
+        },
+        {
+          "id": "q-2",
+          "title": "Análise de Dados",
+          "startCell": 13,
+          "extra": false,
+          "topic": "data",
+          "subject": "Análise exploratória · Titanic"
+        },
+        {
+          "id": "q-3",
+          "title": "Processamento de Linguagem Natural",
+          "startCell": 38,
+          "extra": false,
+          "topic": "nlp",
+          "subject": "Processamento e classificação de textos"
+        },
+        {
+          "id": "q-4",
+          "title": "Visão Computacional",
+          "startCell": 73,
+          "extra": false,
+          "topic": "vision",
+          "subject": "Manipulação de imagens"
+        },
+        {
+          "id": "q-5",
+          "title": "Aprendizagem por Reforço",
+          "startCell": 89,
+          "extra": false,
+          "topic": "rl",
+          "subject": "Exploração e aproveitamento"
+        },
+        {
+          "id": "q-6",
+          "title": "Deixe a imaginação fluir",
+          "startCell": 95,
+          "extra": false,
+          "topic": "open",
+          "subject": "Desafio autoral"
+        }
+      ]
+    },
+    {
+      "period": "2020.2",
+      "path": "2020.2/Fase2_SEUNOME.ipynb",
+      "questions": [
+        {
+          "id": "q-1",
+          "title": "Preparação do ambiente",
+          "startCell": 9,
+          "extra": false,
+          "topic": "data",
+          "subject": "Pandas e histogramas"
+        },
+        {
+          "id": "q-2",
+          "title": "Análise exploratória",
+          "startCell": 11,
+          "extra": false,
+          "topic": "data",
+          "subject": "Estatística descritiva e exploração"
+        },
+        {
+          "id": "q-3",
+          "title": "Construa gráficos para passar uma mensagem sobre a análise que foi feita",
+          "startCell": 13,
+          "extra": false,
+          "topic": "data",
+          "subject": "Visualização de dados"
+        },
+        {
+          "id": "q-4",
+          "title": "Leitura de gráficos",
+          "startCell": 15,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Avaliação de modelos"
+        },
+        {
+          "id": "q-5",
+          "title": "Organização dos dados",
+          "startCell": 17,
+          "extra": false,
+          "topic": "data",
+          "subject": "Distribuições e organização dos dados"
+        },
+        {
+          "id": "q-6",
+          "title": "Feature Engineering e lidando com dados categorizados",
+          "startCell": 19,
+          "extra": false,
+          "topic": "data",
+          "subject": "Engenharia de atributos e dados categóricos"
+        },
+        {
+          "id": "q-7",
+          "title": "Classificação",
+          "startCell": 21,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Classificação de preços"
+        },
+        {
+          "id": "q-8",
+          "title": "PCA",
+          "startCell": 23,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Redução de dimensionalidade · PCA"
+        },
+        {
+          "id": "q-9",
+          "title": "Equações de Bellman",
+          "startCell": 25,
+          "extra": false,
+          "topic": "rl",
+          "subject": "Equações de Bellman"
+        },
+        {
+          "id": "q-10",
+          "title": "Attention Model",
+          "startCell": 27,
+          "extra": false,
+          "topic": "ml",
+          "subject": "Mecanismos de atenção"
+        }
+      ]
+    }
+  ]
+}
