@@ -7,6 +7,7 @@ const en = {
     home: "Home",
     projects: "Projects",
     team: "Team",
+    notebooks: "Notebooks",
   },
   common: {
     learnMore: "Learn more",
@@ -110,6 +111,7 @@ const pt: typeof en = {
     home: "Início",
     projects: "Projetos",
     team: "Time",
+    notebooks: "Notebooks",
   },
   common: {
     learnMore: "Saiba mais",

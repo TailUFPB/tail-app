@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "./head.css";
+import "./notebooks.css";
+import "katex/dist/katex.min.css";
 
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import Header from "@/components/layout/Header";

@@ -11,7 +11,9 @@
     "head:demo": "tsx scripts/seed-head.ts",
     "import-projects": "tsx scripts/import-projects.ts",
     "test:head": "tsx --test tests/head.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync-notebooks": "python3 scripts/sync_notebooks.py",
+    "test:notebooks": "tsx --test tests/notebooks.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
@@ -43,8 +45,12 @@
     "react-hook-form": "^7.51.0",
     "react-markdown": "^10.1.0",
     "reactflow": "^11.10.4",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "sharp": "^0.35.4",
     "tailwind-merge": "^2.6.0",

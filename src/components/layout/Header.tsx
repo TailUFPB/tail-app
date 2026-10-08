@@ -31,11 +31,13 @@ const Header = () => {
               </span>
             </div>
           </Link>
-          <div className="flex items-center self-center max-[500px]:hidden">
+          <div className="flex items-center self-center max-[700px]:hidden">
             <div className="flex gap-2">
               <HeaderLink href="/">{t.nav.home}</HeaderLink>
 
               <HeaderLink href="/projects">{t.nav.projects}</HeaderLink>
+
+              <HeaderLink href="/notebooks">{t.nav.notebooks}</HeaderLink>
 
               <HeaderLink href="/team">{t.nav.team}</HeaderLink>
 

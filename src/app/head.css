@@ -1485,11 +1485,16 @@
 .tail-mobile-menu a[aria-current="page"] {
   color: #20c5fe;
 }
-/* Responsive reading and editing. */
-@media (min-width: 500px) {
+@media (min-width: 701px) {
   .tail-mobile-menu {
     display: none;
   }
+}
+@media (max-width: 700px) {
+  body { padding-bottom: 64px; }
+}
+/* Responsive reading and editing. */
+@media (min-width: 500px) {
   .tail-footer {
     padding-bottom: 40px;
   }

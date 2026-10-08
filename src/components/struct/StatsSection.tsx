@@ -7,9 +7,12 @@ import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function StatsSection() {
   const { t, lang } = useLanguage();
-  const formattedUpdateData = new Intl.DateTimeFormat(lang, {
-    dateStyle: "long",
-  }).format(new Date(STATS.updateData));
+  const updateData = (STATS as { updateData?: string }).updateData;
+  const updateDate = updateData ? new Date(updateData) : null;
+  const formattedUpdateData =
+    updateDate && !Number.isNaN(updateDate.getTime())
+      ? new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(updateDate)
+      : null;
 
   return (
     <Section
@@ -41,9 +44,11 @@ export default function StatsSection() {
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        {t.stats.lastUpdated}: {formattedUpdateData}
-      </p>
+      {formattedUpdateData && (
+        <p className="text-sm text-muted-foreground">
+          {t.stats.lastUpdated}: {formattedUpdateData}
+        </p>
+      )}
     </Section>
   );
 }

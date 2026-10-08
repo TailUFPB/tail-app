@@ -18,6 +18,7 @@ import StatsSection from "@/components/struct/StatsSection";
 import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
 import AbstractFig from "@/components/figures/AbstractFig";
+import NotebookPreview from "@/components/notebooks/NotebookPreview";
 import MainTitle from "@/components/comp/MainTitle";
 
 import { useT } from "@/providers/LanguageProvider";
@@ -38,6 +39,7 @@ export default function HomeContent({
         <AbstractFig />
       </MainSection>
       {latestStories}
+      <NotebookPreview />
       <TopicSection>
         <TopicCard
           icon={<TrendingUp size={24} />}
