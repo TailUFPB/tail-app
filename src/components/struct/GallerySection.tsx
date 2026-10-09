@@ -98,10 +98,6 @@ export default function GallerySection() {
         <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.04em] text-[var(--head-text)]">
           {t.gallery.title}
         </h2>
-
-        <p className="mt-3 text-sm leading-relaxed text-[var(--head-muted)]">
-          {t.gallery.subtitle}
-        </p>
       </div>
 
       <div className="relative -mx-8 mt-9 sm:-mx-12">
@@ -120,18 +116,48 @@ export default function GallerySection() {
           onMouseMove={handleMouseMove}
           onMouseUp={stopDragging}
           onClickCapture={handleClickCapture}
-          className={`flex gap-5 overflow-x-auto px-8 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-12 ${
+          className={`overflow-x-auto px-8 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-12 ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          {[...GALLERY, ...GALLERY].map((moment, index) => (
-            <GalleryCard
-              key={`${moment.id}-${index}`}
-              moment={moment}
-              comingSoonLabel={t.gallery.comingSoon}
-              photoAltLabel={t.gallery.photoAlt}
-            />
-          ))}
+          {/* w-max: sized to its own content (not the viewport), so the
+              connecting line below spans exactly the scrollable width and
+              scrolls together with the cards instead of staying pinned. */}
+          <div className="relative flex w-max items-center gap-5">
+            {/* Connecting line, same gradient/cap as the people graph's edges.
+                Drawn before the cards so it sits behind them, visible only
+                in the gaps — reads as one thread running through the feed. */}
+            <svg
+              aria-hidden="true"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] w-full -translate-y-1/2"
+            >
+              <defs>
+                <linearGradient id="gallery-edge" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#00E3FF" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#0284C7" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <line
+                x1="0"
+                y1="1"
+                x2="100%"
+                y2="1"
+                stroke="url(#gallery-edge)"
+                strokeWidth={2}
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {[...GALLERY, ...GALLERY].map((moment, index) => (
+              <GalleryCard
+                key={`${moment.id}-${index}`}
+                moment={moment}
+                comingSoonLabel={t.gallery.comingSoon}
+                photoAltLabel={t.gallery.photoAlt}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </Section>

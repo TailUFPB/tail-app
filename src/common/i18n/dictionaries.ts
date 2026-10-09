@@ -70,8 +70,6 @@ const en = {
   gallery: {
     eyebrow: "Moments",
     title: "Life at TAIL",
-    subtitle:
-      "A running feed of what happens day to day: meetings, talks, selections, and everything in between.",
     photoAlt: "Photo from",
     comingSoon: "Photo coming soon",
   },
@@ -725,8 +723,6 @@ const pt: typeof en = {
   gallery: {
     eyebrow: "Momentos",
     title: "A vida na TAIL",
-    subtitle:
-      "Um feed contínuo do dia a dia: reuniões, palestras, seleções e tudo que acontece entre um evento e outro.",
     photoAlt: "Foto de",
     comingSoon: "Foto em breve",
   },
