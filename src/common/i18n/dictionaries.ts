@@ -67,6 +67,14 @@ const en = {
     previous: "Previous TAIL Talk",
     next: "Next TAIL Talk",
   },
+  gallery: {
+    eyebrow: "Moments",
+    title: "Life at TAIL",
+    subtitle:
+      "A running feed of what happens day to day: meetings, talks, selections, and everything in between.",
+    photoAlt: "Photo from",
+    comingSoon: "Photo coming soon",
+  },
   whaleNetwork: {
     close: "Close card",
     roles: {
@@ -713,6 +721,14 @@ const pt: typeof en = {
     viewOnInstagram: "Ver post no Instagram",
     previous: "TAIL Talk anterior",
     next: "Próximo TAIL Talk",
+  },
+  gallery: {
+    eyebrow: "Momentos",
+    title: "A vida na TAIL",
+    subtitle:
+      "Um feed contínuo do dia a dia: reuniões, palestras, seleções e tudo que acontece entre um evento e outro.",
+    photoAlt: "Foto de",
+    comingSoon: "Foto em breve",
   },
   whaleNetwork: {
     close: "Fechar card",
