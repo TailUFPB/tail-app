@@ -17,11 +17,8 @@ export default function StatsSection() {
     : new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(updatedAt);
 
   return (
-    <Section
-      secStyle="bg-bg"
-      contStyle="flex flex-col p-8 pt-12 pb-12 w-full justify-center items-center gap-8"
-    >
-      <div className="w-full max-w-6xl">
+    <Section contStyle="section-space flex flex-col items-center gap-6">
+      <div className="w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {STATS.achievements.map((achievement, index) => (
             <StatCard
@@ -33,7 +30,7 @@ export default function StatsSection() {
         </div>
       </div>
 
-      <div className="w-full max-w-6xl">
+      <div className="w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {STATS.metrics.map((metric, index) => (
             <StatCard
@@ -47,7 +44,7 @@ export default function StatsSection() {
       </div>
 
       {formattedUpdateData && (
-        <p className="text-sm text-muted-foreground">
+        <p className="type-helper">
           {t.stats.lastUpdated}: {formattedUpdateData}
         </p>
       )}

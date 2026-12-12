@@ -1,10 +1,10 @@
 "use client";
 
+import { ImageOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   getProjectImageCandidates,
-  OPAQUE_BG,
   type ProjectImageVariant,
 } from "@/common/lib/project-image";
 
@@ -15,12 +15,10 @@ type ProjectImageProps = {
   className?: string;
 };
 
-const opaqueStyle = { backgroundColor: OPAQUE_BG };
-
 function ProjectImagePlaceholder() {
   return (
-    <div className="text-6xl opacity-20" aria-hidden>
-      🚀
+    <div className="text-muted-foreground" aria-hidden>
+      <ImageOff size={36} />
     </div>
   );
 }
@@ -53,30 +51,25 @@ export default function ProjectImage({
   return (
     <div
       className={cn(
-        "relative w-full aspect-video overflow-hidden isolate opacity-100",
+        "relative w-full aspect-video overflow-hidden isolate bg-background",
         className,
       )}
-      style={opaqueStyle}
     >
-      <div className="absolute inset-0 z-0" style={opaqueStyle} aria-hidden />
       {!failed && currentSrc ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={currentSrc}
           src={currentSrc}
           alt={alt}
-          className="absolute inset-0 z-10 h-full w-full object-cover opacity-100"
-          style={opaqueStyle}
+          className="absolute inset-0 z-10 h-full w-full object-cover bg-background"
+
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
           onError={handleError}
         />
       ) : (
-        <div
-          className="absolute inset-0 z-10 flex items-center justify-center text-muted-foreground"
-          style={opaqueStyle}
-        >
+        <div className="absolute inset-0 z-10 flex items-center justify-center text-muted-foreground">
           <ProjectImagePlaceholder />
         </div>
       )}

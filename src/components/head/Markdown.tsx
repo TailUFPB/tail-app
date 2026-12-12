@@ -16,7 +16,7 @@ export function Markdown({
 }) {
   const t = useT();
   return (
-    <div className="head-prose">
+    <div className="head-prose type-large">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeSlug, { prefix }]]}
@@ -25,6 +25,37 @@ export function Markdown({
           key === "src" ? (safeUrl(url) ? url : "") : defaultUrlTransform(url)
         }
         components={{
+          h1: ({ children, id }) => (
+            <h2 className="type-h2" id={id}>
+              {children}
+            </h2>
+          ),
+          h2: ({ children, id }) => (
+            <h2 className="type-h2" id={id}>
+              {children}
+            </h2>
+          ),
+          h3: ({ children, id }) => (
+            <h3 className="type-h3" id={id}>
+              {children}
+            </h3>
+          ),
+          h4: ({ children, id }) => (
+            <h4 className="type-h4" id={id}>
+              {children}
+            </h4>
+          ),
+          h5: ({ children, id }) => (
+            <h5 className="type-h5" id={id}>
+              {children}
+            </h5>
+          ),
+          h6: ({ children, id }) => (
+            <h6 className="type-h6" id={id}>
+              {children}
+            </h6>
+          ),
+          pre: ({ children }) => <pre className="type-small">{children}</pre>,
           a({ href = "", title, children }) {
             const [kind, captions] = (title || "").split(/\s+/);
             if (
@@ -35,7 +66,7 @@ export function Markdown({
               const embed = kind === "video" ? embedUrl(href) : null;
               return (
                 <span className="head-media-player">
-                  <span className="head-player-label">
+                  <span className="type-label mb-4 flex items-center gap-2">
                     {kind === "audio" ? (
                       <Headphones size={16} />
                     ) : (
@@ -101,14 +132,18 @@ export function Markdown({
               <span className="head-inline-image">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt={alt || ""} loading="lazy" />
-                {title && <span className="head-caption">{title}</span>}
+                {title && (
+                  <span className="type-helper mt-3 block text-center">
+                    {title}
+                  </span>
+                )}
               </span>
             );
           },
           table({ children }) {
             return (
               <div className="head-table-scroll">
-                <table>{children}</table>
+                <table className="type-small">{children}</table>
               </div>
             );
           },

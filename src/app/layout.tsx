@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import "../styles/tokens.css";
 import "./globals.css";
+import "../styles/typography.css";
 import "./head.css";
+import "../styles/artwork.css";
 
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import Header from "@/components/layout/Header";

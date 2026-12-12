@@ -30,12 +30,8 @@ const CircleFig: React.FC<CircleFigProps> = ({
           y2="62.7186"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#20C5FE" />
-          <stop
-            offset="1"
-            stopColor="white"
-            stopOpacity="0"
-          />
+          <stop stopColor="rgb(var(--primary))" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
         </linearGradient>
       </defs>
     </svg>

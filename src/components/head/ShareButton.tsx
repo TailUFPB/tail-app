@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Check, Link } from "lucide-react";
 import { useT } from "@/providers/LanguageProvider";
@@ -6,10 +7,11 @@ export function ShareButton() {
   const t = useT();
   const [message, setMessage] = useState("");
   return (
-    <div className="head-share">
-      <button
+    <div className="relative ml-auto">
+      <Button
         type="button"
-        className="head-icon-button"
+        variant="outline"
+        size="icon"
         aria-label={t.blog.article.copyLink}
         onClick={async () => {
           try {
@@ -25,8 +27,13 @@ export function ShareButton() {
         ) : (
           <Link size={18} />
         )}
-      </button>
-      <span role="status">{message}</span>
+      </Button>
+      <span
+        className="type-caption absolute top-full right-0 w-max max-w-52 text-right"
+        role="status"
+      >
+        {message}
+      </span>
     </div>
   );
 }

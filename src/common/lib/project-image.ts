@@ -2,8 +2,6 @@ const DRIVE_HOST_RE = /^https?:\/\/drive\.google\.com\//i;
 const DRIVE_FILE_PATH_RE = /\/file\/d\/([^/?#]+)/i;
 const DRIVE_ID_PARAM_RE = /[?&]id=([^&#]+)/i;
 
-const OPAQUE_BG = "#121212";
-
 /** Requested widths for Google Drive thumbnail (`sz=w…`) URLs. */
 export const PROJECT_IMAGE_WIDTH = {
   card: 640,
@@ -11,8 +9,6 @@ export const PROJECT_IMAGE_WIDTH = {
 } as const;
 
 export type ProjectImageVariant = keyof typeof PROJECT_IMAGE_WIDTH;
-
-export { OPAQUE_BG };
 
 /**
  * File id out of any Google Drive URL shape we see in practice: `thumbnail?id=`,

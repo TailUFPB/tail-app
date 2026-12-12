@@ -39,21 +39,15 @@ interface WhaleNetworkGraphProps {
   className?: string;
 }
 
-const SQUAD_COLORS: { [key: string]: { stroke: string; bg: string; text: string; glow: string } } = {
-  nlp: { stroke: "#20C5FE", bg: "rgba(32, 197, 254, 0.15)", text: "#7DD3FC", glow: "rgba(32, 197, 254, 0.55)" },
-  cv: { stroke: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)", text: "#BAE6FD", glow: "rgba(56, 189, 248, 0.55)" },
-  bioinfo: { stroke: "#2DD4BF", bg: "rgba(45, 212, 191, 0.15)", text: "#99F6E4", glow: "rgba(45, 212, 191, 0.55)" },
-  data: { stroke: "#60A5FA", bg: "rgba(96, 165, 250, 0.15)", text: "#BFDBFE", glow: "rgba(96, 165, 250, 0.55)" },
-  mlops: { stroke: "#818CF8", bg: "rgba(129, 140, 248, 0.15)", text: "#C7D2FE", glow: "rgba(129, 140, 248, 0.55)" },
-  trainees: { stroke: "#00E3FF", bg: "rgba(0, 227, 255, 0.15)", text: "#A5F3FC", glow: "rgba(0, 227, 255, 0.55)" },
-  founders: { stroke: "#E0F2FE", bg: "rgba(32, 197, 254, 0.22)", text: "#F0F9FF", glow: "rgba(32, 197, 254, 0.75)" },
-};
-
-const DEFAULT_SQUAD_COLOR = {
-  stroke: "#20C5FE",
-  bg: "rgba(32, 197, 254, 0.15)",
-  text: "#7DD3FC",
-  glow: "rgba(32, 197, 254, 0.5)",
+// The graph uses color to differentiate squads, independently of UI states.
+const SQUAD_COLORS: Record<string, string> = {
+  nlp: "rgb(var(--primary))",
+  cv: "#38BDF8",
+  bioinfo: "#2DD4BF",
+  data: "#60A5FA",
+  mlops: "#818CF8",
+  trainees: "#00E3FF",
+  founders: "#E0F2FE",
 };
 
 function roleLabel(member: NetworkMember, labels: WhaleNetworkLabels) {
@@ -61,7 +55,9 @@ function roleLabel(member: NetworkMember, labels: WhaleNetworkLabels) {
   return member.year ? `${role} ${member.year}` : role;
 }
 
-export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphProps) {
+export default function WhaleNetworkGraph({
+  className = "",
+}: WhaleNetworkGraphProps) {
   const t = useT();
   const reduceMotion = useReducedMotion();
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
@@ -88,10 +84,16 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
   }, []);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false });
+  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
 
   // Dynamic animated node positions for fluid ripple
-  const [nodePositions, setNodePositions] = useState<{ [id: string]: { x: number; y: number } }>(() => {
+  const [nodePositions, setNodePositions] = useState<{
+    [id: string]: { x: number; y: number };
+  }>(() => {
     const initial: { [id: string]: { x: number; y: number } } = {};
     whaleData.nodes.forEach((n) => {
       initial[n.id] = { x: n.x, y: n.y };
@@ -99,7 +101,9 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
     return initial;
   });
 
-  const positionsRef = useRef<{ [id: string]: { x: number; y: number } }>({ ...nodePositions });
+  const positionsRef = useRef<{ [id: string]: { x: number; y: number } }>({
+    ...nodePositions,
+  });
 
   // Fluid wave physics without repelling the cursor:
   // Node under cursor is locked at rest position (R_MIN = 32px) so selection is effortless!
@@ -120,7 +124,10 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
 
       for (let i = 0; i < whaleData.nodes.length; i++) {
         const node = whaleData.nodes[i];
-        const current = positionsRef.current[node.id] || { x: node.x, y: node.y };
+        const current = positionsRef.current[node.id] || {
+          x: node.x,
+          y: node.y,
+        };
 
         const targetX = node.x; // Never displace horizontally away from cursor
         let targetY = node.y;
@@ -135,7 +142,8 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
             const norm = (dist - R_MIN) / (R_MAX - R_MIN);
             const envelope = Math.sin(norm * Math.PI);
             // Gentle transverse vertical ripple (water surface wave)
-            const waveY = Math.sin(elapsed * 0.004 - dist * 0.038) * 7.5 * envelope;
+            const waveY =
+              Math.sin(elapsed * 0.004 - dist * 0.038) * 7.5 * envelope;
             targetY = node.y + waveY;
           }
         }
@@ -144,7 +152,10 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
         const nx = current.x + (targetX - current.x) * 0.12;
         const ny = current.y + (targetY - current.y) * 0.12;
 
-        if (Math.abs(nx - current.x) > 0.03 || Math.abs(ny - current.y) > 0.03) {
+        if (
+          Math.abs(nx - current.x) > 0.03 ||
+          Math.abs(ny - current.y) > 0.03
+        ) {
           hasChanges = true;
         }
 
@@ -218,24 +229,47 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
             if (timerRef.current) clearTimeout(timerRef.current);
             setSelectedNodeId(null);
           }}
-          style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}
-          className="w-full h-full drop-shadow-[0_0_24px_rgba(32,197,254,0.3)] overflow-visible cursor-pointer"
+          style={{
+            WebkitTapHighlightColor: "transparent",
+            touchAction: "manipulation",
+          }}
+          className="w-full h-full brand-glow overflow-visible cursor-pointer"
         >
           <defs>
             {/* Edge Base Gradient */}
-            <linearGradient id="edge-gradient" gradientUnits="userSpaceOnUse" x1="404" y1="36" x2="404" y2="470">
+            <linearGradient
+              id="edge-gradient"
+              gradientUnits="userSpaceOnUse"
+              x1="404"
+              y1="36"
+              x2="404"
+              y2="470"
+            >
               <stop offset="0%" stopColor="#00E3FF" stopOpacity="0.8" />
               <stop offset="100%" stopColor="#0284C7" stopOpacity="0.8" />
             </linearGradient>
 
             {/* Edge Active Gradient */}
-            <linearGradient id="edge-active" gradientUnits="userSpaceOnUse" x1="404" y1="36" x2="404" y2="470">
+            <linearGradient
+              id="edge-active"
+              gradientUnits="userSpaceOnUse"
+              x1="404"
+              y1="36"
+              x2="404"
+              y2="470"
+            >
               <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#20C5FE" />
+              <stop offset="100%" stopColor="rgb(var(--primary))" />
             </linearGradient>
 
             {/* Neon Glow Filter */}
-            <filter id="whale-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <filter
+              id="whale-glow"
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="160%"
+            >
               <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
@@ -284,7 +318,7 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                   strokeWidth = 3;
                   opacity = 1;
                 } else if (isNeighborEdge) {
-                  stroke = "#20C5FE";
+                  stroke = "rgb(var(--primary))";
                   strokeWidth = 2;
                   opacity = 0.75;
                 } else {
@@ -332,14 +366,15 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
               }
 
               const radius = isFocused ? 24 : isNeighbor ? 18 : 15.5;
-              const squadColor = SQUAD_COLORS[node.member.diretoria] || DEFAULT_SQUAD_COLOR;
+              const squadColor =
+                SQUAD_COLORS[node.member.diretoria] ?? "rgb(var(--primary))";
 
               return (
                 <g
                   key={node.id}
                   opacity={nodeOpacity}
-                  className="cursor-pointer transition-opacity duration-150 outline-none focus:outline-none focus:ring-0 select-none"
-                  style={{ WebkitTapHighlightColor: "transparent", outline: "none" }}
+                  className="cursor-pointer transition-opacity duration-fast select-none"
+                  style={{ WebkitTapHighlightColor: "transparent" }}
                   onMouseEnter={() => setHoveredNodeId(node.id)}
                   onMouseLeave={() => setHoveredNodeId(null)}
                   onClick={(e) => {
@@ -355,7 +390,7 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                       cy={pos.y}
                       r={radius + 6}
                       fill="none"
-                      stroke={squadColor.stroke}
+                      stroke={squadColor}
                       strokeWidth={2.2}
                       strokeDasharray="4 2"
                       className="animate-spin"
@@ -374,19 +409,14 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                       cy={pos.y}
                       r={radius + 3}
                       fill="none"
-                      stroke={squadColor.stroke}
+                      stroke={squadColor}
                       strokeWidth={1.6}
                       opacity={0.7}
                     />
                   )}
 
                   {/* Dark backing base */}
-                  <circle
-                    cx={pos.x}
-                    cy={pos.y}
-                    r={radius}
-                    fill="#001420"
-                  />
+                  <circle cx={pos.x} cy={pos.y} r={radius} fill="#001420" />
 
                   {/* Member Photo */}
                   <image
@@ -405,7 +435,7 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                     cy={pos.y}
                     r={radius}
                     fill="none"
-                    stroke={isFocused ? "#ffffff" : squadColor.stroke}
+                    stroke={isFocused ? "#ffffff" : squadColor}
                     strokeWidth={isFocused ? 2.5 : isNeighbor ? 1.8 : 1.4}
                     strokeOpacity={isFocused ? 1 : isNeighbor ? 0.9 : 0.75}
                     filter={isFocused ? "url(#whale-glow)" : undefined}
@@ -426,10 +456,13 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.15, ease: "easeOut" }}
-              className="pointer-events-auto z-20 flex w-full max-w-[420px] items-center gap-3 rounded-lg border border-[#303234] bg-[#191a1b] px-3 py-2.5"
+              transition={{
+                duration: reduceMotion ? 0 : 0.15,
+                ease: "easeOut",
+              }}
+              className="pointer-events-auto z-20 flex w-full max-w-[420px] items-center gap-3 rounded-lg border bg-surface p-3 shadow-popover"
             >
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#1c1e1f]">
+              <div className="relative size-9 shrink-0 overflow-hidden rounded-full bg-muted">
                 <Image
                   src={selectedNode.member.picture}
                   alt={selectedNode.member.name}
@@ -439,13 +472,13 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-[#eeeeea]">
+                <p className="truncate type-label">
                   {selectedNode.member.name}
                 </p>
-                <p className="mt-0.5 truncate text-xs text-[#a2a5a7]">
+                <p className="mt-1 truncate type-helper">
                   {roleLabel(selectedNode.member, t.whaleNetwork)}
-                  <span className="mx-1.5 text-[#303234]">/</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                  <span className="mx-2 text-muted-foreground">/</span>
+                  <span className="type-eyebrow">
                     {t.whaleNetwork.squads[selectedNode.member.diretoria]}
                   </span>
                 </p>
@@ -457,7 +490,7 @@ export default function WhaleNetworkGraph({ className = "" }: WhaleNetworkGraphP
                   setSelectedNodeId(null);
                 }}
                 aria-label={t.whaleNetwork.close}
-                className="shrink-0 rounded p-1 text-[#a2a5a7] transition-colors hover:text-[#eeeeea]"
+                className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X size={14} />
               </button>

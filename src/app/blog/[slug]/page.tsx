@@ -62,11 +62,9 @@ export default async function ArticlePage({
     )
     .slice(0, 3);
   return (
-    <main id="main-content" className="head-scope head-public">
-      <div className="head-container">
-        <ArticleView article={article} />
-        <RelatedPosts articles={related} />
-      </div>
+    <main id="main-content" className="site-container">
+      <ArticleView article={article} />
+      <RelatedPosts articles={related} />
     </main>
   );
 }
