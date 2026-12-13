@@ -1,0 +1,474 @@
+{
+  "2020.2": [
+    {
+      "id": "q-1",
+      "title": "Preparação do ambiente",
+      "topic": "data",
+      "subject": "Pandas e histogramas"
+    },
+    {
+      "id": "q-2",
+      "title": "Análise exploratória",
+      "topic": "data",
+      "subject": "Estatística descritiva e exploração"
+    },
+    {
+      "id": "q-3",
+      "title": "Construa gráficos para passar uma mensagem sobre a análise que foi feita",
+      "topic": "data",
+      "subject": "Visualização de dados"
+    },
+    {
+      "id": "q-4",
+      "title": "Leitura de gráficos",
+      "topic": "ml",
+      "subject": "Avaliação de modelos"
+    },
+    {
+      "id": "q-5",
+      "title": "Organização dos dados",
+      "topic": "data",
+      "subject": "Distribuições e organização dos dados"
+    },
+    {
+      "id": "q-6",
+      "title": "Feature Engineering e lidando com dados categorizados",
+      "topic": "data",
+      "subject": "Engenharia de atributos e dados categóricos"
+    },
+    {
+      "id": "q-7",
+      "title": "Classificação",
+      "topic": "ml",
+      "subject": "Classificação de preços"
+    },
+    {
+      "id": "q-8",
+      "title": "PCA",
+      "topic": "ml",
+      "subject": "Redução de dimensionalidade · PCA"
+    },
+    {
+      "id": "q-9",
+      "title": "Equações de Bellman",
+      "topic": "rl",
+      "subject": "Equações de Bellman"
+    },
+    {
+      "id": "q-10",
+      "title": "Attention Model",
+      "topic": "ml",
+      "subject": "Mecanismos de atenção"
+    }
+  ],
+  "2021.1": [
+    {
+      "id": "q-1",
+      "title": "Python Básico",
+      "topic": "algorithms",
+      "subject": "Python · listas e filas"
+    },
+    {
+      "id": "q-2",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise exploratória · Titanic"
+    },
+    {
+      "id": "q-3",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Processamento e classificação de textos"
+    },
+    {
+      "id": "q-4",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Manipulação de imagens"
+    },
+    {
+      "id": "q-5",
+      "title": "Aprendizagem por Reforço",
+      "topic": "rl",
+      "subject": "Exploração e aproveitamento"
+    },
+    {
+      "id": "q-6",
+      "title": "Deixe a imaginação fluir",
+      "topic": "open",
+      "subject": "Desafio autoral"
+    }
+  ],
+  "2022.1": [
+    {
+      "id": "q-1",
+      "title": "Python Básico",
+      "topic": "algorithms",
+      "subject": "Python · inversão de strings"
+    },
+    {
+      "id": "q-2",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise de salários em ciência de dados"
+    },
+    {
+      "id": "q-3",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Processamento de textos"
+    },
+    {
+      "id": "q-4",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Manipulação de imagens"
+    },
+    {
+      "id": "q-5",
+      "title": "Aprendizagem por Reforço",
+      "topic": "rl",
+      "subject": "Exploração e aproveitamento"
+    }
+  ],
+  "2022.2": [
+    {
+      "id": "q-1",
+      "title": "Palíndromos (Strings)",
+      "topic": "algorithms",
+      "subject": "Strings · palíndromos"
+    },
+    {
+      "id": "q-2",
+      "title": "Soma de dois inteiros (Listas)",
+      "topic": "algorithms",
+      "subject": "Listas · soma de dois inteiros"
+    },
+    {
+      "id": "q-3",
+      "title": "Rota do aspirador de pó (Strings)",
+      "topic": "algorithms",
+      "subject": "Strings · simulação de movimentos"
+    },
+    {
+      "id": "q-4",
+      "title": "Análise de dados",
+      "topic": "data",
+      "subject": "Análise exploratória · câncer de mama"
+    },
+    {
+      "id": "q-5",
+      "title": "Organização, Feature Engineering e Classificação de dados",
+      "topic": "ml",
+      "subject": "Engenharia de atributos e classificação"
+    },
+    {
+      "id": "q-6",
+      "title": "Alterar cores dentro de uma máscara (Visão Computacional)",
+      "topic": "vision",
+      "subject": "Máscaras e canais de cor"
+    },
+    {
+      "id": "q-7",
+      "title": "Detecção de usuários depressivos (Processamento de linguagem natural) [Nível Difícil]",
+      "topic": "nlp",
+      "subject": "Classificação de textos de usuários"
+    }
+  ],
+  "2023.1": [
+    {
+      "id": "q-1",
+      "title": "TAILUFPB",
+      "topic": "algorithms",
+      "subject": "Strings · manipulação de caracteres"
+    },
+    {
+      "id": "q-2",
+      "title": "Primeiro caractere único",
+      "topic": "algorithms",
+      "subject": "Strings · frequência de caracteres"
+    },
+    {
+      "id": "q-3",
+      "title": "Joias e Pedras",
+      "topic": "algorithms",
+      "subject": "Strings · contagem e pertinência"
+    },
+    {
+      "id": "q-4",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise exploratória · Titanic"
+    },
+    {
+      "id": "q-5",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Processamento e classificação de textos"
+    }
+  ],
+  "2023.2": [
+    {
+      "id": "q-1",
+      "title": "TAILUFPB",
+      "topic": "algorithms",
+      "subject": "Strings · manipulação de caracteres"
+    },
+    {
+      "id": "q-2",
+      "title": "K-ésimo maior elemento",
+      "topic": "algorithms",
+      "subject": "Listas · ordenação e seleção"
+    },
+    {
+      "id": "q-3",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise de indicadores de suicídio"
+    },
+    {
+      "id": "q-4",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Processamento de textos"
+    },
+    {
+      "id": "q-5",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Processamento de imagens"
+    },
+    {
+      "id": "q-extra",
+      "title": "Deixe a imaginação fluir",
+      "topic": "open",
+      "subject": "Desafio autoral"
+    }
+  ],
+  "2024.1": [
+    {
+      "id": "q-1",
+      "title": "Verificação de Permutação de Letras em Pares de Palavras",
+      "topic": "algorithms",
+      "subject": "Strings · anagramas e contagem"
+    },
+    {
+      "id": "q-2",
+      "title": "Busca Linear e Ordenada",
+      "topic": "algorithms",
+      "subject": "Busca linear e binária"
+    },
+    {
+      "id": "q-3",
+      "title": "Cifra de Vigenère",
+      "topic": "algorithms",
+      "subject": "Criptografia · cifra de Vigenère"
+    },
+    {
+      "id": "q-4",
+      "title": "Validação de CPF",
+      "topic": "algorithms",
+      "subject": "Validação de CPF"
+    },
+    {
+      "id": "q-5",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise exploratória e estatística"
+    },
+    {
+      "id": "q-6",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Processamento de textos"
+    },
+    {
+      "id": "q-7",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Processamento de imagens"
+    },
+    {
+      "id": "q-8",
+      "title": "Reinforcement Learning (Questão extra)",
+      "topic": "rl",
+      "subject": "Q-learning em ambiente de grade"
+    }
+  ],
+  "2024.2": [
+    {
+      "id": "q-1",
+      "title": "Pacman",
+      "topic": "algorithms",
+      "subject": "Lógica de programação · Pacman"
+    },
+    {
+      "id": "q-2",
+      "title": "Técnicas de Busca em Listas",
+      "topic": "algorithms",
+      "subject": "Busca linear, binária e por saltos"
+    },
+    {
+      "id": "q-3",
+      "title": "Autômato de Pilha",
+      "topic": "formal",
+      "subject": "Autômato de pilha"
+    },
+    {
+      "id": "q-4",
+      "title": "Análise de Dados",
+      "topic": "data",
+      "subject": "Análise exploratória e estatística"
+    },
+    {
+      "id": "q-5",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Análise de avaliações de jogos"
+    },
+    {
+      "id": "q-6",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Processamento de imagens"
+    },
+    {
+      "id": "q-7",
+      "title": "Machine Learning",
+      "topic": "ml",
+      "subject": "Aprendizado supervisionado e não supervisionado"
+    }
+  ],
+  "2025": [
+    {
+      "id": "q-1",
+      "title": "Pokemon Types",
+      "topic": "algorithms",
+      "subject": "Mapeamento de tipos Pokémon"
+    },
+    {
+      "id": "q-2",
+      "title": "Gerador de Sentenças para GLC",
+      "topic": "formal",
+      "subject": "Gramáticas livres de contexto · geração de sentenças"
+    },
+    {
+      "id": "q-3",
+      "title": "Dados",
+      "topic": "data",
+      "subject": "Limpeza e análise · California Housing"
+    },
+    {
+      "id": "q-4",
+      "title": "Machine Learning",
+      "topic": "ml",
+      "subject": "Regressão e classificação"
+    },
+    {
+      "id": "q-5",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Análise de avaliações de jogos"
+    },
+    {
+      "id": "q-6",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Processamento digital de imagens"
+    },
+    {
+      "id": "q-7",
+      "title": "Reiforcement Learning",
+      "topic": "rl",
+      "subject": "Q-learning e taxas de exploração"
+    }
+  ],
+  "2026.1": [
+    {
+      "id": "q-1",
+      "title": "Dígitos Proibidos",
+      "topic": "algorithms",
+      "subject": "Busca numérica com restrições de dígitos"
+    },
+    {
+      "id": "q-2",
+      "title": "Cálculo dos Dígitos Verificadores do Novo CNPJ Alfanumérico",
+      "topic": "algorithms",
+      "subject": "Strings e cálculo de dígitos verificadores"
+    },
+    {
+      "id": "q-3",
+      "title": "Dados",
+      "topic": "data",
+      "subject": "Limpeza e análise · California Housing"
+    },
+    {
+      "id": "q-4",
+      "title": "Machine Learning",
+      "topic": "ml",
+      "subject": "Perceptron, Naive Bayes e KNN"
+    },
+    {
+      "id": "q-5",
+      "title": "Processamento de Linguagem Natural",
+      "topic": "nlp",
+      "subject": "Análise de avaliações de jogos"
+    },
+    {
+      "id": "q-6",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Segmentação de cristais por cor"
+    },
+    {
+      "id": "q-7",
+      "title": "Sudoku",
+      "topic": "algorithms",
+      "subject": "Resolução de Sudoku"
+    }
+  ],
+  "2026.2": [
+    {
+      "id": "q-1",
+      "title": "A Jornada do Cão Pelo",
+      "topic": "algorithms",
+      "subject": "Contagem de caminhos com obstáculos"
+    },
+    {
+      "id": "q-2",
+      "title": "Compressão de Strings",
+      "topic": "algorithms",
+      "subject": "Validação, compressão e descompressão de strings"
+    },
+    {
+      "id": "q-3",
+      "title": "Dados",
+      "topic": "data",
+      "subject": "Análise exploratória · dinossauros"
+    },
+    {
+      "id": "q-4",
+      "title": "Machine Learning",
+      "topic": "ml",
+      "subject": "Regressão linear e KNN · músicas do Spotify"
+    },
+    {
+      "id": "q-5",
+      "title": "Processamento de (Qualquer) Linguagem Natural (Real ou Não)",
+      "topic": "nlp",
+      "subject": "Classificação de mensagens em língua fictícia"
+    },
+    {
+      "id": "q-6",
+      "title": "Visão Computacional",
+      "topic": "vision",
+      "subject": "Segmentação de áreas alagadas em imagens de satélite"
+    },
+    {
+      "id": "q-extra",
+      "title": "Machine Learning — Dados do Mundo Real",
+      "topic": "ml",
+      "subject": "Preparação de dados e classificação · Olist"
+    }
+  ]
+}

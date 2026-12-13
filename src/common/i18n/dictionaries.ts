@@ -6,6 +6,7 @@ const en = {
   nav: {
     home: "Home",
     projects: "Projects",
+    notebooks: "Notebooks",
     team: "Team",
     selection: "Selection",
   },
@@ -659,6 +660,7 @@ const pt: typeof en = {
   nav: {
     home: "Início",
     projects: "Projetos",
+    notebooks: "Notebooks",
     team: "Time",
     selection: "Processo seletivo",
   },

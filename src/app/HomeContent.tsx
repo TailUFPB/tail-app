@@ -7,6 +7,7 @@ import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import StatsSection from "@/components/struct/StatsSection";
+import NotebookPreview from "@/components/notebooks/NotebookPreview";
 import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
 import GallerySection from "@/components/struct/GallerySection";
@@ -48,6 +49,7 @@ export default function HomeContent() {
         description={t.home.excellence.description}
       />
       <FellowsSection />
+      <NotebookPreview />
       <TailTalksSection />
       <GallerySection />
       <TopicSection>

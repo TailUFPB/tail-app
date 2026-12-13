@@ -4,6 +4,8 @@ import "../styles/tokens.css";
 import "./globals.css";
 import "../styles/typography.css";
 import "./head.css";
+import "./notebooks.css";
+import "katex/dist/katex.min.css";
 import "../styles/artwork.css";
 
 import { LanguageProvider } from "@/providers/LanguageProvider";
