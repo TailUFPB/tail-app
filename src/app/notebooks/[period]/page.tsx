@@ -52,7 +52,7 @@ export default async function Page({
   ) as { cells: Cell[] };
   const baseUrl = `https://raw.githubusercontent.com/${catalog.repository}/${catalog.revision}/${notebook.path.split("/").slice(0, -1).join("/")}/`;
   return (
-    <main className="study-page study-reader">
+    <main className="site-container study-page study-reader">
       <NotebookReaderHeader notebook={notebook} />
       <div className="study-reader-grid">
         <aside className="study-toc" lang="pt" aria-label="Sumário do notebook">

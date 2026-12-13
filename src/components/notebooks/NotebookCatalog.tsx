@@ -65,7 +65,7 @@ export default function NotebookCatalog() {
     setSearch("");
   };
   return (
-    <main className="study-page">
+    <main className="site-container study-page">
       <header className="study-hero">
         <div className="study-eyebrow">
           <BookOpen size={15} /> TAIL /{" "}
