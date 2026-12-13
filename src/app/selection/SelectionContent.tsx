@@ -54,15 +54,15 @@ export default function SelectionContent({
   return (
     <main className="w-full">
       <Section
-        secStyle="bg-fg"
-        contStyle="flex flex-col gap-10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-24"
+        secStyle="bg-surface"
+        contStyle="flex flex-col gap-10 section-space lg:flex-row lg:items-end lg:justify-between"
       >
-        <div className="max-w-[560px]">
-          <h1 className="text-4xl font-bold tracking-[-0.02em] text-white lg:text-[56px] lg:leading-[1.05]">
+        <div className="max-w-xl">
+          <h1 className="type-h1">
             {t.title}
             <span className="text-primary">.</span>
           </h1>
-          <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-neutral-400">
+          <p className="mt-3 max-w-prose type-large text-muted-foreground">
             {t.description}
           </p>
         </div>
@@ -73,12 +73,10 @@ export default function SelectionContent({
         />
       </Section>
 
-      <Section contStyle="py-16 lg:py-24">
-        <h2 className="text-2xl font-bold text-white lg:text-3xl">
-          {t.phasesTitle}
-        </h2>
+      <Section contStyle="section-space">
+        <h2 className="type-h2">{t.phasesTitle}</h2>
         {scheduled && current && (
-          <p className="mt-3 text-[15px] text-neutral-400">
+          <p className="mt-3 type-muted">
             {t.scheduleFor.replace("{label}", current.label)}
           </p>
         )}
@@ -99,17 +97,17 @@ export default function SelectionContent({
                     className={`absolute left-8 top-4 hidden h-px w-full lg:block ${
                       states[i + 1] && states[i + 1] !== "upcoming"
                         ? "bg-primary"
-                        : "bg-white/10"
+                        : "bg-border"
                     }`}
                   />
                 )}
                 <span
-                  className={`relative flex h-8 w-8 items-center justify-center rounded-full border text-sm font-semibold tabular-nums ${
+                  className={`relative flex h-8 w-8 items-center justify-center rounded-full border type-label tabular-nums ${
                     state === "active"
-                      ? "border-primary bg-primary text-[#06202b] shadow-glow"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : state === "done"
-                        ? "border-[#20c5fe]/40 bg-[#0f2a33] text-primary"
-                        : "border-[#20c5fe]/50 bg-bg text-primary"
+                        ? "border-primary/50 bg-primary/10 text-primary"
+                        : "border-primary/50 bg-background text-primary"
                   }`}
                 >
                   {state === "done" ? (
@@ -119,46 +117,37 @@ export default function SelectionContent({
                   )}
                 </span>
                 {range && (
-                  <p className="mt-4 flex items-center gap-2 text-[13px] tabular-nums text-white/80">
+                  <p className="mt-4 flex items-center gap-2 type-subtext tabular-nums">
                     {formatRange(range.starts_at, range.ends_at)}
                   </p>
                 )}
                 <h3
-                  className={`${range ? "mt-2" : "mt-5"} text-lg font-semibold ${
-                    state === "done" ? "text-white/60" : "text-white"
+                  className={`${range ? "mt-2" : "mt-5"} type-h5 ${
+                    state === "done"
+                      ? "text-muted-foreground"
+                      : "text-foreground"
                   }`}
                 >
                   {phase.name}
                 </h3>
-                <p className="mt-1 text-[13px] font-medium text-[#20c5fe]/90">
-                  {phase.focus}
-                </p>
-                <p className="mt-3 max-w-[40ch] text-[15px] leading-relaxed text-neutral-400">
-                  {phase.text}
-                </p>
+                <p className="mt-1 type-label text-primary">{phase.focus}</p>
+                <p className="mt-3 max-w-[40ch] type-muted">{phase.text}</p>
               </li>
             );
           })}
         </ol>
         {current?.results_at && (
-          <p className="mt-10 border-t border-white/10 pt-6 text-[15px] text-white/85">
+          <p className="mt-10 border-t pt-6 type-body">
             {t.resultsOn.replace("{date}", formatDate(current.results_at))}
           </p>
         )}
       </Section>
 
       {cycles.length > 0 && (
-        <Section
-          secStyle="border-t border-[#232323]"
-          contStyle="py-16 lg:py-24"
-        >
-          <div className="max-w-[560px]">
-            <h2 className="text-2xl font-bold text-white lg:text-3xl">
-              {t.archiveTitle}
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-neutral-400">
-              {t.archiveDescription}
-            </p>
+        <Section secStyle="border-t" contStyle="section-space">
+          <div className="max-w-xl">
+            <h2 className="type-h2">{t.archiveTitle}</h2>
+            <p className="mt-3 type-muted">{t.archiveDescription}</p>
           </div>
           <ul className="mt-14 grid gap-x-6 gap-y-14 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {[...cycles].reverse().map((cycle) => (
@@ -170,7 +159,7 @@ export default function SelectionContent({
         </Section>
       )}
 
-      <Section secStyle="border-t border-[#232323]" contStyle="py-16 lg:py-24">
+      <Section secStyle="border-t" contStyle="section-space">
         <Faq />
       </Section>
     </main>

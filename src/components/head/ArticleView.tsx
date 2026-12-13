@@ -19,33 +19,39 @@ export function ArticleView({
   const { lang, t } = useLanguage();
   return (
     <article
-      className="head-article"
+      className="break-words py-12"
       lang={article.language === "pt" ? "pt-BR" : "en"}
     >
       {!preview && (
-        <Link href="/blog" className="head-text-link head-back">
+        <Link
+          href="/blog"
+          className="type-link mb-8 inline-flex items-center gap-2"
+        >
           <ArrowLeft size={16} /> {t.blog.article.allPosts}
         </Link>
       )}
       {article.demo && (
-        <div className="head-sample-note">{t.blog.article.sampleNote}</div>
+        <div className="type-small mx-auto mb-6 max-w-reading border-l-2 border-info bg-info/10 p-4">
+          {t.blog.article.sampleNote}
+        </div>
       )}
-      <header className="head-article-header">
-        <div className="head-eyebrow">
+      <header className="mx-auto mb-10 max-w-reading">
+        <div className="type-eyebrow flex flex-wrap items-center gap-3 text-primary">
           <span>{categoryLabel(t, article.category)}</span>
-          <span className="head-language">
+          <span className="border-l pl-3 text-muted-foreground">
             {languageLabel(t, article.language)}
           </span>
         </div>
         {!preview && (article.translations?.length || 0) > 1 && (
           <nav
-            className="head-language-versions"
+            className="my-6 flex flex-wrap gap-3"
             aria-label={t.blog.article.languageNav}
           >
             {article.translations?.map((version) => (
               <Link
                 key={version.language}
                 href={`/blog/${version.slug}`}
+                className="type-label inline-flex min-h-control items-center rounded-md border border-input px-4 hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:text-primary"
                 hrefLang={version.language === "pt" ? "pt-BR" : "en"}
                 aria-current={
                   version.language === article.language ? "page" : undefined
@@ -56,19 +62,24 @@ export function ArticleView({
             ))}
           </nav>
         )}
-        <h1>{article.title || t.blog.article.titleFallback}</h1>
-        <p className="head-article-summary">
+        <h1 className="type-display my-6">
+          {article.title || t.blog.article.titleFallback}
+        </h1>
+        <p className="type-large text-muted-foreground">
           {article.summary || t.blog.article.summaryFallback}
         </p>
-        <div className="head-article-meta">
-          <span className="head-author-avatar" aria-hidden="true">
+        <div className="mt-8 flex items-center gap-3 border-y py-6">
+          <span
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-muted type-h5"
+            aria-hidden="true"
+          >
             {article.authors[0]?.slice(0, 1) || "T"}
           </span>
-          <div>
-            <strong>
+          <div className="flex min-w-0 flex-col gap-1">
+            <strong className="type-label">
               {article.authors.join(" & ") || t.blog.article.authorFallback}
             </strong>
-            <span>
+            <span className="type-helper">
               {dateLabel(article.publishedAt, lang)} ·{" "}
               {readingTime(article.markdown)} {t.blog.article.minRead}
               {article.updatedAt &&
@@ -79,12 +90,16 @@ export function ArticleView({
         </div>
       </header>
       {article.cover && (
-        <figure className="head-cover">
+        <figure className="mb-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={article.cover} alt={article.coverAlt} />
+          <img
+            className="max-h-[65vh] w-full rounded-lg object-cover"
+            src={article.cover}
+            alt={article.coverAlt}
+          />
         </figure>
       )}
-      <div className="head-reading-column">
+      <div className="mx-auto max-w-reading">
         <Contents
           headings={articleHeadings(
             article.markdown,
@@ -95,8 +110,8 @@ export function ArticleView({
           content={article.markdown}
           prefix={preview ? "preview-" : "head-"}
         />
-        <div className="head-article-end">
-          <span className="head-end-mark" aria-hidden="true">
+        <div className="mt-12 flex flex-wrap items-center gap-4 border-t pt-6 type-subtext">
+          <span className="type-h2 text-primary italic" aria-hidden="true">
             h.
           </span>
           <p>
@@ -104,7 +119,7 @@ export function ArticleView({
             <strong>{article.authors.join(" & ")}</strong>
           </p>
           {article.relatedUrl && (
-            <a className="head-text-link" href={article.relatedUrl}>
+            <a className="type-link ml-auto" href={article.relatedUrl}>
               {article.relatedLabel || t.blog.article.exploreMore}{" "}
               <ArrowUpRight size={17} />
             </a>

@@ -8,17 +8,15 @@ export function HeadCta() {
   const t = useT();
 
   return (
-    <Section secStyle="head-scope bg-bg" contStyle="pt-[110px]">
+    <Section contStyle="pt-16 lg:pt-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--head-cyan)]">
+          <span className="type-eyebrow text-primary">
             {t.blog.latest.eyebrow}
           </span>
-          <h2 className="mt-3.5 max-w-[620px] text-pretty text-[clamp(30px,3.6vw,42px)] font-semibold leading-[1.1] tracking-[-0.05em] text-[var(--head-text)]">
-            {t.blog.latest.empty}
-          </h2>
+          <h2 className="mt-3 max-w-2xl type-h2">{t.blog.latest.empty}</h2>
         </div>
-        <Link className="head-text-link" href="/blog">
+        <Link className="type-link inline-flex items-center gap-2" href="/blog">
           {t.blog.latest.explore} <ArrowUpRight size={17} />
         </Link>
       </div>

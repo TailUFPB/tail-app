@@ -6,17 +6,15 @@ interface MainTitleProps {
 
 const MainTitle: React.FC<MainTitleProps> = ({ titles }) => {
   return (
-    <h1 className="mb-2 text-3xl font-bold lg:text-5xl lg:leading-[3.5rem]">
+    <h1 className="type-h1">
       {titles.map((line, lineIndex) => (
         <React.Fragment key={lineIndex}>
           {line.includes("João Pessoa") ? (
-            <span className="hover:text-primary transition-colors duration-300">
-              {line}
-            </span>
+            <span className="hover:text-primary transition-colors">{line}</span>
           ) : (
             line.split(" ").map((word, wordIndex, wordsArray) => (
               <React.Fragment key={wordIndex}>
-                <span className="hover:text-primary transition-colors duration-300">
+                <span className="hover:text-primary transition-colors">
                   {word}
                 </span>
                 {wordIndex < wordsArray.length - 1 && " "}

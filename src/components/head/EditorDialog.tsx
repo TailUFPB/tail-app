@@ -1,7 +1,10 @@
 "use client";
-import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import { useT } from "@/providers/LanguageProvider";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 export function EditorDialog({
   open,
   onClose,
@@ -17,32 +20,18 @@ export function EditorDialog({
   wide?: boolean;
   children: React.ReactNode;
 }) {
-  const t = useT();
   return (
-    <Dialog.Root
+    <Dialog
       open={open}
       onOpenChange={(value) => {
         if (!value) onClose();
       }}
     >
-      <Dialog.Portal>
-        <Dialog.Overlay className="head-dialog-overlay" />
-        <Dialog.Content
-          className={`head-scope head-dialog ${wide ? "wide" : ""}`}
-        >
-          <Dialog.Title className="head-dialog-title">{title}</Dialog.Title>
-          <Dialog.Description className="head-dialog-description">
-            {description}
-          </Dialog.Description>
-          {children}
-          <Dialog.Close
-            className="head-dialog-close"
-            aria-label={t.common.close}
-          >
-            <X size={18} />
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+      <DialogContent className={wide ? "max-w-5xl" : undefined}>
+        <DialogTitle className="pr-10">{title}</DialogTitle>
+        <DialogDescription>{description}</DialogDescription>
+        {children}
+      </DialogContent>
+    </Dialog>
   );
 }
