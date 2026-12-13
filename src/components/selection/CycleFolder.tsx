@@ -5,7 +5,7 @@ import type { SelectionCycle } from "@/lib/selection";
 import { useT } from "@/providers/LanguageProvider";
 
 const EASE =
-  "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none";
+  "transition-transform duration-slow ease-out motion-reduce:transition-none";
 
 /** A folder per rotation; the whole folder opens its phase 2 notebook. */
 export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
@@ -15,12 +15,12 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
   const folder = (
     <>
       {/* back */}
-      <span className="absolute left-0 top-0 h-7 w-[104px] rounded-t-[14px] bg-[#0a325a]" />
-      <span className="absolute inset-x-0 bottom-0 top-5 rounded-[16px] rounded-tl-none bg-[#0a325a]" />
+      <span className="absolute left-0 top-0 h-7 w-[104px] rounded-t-lg folder-back" />
+      <span className="absolute inset-x-0 bottom-0 top-5 rounded-xl rounded-tl-none folder-back" />
 
       {cycle.notebook_url && (
         <span
-          className={`absolute left-6 top-3 flex h-[110px] w-[150px] -rotate-[3deg] items-start gap-1.5 rounded-[10px] bg-[#f4f7fa] px-3.5 py-3 text-[13px] font-medium text-[#0d2433] shadow-[0_2px_8px_rgba(0,0,0,0.25)] ${EASE} group-hover:-translate-y-8 group-focus-visible:-translate-y-8`}
+          className={`absolute left-6 top-3 flex h-[110px] w-[150px] -rotate-[3deg] items-start gap-2 rounded-md folder-paper px-3 py-3 type-label shadow-popover ${EASE} group-hover:-translate-y-8 group-focus-visible:-translate-y-8`}
         >
           <Github size={15} aria-hidden="true" />
           {t.notebook}
@@ -29,13 +29,11 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
 
       {/* front */}
       <span
-        className={`absolute inset-x-0 bottom-0 block h-[104px] origin-bottom rounded-[16px] bg-gradient-to-b from-[#0c495e] to-[#0c2159] p-4 shadow-[0_18px_30px_-12px_rgba(12,33,89,0.3)] ${EASE} group-hover:[transform:rotateX(-14deg)] group-focus-visible:[transform:rotateX(-14deg)]`}
+        className={`absolute inset-x-0 bottom-0 block h-[104px] origin-bottom rounded-xl folder-front p-4 ${EASE} group-hover:[transform:rotateX(-14deg)] group-focus-visible:[transform:rotateX(-14deg)]`}
       >
-        <span className="block text-[15px] font-semibold text-white">
-          {title}
-        </span>
+        <span className="block type-h6 text-foreground">{title}</span>
         {!cycle.notebook_url && (
-          <span className="mt-1 block text-[12px] text-white/75">
+          <span className="mt-1 block type-caption text-foreground">
             {t.noFiles}
           </span>
         )}
@@ -44,7 +42,7 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
   );
 
   const frame =
-    "group relative mx-auto block h-[172px] w-[260px] shrink-0 rounded-[16px] [perspective:900px]";
+    "group relative mx-auto block h-[172px] w-full max-w-[260px] shrink-0 rounded-xl [perspective:900px]";
 
   return cycle.notebook_url ? (
     <a
@@ -52,7 +50,7 @@ export default function CycleFolder({ cycle }: { cycle: SelectionCycle }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${title}: ${t.notebook}`}
-      className={`${frame} outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-bg`}
+      className={frame}
     >
       {folder}
     </a>

@@ -1,46 +1,32 @@
 "use client";
-
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-interface IHeaderLink {
+export default function HeaderLink({
+  children,
+  href,
+  mobile = false,
+}: {
   children: React.ReactNode;
   href: string;
-}
-
-const mountStyle = (pathname: string, path: string) => {
-  const baseStyles =
-    "group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus:outline-none";
-
-  const dataStyles =
-    "data-[active]:bg-neutral-100/50 data-[state=open]:bg-gray-100/50 dark:data-[active]:bg-neutral-800/50 dark:data-[state=open]:bg-neutral-800/50";
-
-  const hoverStyles =
-    "hover:bg-bg-hover hover:text-gray dark:hover:bg-neutral dark:hover:text-gray-50";
-
-  const focusStyles =
-    "focus:bg-bg-active focus:text-content dark:focus:bg-neutral-800 dark:text-content";
-
-  const activeStyle =
-    (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)))
-      ? "bg-bg-active text-content"
-      : "bg-transparent text-neutral";
-
-  return `${baseStyles} ${dataStyles} ${hoverStyles} ${focusStyles} ${activeStyle}`;
-};
-
-const HeaderLink: React.FC<IHeaderLink> = ({ children, href }) => {
+  mobile?: boolean;
+}) {
   const pathname = usePathname();
-
+  const active =
+    pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
   return (
     <Link
-      className={mountStyle(pathname, href)}
       href={href}
-      aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "inline-flex min-h-control items-center justify-center gap-1 rounded-md text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground",
+        mobile
+          ? "type-caption flex-1 flex-col aria-[current=page]:text-primary"
+          : "type-label px-3 aria-[current=page]:bg-surface-hover aria-[current=page]:text-foreground",
+      )}
     >
       {children}
     </Link>
   );
-};
-
-export default HeaderLink;
+}

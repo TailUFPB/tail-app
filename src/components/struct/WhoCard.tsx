@@ -9,20 +9,18 @@ interface WhoCardProps {
 
 const WhoCard: React.FC<WhoCardProps> = ({ name, link, photo }) => {
   return (
-    <div className="flex flex-col items-center">
-      <div className="w-16 h-16 md:w-28 md:h-28 rounded-full border-2 overflow-hidden group border-primary hover:shadow-glow hover:scale-105 transition-transform duration-300">
+    <div className="flex w-20 flex-col items-center md:w-28">
+      <div className="w-16 h-16 md:w-28 md:h-28 rounded-full border overflow-hidden border-border">
         <AvatarImage
           src={photo}
           alt={name}
           width={200}
           height={200}
-          className="h-full w-full rounded-full object-cover transition-transform duration-300"
+          className="h-full w-full rounded-full object-cover"
         />
       </div>
 
-      <p className=" mt-2 font-poppins text-xs md:text-sm text-center w-20 text-neutral-400">
-        {name}
-      </p>
+      <p className="mt-2 type-subtext w-full break-words text-center">{name}</p>
     </div>
   );
 };

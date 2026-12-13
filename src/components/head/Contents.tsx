@@ -12,21 +12,33 @@ export function Contents({
   const t = useT();
   if (headings.length < 3) return null;
   return (
-    <Accordion.Root type="single" collapsible className="head-contents">
+    <Accordion.Root type="single" collapsible className="mb-8 border-b">
       <Accordion.Item value="contents">
-        <Accordion.Header>
-          <Accordion.Trigger className="head-contents-trigger">
-            <List size={17} /> {t.blog.article.contents}{" "}
-            <ChevronDown size={16} className="head-chevron" />
-          </Accordion.Trigger>
+        <Accordion.Header asChild>
+          <h2>
+            <Accordion.Trigger className="type-label group flex w-full items-center gap-3 py-4 text-muted-foreground hover:text-primary">
+              <List size={17} /> {t.blog.article.contents}{" "}
+              <ChevronDown
+                size={16}
+                className="ml-auto transition-transform duration-base group-data-[state=open]:rotate-180"
+              />
+            </Accordion.Trigger>
+          </h2>
         </Accordion.Header>
-        <Accordion.Content className="head-contents-body">
-          <nav aria-label={t.blog.article.contentsNav}>
+        <Accordion.Content className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
+          <nav
+            className="flex flex-col gap-2 pb-6 type-subtext"
+            aria-label={t.blog.article.contentsNav}
+          >
             {headings.map((heading) => (
               <a
                 key={heading.id}
                 href={`#${heading.id}`}
-                style={{ paddingLeft: heading.level === 3 ? 20 : 0 }}
+                className={
+                  heading.level === 3
+                    ? "pl-5 hover:text-primary"
+                    : "hover:text-primary"
+                }
               >
                 {heading.text}
               </a>

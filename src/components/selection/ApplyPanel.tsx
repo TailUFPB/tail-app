@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { Lock } from "lucide-react";
 import {
   rotationEnd,
@@ -39,22 +40,22 @@ export default function ApplyPanel({
         : t.status.closed;
 
   return (
-    <div className="w-full max-w-[380px] border-l border-[#20c5fe]/40 pl-6">
-      <p className="flex items-start gap-2.5 text-[15px] font-medium text-white">
+    <div className="w-full max-w-sm border-l border-primary/50 pl-6">
+      <p className="flex items-start gap-2 type-h6">
         <span
           aria-hidden="true"
-          className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${
+          className={`mt-2 h-2 w-2 shrink-0 rounded-full ${
             status === "open"
-              ? "bg-primary shadow-glow motion-safe:animate-pulse"
+              ? "bg-success motion-safe:animate-pulse"
               : status === "upcoming"
-                ? "bg-[#20c5fe]/60"
-                : "bg-neutral"
+                ? "bg-warning"
+                : "bg-muted-foreground"
           }`}
         />
         <span role="status">{statusLine}</span>
       </p>
       {(status === "closed" || !dated) && (
-        <p className="mt-1 pl-[18px] text-sm text-neutral">
+        <p className="mt-1 pl-4 type-subtext">
           {underway
             ? t.status.underway.replace("{label}", dated!.label)
             : t.status.nextRound}
@@ -62,40 +63,40 @@ export default function ApplyPanel({
       )}
 
       {showSchedule && dated && (
-        <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm tabular-nums">
-          <dt className="text-neutral">{t.opens}</dt>
-          <dd className="text-white/90">{formatDate(dated.opens_at!)}</dd>
-          <dt className="text-neutral">{t.closes}</dt>
-          <dd className="text-white/90">{formatDate(dated.closes_at!)}</dd>
+        <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 type-small tabular-nums">
+          <dt className="text-muted-foreground">{t.opens}</dt>
+          <dd className="text-foreground">{formatDate(dated.opens_at!)}</dd>
+          <dt className="text-muted-foreground">{t.closes}</dt>
+          <dd className="text-foreground">{formatDate(dated.closes_at!)}</dd>
           {dated.results_at && (
             <>
-              <dt className="text-neutral">{t.results}</dt>
-              <dd className="text-white/90">{formatDate(dated.results_at)}</dd>
+              <dt className="text-muted-foreground">{t.results}</dt>
+              <dd className="text-foreground">
+                {formatDate(dated.results_at)}
+              </dd>
             </>
           )}
         </dl>
       )}
 
       {canApply ? (
-        <a
-          href={cycle!.apply_url!}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-[#06202b] transition-[transform,background-color] duration-150 hover:bg-[#4fd3fe] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {t.apply}
-        </a>
+        <Button asChild className="mt-6">
+          <a href={cycle!.apply_url!} target="_blank" rel="noopener noreferrer">
+            {t.apply}
+          </a>
+        </Button>
       ) : (
-        <button
+        <Button
           type="button"
           disabled
-          className="mt-6 inline-flex h-11 cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white/10 px-6 text-sm font-medium text-neutral"
+          variant="outline"
+          className="mt-6 max-w-full"
         >
           <Lock size={14} aria-hidden="true" />
           {status === "upcoming" && dated
             ? t.applyOpensOn.replace("{date}", formatDate(dated.opens_at!))
             : t.applyClosed}
-        </button>
+        </Button>
       )}
     </div>
   );

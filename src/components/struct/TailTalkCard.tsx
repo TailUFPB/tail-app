@@ -1,5 +1,7 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { cardVariants } from "@/components/ui/card";
 import React from "react";
 import Image from "next/image";
 import { ArrowUpRight, Calendar } from "lucide-react";
@@ -41,22 +43,23 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
       target="_blank"
       rel="noopener noreferrer"
       draggable={false}
-      className="group relative flex h-[395px] w-[330px] shrink-0 select-none flex-col justify-between overflow-hidden rounded-2xl border border-[#2a2c2e] bg-[#161718] p-6 transition-colors duration-300 hover:border-[#20c5fe]/50 hover:shadow-[0_0_30px_rgba(32,197,254,0.10)] sm:w-[365px]"
+      className={cardVariants({
+        variant: "interactive",
+        className:
+          "group flex w-full max-w-sm shrink-0 select-none flex-col justify-between p-6",
+      })}
     >
       <div>
         {/* Top category/company badge */}
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a2c2e] bg-[#1c1e1f] px-3 py-1 text-[11px] font-medium tracking-wide text-[var(--head-muted)] transition-colors duration-300 group-hover:border-[#20c5fe]/40 group-hover:text-[#20c5fe]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--head-muted)] transition-colors duration-300 group-hover:bg-[#20c5fe]" />
-            {talk.edition[lang]}
-          </span>
+          <Badge>{talk.edition[lang]}</Badge>
         </div>
 
-        {/* Fixed-height speakers area (152px) so all cards align identically */}
-        <div className="mt-5 flex h-[152px] flex-col justify-center">
+        {/* Reserve speaker space while allowing long content to grow */}
+        <div className="mt-5 flex min-h-40 flex-col justify-center">
           {speakerCount === 1 ? (
-            <div className="flex items-center gap-4 rounded-xl border border-[#232527] bg-[#1b1c1e]/65 p-3.5 transition-colors group-hover:border-[#20c5fe]/25">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#20c5fe]/40 bg-[#1c1e1f] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#20c5fe]">
+            <div className="flex items-center gap-4 rounded-md bg-muted p-3">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-border bg-background transition-transform duration-slow group-hover:scale-105 group-hover:border-primary">
                 <Image
                   src={talk.speakers[0].picture}
                   alt={talk.speakers[0].name}
@@ -68,28 +71,26 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
               </div>
 
               <div className="min-w-0">
-                <h4 className="truncate text-[16px] font-bold tracking-[-0.02em] text-[var(--head-text)]">
-                  {talk.speakers[0].name}
-                </h4>
-                <p className="mt-0.5 truncate text-xs font-medium text-[var(--head-text)]">
+                <p className="type-h6">{talk.speakers[0].name}</p>
+                <p className="mt-1 type-caption">
                   {talk.speakers[0].role[lang]}
                 </p>
-                <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--head-muted)]">
+                <p className="mt-1 line-clamp-2 type-helper">
                   {talk.speakers[0].credentials[lang]}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               {talk.speakers.map((speaker) => (
                 <div
                   key={speaker.name}
-                  className={`flex items-center gap-3 rounded-xl border border-[#232527] bg-[#1b1c1e]/65 transition-colors group-hover:border-[#20c5fe]/25 ${
-                    speakerCount >= 3 ? "px-2.5 py-1.5" : "px-3 py-2"
+                  className={`flex items-center gap-3 rounded-md bg-muted ${
+                    speakerCount >= 3 ? "px-2 py-1" : "px-3 py-2"
                   }`}
                 >
                   <div
-                    className={`relative shrink-0 overflow-hidden rounded-full border border-[#20c5fe]/40 bg-[#1c1e1f] ${
+                    className={`relative shrink-0 overflow-hidden rounded-full border border-border bg-background ${
                       speakerCount >= 3 ? "h-8 w-8" : "h-10 w-10"
                     }`}
                   >
@@ -103,12 +104,8 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-bold text-[var(--head-text)]">
-                      {speaker.name}
-                    </p>
-                    <p className="truncate text-[11px] text-[var(--head-muted)]">
-                      {speaker.role[lang]}
-                    </p>
+                    <p className="truncate type-label">{speaker.name}</p>
+                    <p className="truncate type-helper">{speaker.role[lang]}</p>
                   </div>
                 </div>
               ))}
@@ -118,26 +115,24 @@ const TailTalkCard: React.FC<TailTalkCardProps> = ({
 
         {/* Talk Title with comfortable bottom breathing room */}
         <div className="mt-5 pb-4">
-          <h5 className="line-clamp-2 text-[15px] font-semibold leading-snug text-[var(--head-text)]">
-            {talk.title[lang]}
-          </h5>
+          <h3 className="type-h5">{talk.title[lang]}</h3>
         </div>
       </div>
 
       {/* Footer metadata & CTA */}
-      <div className="border-t border-[#26282a] pt-4">
-        <div className="flex items-center gap-2 text-[11.5px] text-[var(--head-muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar size={13} className="text-[#20c5fe]" />
+      <div className="border-t pt-4">
+        <div className="flex items-center gap-2 type-helper">
+          <span className="inline-flex items-center gap-2">
+            <Calendar size={13} className="text-primary" />
             {talk.date}
           </span>
         </div>
 
-        <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--head-text)] transition-colors group-hover:text-[#20c5fe]">
+        <div className="mt-3 inline-flex items-center gap-2 type-label transition-colors group-hover:text-primary">
           <span>{viewOnInstagramLabel}</span>
           <ArrowUpRight
             size={14}
-            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="transition-transform duration-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </div>
       </div>

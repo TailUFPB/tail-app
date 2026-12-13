@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export function useCountAnimation(
   end: number,
   duration: number = 2000,
-  startOnView: boolean = true
+  startOnView: boolean = true,
 ) {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -23,7 +23,7 @@ export function useCountAnimation(
           setIsVisible(true);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     const element = elementRef.current;
@@ -42,6 +42,11 @@ export function useCountAnimation(
   useEffect(() => {
     if (!isVisible) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(end);
+      return;
+    }
+    let frame: number;
     const startTime = Date.now();
     const endTime = startTime + duration;
 
@@ -55,15 +60,15 @@ export function useCountAnimation(
       setCount(currentCount);
 
       if (now < endTime) {
-        requestAnimationFrame(updateCount);
+        frame = requestAnimationFrame(updateCount);
       } else {
         setCount(end);
       }
     };
 
-    requestAnimationFrame(updateCount);
+    frame = requestAnimationFrame(updateCount);
+    return () => cancelAnimationFrame(frame);
   }, [isVisible, end, duration]);
 
   return { count, elementRef };
 }
-

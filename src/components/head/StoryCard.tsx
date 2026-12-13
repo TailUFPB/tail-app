@@ -37,42 +37,49 @@ export function StoryCard({
           <StoryArtwork category={article.category} large={featured} />
         )}
         {(audio || video) && (
-          <span className="head-media-badge">
+          <span className="type-caption absolute top-4 left-4 flex items-center gap-2 rounded-sm bg-background/90 px-3 py-1">
             {audio ? <Headphones size={14} /> : <Play size={14} />}{" "}
             {audio ? t.blog.story.withAudio : t.blog.story.withVideo}
           </span>
         )}
       </Link>
-      <div className="head-story-copy">
-        <div className="head-eyebrow">
+      <div className="min-w-0">
+        <div className="type-eyebrow flex flex-wrap items-center gap-3 text-primary">
           {featured && (
-            <span className="head-feature-label">{t.blog.story.featured}</span>
+            <span className="text-foreground">{t.blog.story.featured}</span>
           )}
           <span>{categoryLabel(t, article.category)}</span>
-          <span className="head-language">
+          <span className="border-l pl-3 text-muted-foreground">
             {article.language === "pt" ? "PT" : "EN"}
           </span>
           {article.demo && (
-            <span className="head-demo-label">{t.blog.story.sample}</span>
+            <span className="rounded-sm border px-1 text-muted-foreground">
+              {t.blog.story.sample}
+            </span>
           )}
         </div>
-        <Title>
+        <Title className={featured ? "type-h1 my-4" : "type-h3 my-3"}>
           <Link href={`/blog/${article.slug}`}>
             {article.title}
             <ArrowUpRight aria-hidden="true" />
           </Link>
         </Title>
-        <p>{article.summary}</p>
-        <div className="head-story-meta">
-          <span>{article.authors.join(" & ")}</span>
+        <p className={featured ? "type-muted" : "type-subtext"}>
+          {article.summary}
+        </p>
+        <div className="type-helper mt-6 flex flex-col gap-1">
+          <span className="text-foreground">{article.authors.join(" & ")}</span>
           <span>
             {dateLabel(article.publishedAt, lang)}
-            <span className="head-meta-dot">·</span>
+            <span className="px-2">·</span>
             {readingTime(article.markdown)} {t.blog.story.minRead}
           </span>
         </div>
         {featured && (
-          <Link href={`/blog/${article.slug}`} className="head-text-link">
+          <Link
+            href={`/blog/${article.slug}`}
+            className="type-link mt-6 inline-flex items-center gap-2"
+          >
             {t.blog.story.readPost} <ArrowUpRight size={17} />
           </Link>
         )}
