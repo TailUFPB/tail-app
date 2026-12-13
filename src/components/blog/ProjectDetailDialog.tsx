@@ -38,7 +38,7 @@ export default function ProjectDetailDialog({
       {project && (
         <DialogContent
           onCloseAutoFocus={onCloseAutoFocus}
-          className="max-w-2xl gap-0 p-0"
+          className="block max-w-2xl gap-0 p-0"
         >
           <ProjectImage
             url={project.imagem_proj_url}
