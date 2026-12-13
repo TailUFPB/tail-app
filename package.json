@@ -16,7 +16,8 @@
     "test:selection": "tsx --test tests/selection.test.ts",
     "typecheck": "tsc --noEmit",
     "sync-notebooks": "python3 scripts/sync_notebooks.py",
-    "test:notebooks": "tsx --test tests/notebooks.test.ts"
+    "test:notebooks": "tsx --test tests/notebooks.test.ts",
+    "test:gallery": "tsx --test tests/gallery.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

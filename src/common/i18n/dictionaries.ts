@@ -68,6 +68,12 @@ const en = {
     previous: "Previous TAIL Talk",
     next: "Next TAIL Talk",
   },
+  gallery: {
+    eyebrow: "Moments",
+    title: "Life at TAIL",
+    photoAlt: "Photo from",
+    comingSoon: "Photo coming soon",
+  },
   whaleNetwork: {
     close: "Close card",
     roles: {
@@ -715,6 +721,12 @@ const pt: typeof en = {
     viewOnInstagram: "Ver post no Instagram",
     previous: "TAIL Talk anterior",
     next: "Próximo TAIL Talk",
+  },
+  gallery: {
+    eyebrow: "Momentos",
+    title: "A vida na TAIL",
+    photoAlt: "Foto de",
+    comingSoon: "Foto em breve",
   },
   whaleNetwork: {
     close: "Fechar card",
