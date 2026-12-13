@@ -202,5 +202,33 @@
         "picture": "/images/tail-talks/arnaldo-gualberto.jpg"
       }
     ]
+  },
+  {
+    "id": "julian-melo-state-of-ai",
+    "edition": {
+      "pt": "Estado da IA",
+      "en": "State of AI"
+    },
+    "title": {
+      "pt": "O Estado Atual da Inteligência Artificial",
+      "en": "The Current State of Artificial Intelligence"
+    },
+    "date": "23/03/2023 • 13:00",
+    "location": "Auditório do CI - UFPB",
+    "instagramUrl": "https://www.instagram.com/p/CqJYDVJJk9K/",
+    "speakers": [
+      {
+        "name": "Julian Melo",
+        "role": {
+          "pt": "Research Fellow @ Columbia University",
+          "en": "Research Fellow @ Columbia University"
+        },
+        "credentials": {
+          "pt": "Governança de IA & Cibersegurança (GRC), Veterano do U.S. Army",
+          "en": "AI Governance & Cybersecurity GRC, U.S. Army Veteran"
+        },
+        "picture": "/images/tail-talks/julian-melo.jpg"
+      }
+    ]
   }
 ]
