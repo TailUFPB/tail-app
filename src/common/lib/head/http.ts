@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { HeadError } from "./store";
+import { type Language } from "@/common/i18n/dictionaries";
+import { DEFAULT_LANGUAGE, detectLanguage } from "@/common/i18n/detect";
+import { errorMessage, isErrorKey } from "@/common/i18n/errors";
+
+/** The admin sends `x-tail-lang`; anything else falls back to the default. */
+export function requestLanguage(request: Request): Language {
+  const header = request.headers.get("x-tail-lang");
+  return header ? detectLanguage([header]) : DEFAULT_LANGUAGE;
+}
 
 export function verifyOrigin(request: Request) {
   // Next may use an internal hostname in request.url. In local mode, compare
@@ -9,13 +18,13 @@ export function verifyOrigin(request: Request) {
   const host = request.headers.get("host") || requestUrl.host;
   const expected = new URL(process.env.NEXTAUTH_URL || `${requestUrl.protocol}//${host}`).origin;
   if (request.headers.get("origin") !== expected)
-    throw new HeadError("Request origin not allowed.", 403);
+    throw new HeadError("originNotAllowed", 403);
 }
 export async function limitedBody(request: Request, limit: number) {
   if (Number(request.headers.get("content-length")) > limit)
-    throw new HeadError("File or request exceeds the size limit.", 413);
+    throw new HeadError("tooLarge", 413);
   const reader = request.body?.getReader();
-  if (!reader) throw new HeadError("Request body is missing.");
+  if (!reader) throw new HeadError("missingBody");
   const parts: Uint8Array[] = [];
   let size = 0;
   try {
@@ -25,7 +34,7 @@ export async function limitedBody(request: Request, limit: number) {
       size += value.byteLength;
       if (size > limit) {
         await reader.cancel();
-        throw new HeadError("File or request exceeds the size limit.", 413);
+        throw new HeadError("tooLarge", 413);
       }
       parts.push(value);
     }
@@ -39,20 +48,28 @@ export async function readJson(request: Request) {
     return JSON.parse((await limitedBody(request, 1_000_000)).toString());
   } catch (error) {
     if (error instanceof HeadError) throw error;
-    throw new HeadError("Invalid JSON request.");
+    throw new HeadError("invalidJson");
   }
 }
-export function failure(error: unknown) {
+export function failure(error: unknown, language: Language = DEFAULT_LANGUAGE) {
   if (error instanceof HeadError)
     return NextResponse.json(
-      { error: error.message },
+      { error: errorMessage(error.key, language, error.params) },
       { status: error.status },
     );
   if (error instanceof ZodError)
     return NextResponse.json(
       {
+        // Zod's own wording is not translated: an issue becomes either a known
+        // error key or the generic "check this field" message.
         error: error.issues
-          .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+          .map((issue) =>
+            isErrorKey(issue.message)
+              ? errorMessage(issue.message, language)
+              : errorMessage("invalidField", language, {
+                  field: issue.path.join(".") || "?",
+                }),
+          )
           .join("; "),
       },
       { status: 400 },
@@ -62,10 +79,7 @@ export function failure(error: unknown) {
     error instanceof Error ? error.message : "Unknown error",
   );
   return NextResponse.json(
-    {
-      error:
-        "Something went wrong. Your last saved version is safe. Try again.",
-    },
+    { error: errorMessage("unexpected", language) },
     { status: 500 },
   );
 }

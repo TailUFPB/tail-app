@@ -1,3 +1,7 @@
+"use client";
+import { useT } from "@/providers/LanguageProvider";
+import { categoryLabel } from "@/common/i18n/labels";
+
 export function StoryArtwork({
   category,
   large = false,
@@ -5,12 +9,15 @@ export function StoryArtwork({
   category: string;
   large?: boolean;
 }) {
+  const t = useT();
   return (
     <div
       className={`head-art head-art-${category.toLowerCase()} ${large ? "head-art-large" : ""}`}
       aria-hidden="true"
     >
-      <span className="head-art-label">TAIL / {category.toUpperCase()}</span>
+      <span className="head-art-label">
+        TAIL / {categoryLabel(t, category).toUpperCase()}
+      </span>
       {category === "Research" ? (
         <svg viewBox="0 0 600 340" fill="none">
           <path className="head-art-axis" d="M40 170H560M300 35V305" />
@@ -36,15 +43,17 @@ export function StoryArtwork({
         </div>
       ) : category === "Classes" ? (
         <div className="head-art-equation">
-          learn<span>by doing.</span>
+          {t.blog.artwork.learn}
+          <span>{t.blog.artwork.byDoing}</span>
         </div>
       ) : (
         <div className="head-art-equation">
-          Better<span>together.</span>
+          {t.blog.artwork.better}
+          <span>{t.blog.artwork.together}</span>
         </div>
       )}
       <span className="head-art-foot">
-        IDEAS IN MOTION <span>↗</span>
+        {t.blog.artwork.foot} <span>↗</span>
       </span>
     </div>
   );

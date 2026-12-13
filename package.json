@@ -10,7 +10,10 @@
     "sync-data": "python3 scripts/sync_tail_data.py",
     "head:demo": "tsx scripts/seed-head.ts",
     "import-projects": "tsx scripts/import-projects.ts",
+    "test:design": "tsx --test tests/design-system.test.ts",
     "test:head": "tsx --test tests/head.test.ts",
+    "test:i18n": "tsx --test tests/i18n.test.ts",
+    "test:selection": "tsx --test tests/selection.test.ts",
     "typecheck": "tsc --noEmit",
     "sync-notebooks": "python3 scripts/sync_notebooks.py",
     "test:notebooks": "tsx --test tests/notebooks.test.ts"

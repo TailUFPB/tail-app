@@ -1,12 +1,19 @@
 "use client";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Button } from "@/components/ui/button";
+import { useT } from "@/providers/LanguageProvider";
 export default function ErrorPage({ reset }: { reset: () => void }) {
+  const t = useT();
   return (
-    <main className="head-scope head-container head-empty">
-      <h1>Posts are taking a moment.</h1>
-      <p>We couldn’t load HEAD. Please try again.</p>
-      <button className="head-button" onClick={reset}>
-        Try again
-      </button>
+    <main className="site-container section-space">
+      <EmptyState
+        variant="error"
+        as="h1"
+        title={t.blog.error.title}
+        description={t.blog.error.body}
+      >
+        <Button onClick={reset}>{t.common.tryAgain}</Button>
+      </EmptyState>
     </main>
   );
 }

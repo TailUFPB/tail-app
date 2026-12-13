@@ -1,0 +1,32 @@
+/* RGB channels support Tailwind's slash opacity. */
+:root {
+  color-scheme: dark;
+  --background: 18 18 18;
+  --surface: 25 26 27;
+  --surface-hover: 35 37 39;
+  --border: 48 50 52;
+  --border-strong: 116 122 128;
+  --foreground: 238 238 234;
+  --muted-foreground: 162 165 167;
+  --primary: 32 197 254;
+  --success: 125 211 167;
+  --warning: 242 195 107;
+  --destructive: 255 146 146;
+  --overlay: 0 0 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --control-sm: 2.25rem;
+  --control: 2.75rem;
+  --control-lg: 3rem;
+  --container: 72.5rem;
+  --reading: 45rem;
+  --shadow-popover: 0 8px 24px rgb(var(--overlay) / 0.24);
+  --shadow-dialog: 0 24px 64px rgb(var(--overlay) / 0.4);
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --disabled: 0.5;
+  --focus-width: 2px;
+}

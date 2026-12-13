@@ -1,0 +1,127 @@
+/* The visual scale is independent of HTML heading levels. */
+:root {
+  --type-display: 2.5rem;
+  --type-h1: 2.25rem;
+  --type-h2: 1.75rem;
+  --type-h3: 1.5rem;
+  --type-h4: 1.25rem;
+  --type-large: 1.125rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-caption: 0.75rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+}
+@screen lg {
+  :root {
+    --type-display: 4rem;
+    --type-h1: 3rem;
+    --type-h2: 2.25rem;
+  }
+}
+.type-display,
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4,
+.type-h5,
+.type-h6 {
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.type-display {
+  font-size: var(--type-display);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.type-h1 {
+  font-size: var(--type-h1);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.type-h2 {
+  font-size: var(--type-h2);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.type-h3 {
+  font-size: var(--type-h3);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.type-h4,
+.type-h5,
+.type-h6 {
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.type-h4 {
+  font-size: var(--type-h4);
+  line-height: 1.3;
+}
+.type-h5 {
+  font-size: var(--type-large);
+}
+.type-h6 {
+  font-size: var(--type-body);
+}
+body,
+.type-body,
+.type-large,
+.type-small,
+.type-subtext,
+.type-caption,
+.type-helper {
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+}
+body,
+.type-body {
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+.type-large {
+  font-size: var(--type-large);
+  line-height: 1.65;
+}
+.type-small,
+.type-subtext,
+.type-error {
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+.type-caption,
+.type-helper,
+.type-eyebrow {
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+:where(.type-subtext, .type-helper, .type-muted) {
+  color: rgb(var(--muted-foreground));
+}
+.type-error {
+  color: rgb(var(--destructive));
+  font-weight: var(--weight-medium);
+}
+.type-label,
+.type-button {
+  font-size: var(--type-small);
+  font-weight: var(--weight-medium);
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.type-eyebrow {
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.type-link {
+  color: rgb(var(--primary));
+  font-weight: var(--weight-medium);
+  text-underline-offset: 0.25em;
+}
+.type-link:hover {
+  text-decoration: underline;
+}

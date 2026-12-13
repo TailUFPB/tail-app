@@ -111,3 +111,21 @@ test("notebook HTML is sanitized while formulas and relative images remain reada
   assert.ok(html.includes('class="katex"'));
   assert.ok(html.includes("<table>"));
 });
+
+test("the reader preserves embedded PNG figures in the source notebooks", () => {
+  for (const period of ["2026.2", "2025", "2022.2"]) {
+    const { cells } = JSON.parse(readFileSync(`public/notebooks/${period}.ipynb`, "utf8"));
+    const source = cells
+      .filter((cell: { cell_type: string }) => cell.cell_type === "markdown")
+      .map((cell: { source: string | string[] }) => [cell.source].flat().join(""))
+      .find((content: string) => content.includes("data:image/png;base64,"));
+    assert.ok(source, period);
+    const html = renderToStaticMarkup(
+      createElement(NotebookMarkdown, {
+        content: source,
+        baseUrl: "https://example.org/notebooks/",
+      }),
+    );
+    assert.match(html, /<img[^>]+src="data:image\/png;base64,/);
+  }
+});

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { listArticles } from "@/lib/head/store";
 import { ArticleView } from "@/components/head/ArticleView";
 import { selectArticleVersions } from "@/lib/head/types";
-import { StoryCard } from "@/components/head/StoryCard";
+import { RelatedPosts } from "@/components/head/RelatedPosts";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
@@ -62,25 +62,9 @@ export default async function ArticlePage({
     )
     .slice(0, 3);
   return (
-    <main id="main-content" className="head-scope head-public">
-      <div className="head-container">
-        <ArticleView article={article} />
-        {related.length > 0 && (
-          <section className="head-related">
-            <div className="head-section-heading">
-              <div>
-                <span className="head-eyebrow">KEEP EXPLORING</span>
-                <h2>More food for thought.</h2>
-              </div>
-            </div>
-            <div className="head-story-grid">
-              {related.map((post) => (
-                <StoryCard key={post.id} article={post} />
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
+    <main id="main-content" className="site-container">
+      <ArticleView article={article} />
+      <RelatedPosts articles={related} />
     </main>
   );
 }

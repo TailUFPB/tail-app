@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, GripHorizontal } from "lucide-react";
 import Section from "@/components/comp/Section";
@@ -10,7 +11,6 @@ import TAIL_TALKS_DATA from "@/data/tail-talks.json";
 import { useLanguage } from "@/providers/LanguageProvider";
 
 const TAIL_TALKS = TAIL_TALKS_DATA as TailTalkEdition[];
-const CARD_STEP_PX = 389; // card width (365px) + gap (24px)
 
 export default function TailTalksSection() {
   const { lang, t } = useLanguage();
@@ -62,63 +62,67 @@ export default function TailTalksSection() {
     const track = trackRef.current;
     if (!track) return;
 
-    const delta = direction === "next" ? CARD_STEP_PX : -CARD_STEP_PX;
-    track.scrollBy({ left: delta, behavior: "smooth" });
+    const [first, second] = track.children;
+    if (!first || !second) return;
+    const step =
+      second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    track.scrollBy({
+      left: direction === "next" ? step : -step,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
   };
 
   return (
-    <Section secStyle="head-scope bg-bg" contStyle="px-8 py-16">
+    <Section contStyle="section-space">
       {/* Section Header */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--head-cyan)]">
+          <span className="type-eyebrow text-primary">
             {t.tailTalks.eyebrow}
           </span>
 
-          <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.04em] text-[var(--head-text)]">
-            TAIL <span className="head-accent">Talks</span>.
+          <h2 className="mt-3 type-h2">
+            TAIL <span className="text-primary">Talks</span>.
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-[var(--head-muted)]">
-            {t.tailTalks.subtitle}
-          </p>
+          <p className="mt-3 type-muted">{t.tailTalks.subtitle}</p>
         </div>
 
         {/* Drag hint + Left/Right Navigation Buttons */}
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-1.5 text-xs text-[var(--head-muted)] sm:inline-flex">
-            <GripHorizontal size={14} className="text-[#20c5fe]" />
+          <span className="hidden items-center gap-2 type-helper sm:inline-flex">
+            <GripHorizontal size={14} className="text-primary" />
             {t.tailTalks.dragHint}
           </span>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
               type="button"
               onClick={() => scrollByStep("prev")}
-              aria-label="Previous TAIL Talk"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2a2c2e] bg-[#161718] text-[var(--head-text)] transition-colors hover:border-[#20c5fe]/60 hover:text-[#20c5fe]"
+              aria-label={t.tailTalks.previous}
+              variant="outline"
+              size="icon"
             >
               <ChevronLeft size={18} />
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="button"
               onClick={() => scrollByStep("next")}
-              aria-label="Next TAIL Talk"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2a2c2e] bg-[#161718] text-[var(--head-text)] transition-colors hover:border-[#20c5fe]/60 hover:text-[#20c5fe]"
+              aria-label={t.tailTalks.next}
+              variant="outline"
+              size="icon"
             >
               <ChevronRight size={18} />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Draggable Horizontal Carousel */}
-      <div className="relative -mx-8 mt-9 sm:-mx-12">
-        {/* Subtle edge fades to indicate horizontal overflow (sit in the padding, not over the cards) */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#121212] to-transparent sm:w-12" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#121212] to-transparent sm:w-12" />
-
+      <div className="relative mt-8">
         <div
           ref={trackRef}
           onMouseDown={handleMouseDown}
@@ -126,7 +130,7 @@ export default function TailTalksSection() {
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
           onClickCapture={handleClickCapture}
-          className={`flex gap-6 overflow-x-auto px-8 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-12 ${
+          className={`flex gap-6 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >

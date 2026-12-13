@@ -1,38 +1,38 @@
-import React from "react";
 import Section from "@/components/comp/Section";
+import { Heading, Text } from "@/components/ui/typography";
 
-interface HeroSectionProps {
-  title: string | React.ReactNode;
-  description: string;
-  children?: React.ReactNode;
-  backgroundStyle?: string;
-  main?: boolean;
-}
-
-const HeroSection: React.FC<HeroSectionProps> = ({
+export default function HeroSection({
   title,
   description,
+  photo = false,
   children,
-  backgroundStyle,
-  main,
-}) => {
+}: {
+  title: React.ReactNode;
+  description: string;
+  photo?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
     <Section
-      secStyle={`relative`}
-      contStyle={`flex flex-col text-center p-12 justify-between rounded ${
-        main ? "lg:py-32" : "lg:py-16"
-      } mb-4 gap-4 flex-wrap lg:flex-nowrap  lg:px-8`}
+      secStyle="relative isolate bg-surface"
+      contStyle="section-space text-center"
     >
-      <div
-        className={`bg-cover bg-center ${backgroundStyle} absolute w-full h-full top-0 left-0 z-[0]`}
-      ></div>
-      <div className="z-[1]">
-        <h2 className="text-3xl font-bold">{title}</h2>
-        <p className="text-neutral-400">{description}</p>
-        {children}
-      </div>
+      {photo && (
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-tail-day-2025 bg-cover bg-center brightness-[0.25]"
+        />
+      )}
+      <Heading as="h1" className="mx-auto max-w-4xl">
+        {title}
+      </Heading>
+      <Text
+        variant="large"
+        className={photo ? "mt-3" : "mt-3 text-muted-foreground"}
+      >
+        {description}
+      </Text>
+      {children}
     </Section>
   );
-};
-
-export default HeroSection;
+}

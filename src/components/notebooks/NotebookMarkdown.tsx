@@ -3,8 +3,17 @@ import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeRaw from "rehype-raw";
-import rehypeSanitize from "rehype-sanitize";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeKatex from "rehype-katex";
+
+const embeddedPng = /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/;
+const notebookSchema = {
+  ...defaultSchema,
+  protocols: {
+    ...defaultSchema.protocols,
+    src: [...(defaultSchema.protocols?.src ?? []), "data"],
+  },
+};
 
 export function NotebookMarkdown({
   content,
@@ -19,10 +28,11 @@ export function NotebookMarkdown({
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[
           rehypeRaw,
-          rehypeSanitize,
+          [rehypeSanitize, notebookSchema],
           [rehypeKatex, { strict: false, trust: false }],
         ]}
-        urlTransform={(url) => {
+        urlTransform={(url, key, node) => {
+          if (key === "src" && node.tagName === "img" && embeddedPng.test(url)) return url;
           const safe = defaultUrlTransform(url);
           if (!safe || safe.startsWith("#")) return safe;
           try {

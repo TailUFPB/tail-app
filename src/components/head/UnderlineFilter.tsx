@@ -10,7 +10,9 @@ export function UnderlineFilter({
   onChange,
   label,
 }: {
-  options: string[];
+  // The value is what filtering runs on (and what the URL carries); the label
+  // is what the reader sees, so it can change with the language.
+  options: { value: string; label: string }[];
   value: string;
   onChange: (value: string) => void;
   label: string;
@@ -31,26 +33,27 @@ export function UnderlineFilter({
     return () => observer.disconnect();
   }, [value]);
   return (
-    <div className="head-filter-scroll">
+    <div className="min-w-0 overflow-x-auto">
       <div
         ref={container}
-        className="head-filter-tabs"
+        className="relative flex min-w-full w-max border-b"
         role="group"
         aria-label={label}
       >
         {options.map((option) => (
           <button
+            className="type-button min-h-control px-3 text-muted-foreground transition-colors first:pl-0 hover:text-primary focus-visible:-outline-offset-2 aria-pressed:text-foreground"
             type="button"
-            key={option}
-            aria-pressed={value === option}
-            onClick={() => onChange(option)}
+            key={option.value}
+            aria-pressed={value === option.value}
+            onClick={() => onChange(option.value)}
           >
-            {option}
+            {option.label}
           </button>
         ))}
         <span
           aria-hidden="true"
-          className="head-filter-line"
+          className="absolute bottom-0 left-0 h-0.5 bg-primary transition-[transform,width] duration-slow"
           style={{ transform: `translateX(${line.left}px)`, width: line.width }}
         />
       </div>

@@ -4,7 +4,7 @@ An app for taiL.
 
 ## Syncing team data
 
-Cycle folders and `images/` are mirrored from [tail-data](https://github.com/TailUFPB/tail-data) into `src/data/` with the **same paths** as the remote repo (e.g. `src/data/2026-1/presidence.json`).
+For shared data changes, update [tail-data](https://github.com/TailUFPB/tail-data) first, then include the mirrored files in the corresponding `tail-app` change. The sync reads `tail-data`'s `main` branch and preserves paths under `src/data/` (e.g. `src/data/2026-1/presidence.json`). If both changes are under review at once, copy the updated files from the `tail-data` checkout into `src/data/` before testing. Run the sync once the upstream change lands on `main` to verify the copy.
 
 ```bash
 npm run sync-data
@@ -12,8 +12,7 @@ npm run sync-data
 python3 scripts/sync_tail_data.py --dry-run
 ```
 
-App-only JSON files (`homepage.json`, etc.) live alongside those folders and are not removed by sync.
-
+Review `git diff -- src/data` after syncing. The script preserves app-only files such as `web/homepage.json`. For a deletion or rename in `tail-data`, remove the old mirrored path in `tail-app` as part of the same change.
 ## Study notebooks
 
 `/notebooks` lists the main questions by edition and predominant topic. The chart

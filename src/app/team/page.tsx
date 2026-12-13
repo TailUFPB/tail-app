@@ -20,6 +20,11 @@ import PRESIDENCE_2023_2 from "@/data/2023-2/presidence.json";
 import DIRECTORS_2023_2 from "@/data/2023-2/directors.json";
 import PRESIDENCE_2023_1 from "@/data/2023-1/presidence.json";
 import DIRECTORS_2023_1 from "@/data/2023-1/directors.json";
+import PRESIDENCE_2022_2 from "@/data/2022-2/presidence.json";
+import PRESIDENCE_2022_1 from "@/data/2022-1/presidence.json";
+import PRESIDENCE_2021_2 from "@/data/2021-2/presidence.json";
+import PRESIDENCE_2021_1 from "@/data/2021-1/presidence.json";
+import PRESIDENCE_2020_2 from "@/data/2020-2/presidence.json";
 
 export default function Page() {
   const t = useT();
@@ -49,6 +54,11 @@ export default function Page() {
       presidence: PRESIDENCE_2023_1,
       directors: DIRECTORS_2023_1,
     },
+    "2022-2": { presidence: PRESIDENCE_2022_2 },
+    "2022-1": { presidence: PRESIDENCE_2022_1 },
+    "2021-2": { presidence: PRESIDENCE_2021_2 },
+    "2021-1": { presidence: PRESIDENCE_2021_1 },
+    "2020-2": { presidence: PRESIDENCE_2020_2 },
   };
 
   const availableCycles = [
@@ -58,6 +68,11 @@ export default function Page() {
     "2024-2",
     "2023-2",
     "2023-1",
+    "2022-2",
+    "2022-1",
+    "2021-2",
+    "2021-1",
+    "2020-2",
   ];
 
   return (
@@ -65,13 +80,10 @@ export default function Page() {
       <HeroSection
         title={t.team.title}
         description={t.team.description}
-        backgroundStyle={"bg-tail-day-2025 brightness-[0.3]"}
-        main
+        photo
       ></HeroSection>
-      <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
-        <p>
-          <span>{t.team.professors}</span>
-        </p>
+      <Section contStyle="section-space flex flex-col items-center gap-8">
+        <h2 className="type-h3">{t.team.professors}</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {TEACHERS.map((teacher, index) => (
             <WhoCard
@@ -84,12 +96,10 @@ export default function Page() {
         </div>
       </Section>
       <Section
-        secStyle="bg-fg"
-        contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6"
+        secStyle="bg-surface"
+        contStyle="section-space flex flex-col items-center gap-8"
       >
-        <p>
-          <span>{t.team.founders}</span>
-        </p>
+        <h2 className="type-h3">{t.team.founders}</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {FOUNDERS.map((founder, index) => (
             <WhoCard

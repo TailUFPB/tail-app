@@ -1,34 +1,34 @@
 [
     {
         "name": "Itamar Rocha",
-        "picture": "/images/Itamar.jpg"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Itamar.jpg"
     },
     {
         "name": "João Pedro",
-        "picture": "/images/JoaoPedro.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/JoaoPedro.png"
     },
     {
         "name": "Guilherme Jácome",
-        "picture": "/images/JoaoPedro.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/Guilherme.png"
     },
     {
-        "name": "Rômulo Henri",
-        "picture": "/images/Romulo.png"
+        "name": "Rômulo Duarte",
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/RomuloDuarte.jpeg"
     },
     {
         "name": "Kaiky Maia",
-        "picture": "/images/KaikyMaia.jpeg"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/KaikyMaia.jpeg"
     },
     {
         "name": "Felipe Duarte",
-        "picture": "/images/Felipe.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/techfellows/Felipe.png"
     },
     {
         "name": "Nicholas Rodriguês",
-        "picture": "/images/Nicholas.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/techfellows/Nicholas.png"
     },
     {
         "name": "Miguel Mochizuki",
-        "picture": "/images/Miguel.png"
+        "picture": "https://raw.githubusercontent.com/TailUFPB/tail-data/refs/heads/main/images/techfellows/Miguel.png"
     }
 ]

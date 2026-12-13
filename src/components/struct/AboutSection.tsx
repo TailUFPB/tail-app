@@ -12,39 +12,34 @@ interface AboutSectionProps {
   children?: React.ReactNode;
   secStyle?: string;
   navLink?: string;
+  contStyle?: string;
 }
 
 const AboutSection: React.FC<AboutSectionProps> = ({
   title,
   description,
   children = null,
-  secStyle = "bg-fg",
+  secStyle = "bg-surface",
   navLink = null,
+  contStyle = "",
 }) => {
   const t = useT();
 
   return (
     <Section
       secStyle={secStyle}
-      contStyle="flex px-16 py-8 lg:p-12 gap-8 rounded mb-4
-        flex-wrap lg:px-16 justify-between
-        lg:flex-nowrap lg:items-center lg:gap-24"
+      contStyle={`section-space flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12 ${contStyle}`}
     >
-      <div className="lg:py-4">
-        <h3 className="text-lg mb-3">{title}</h3>
-        <p className="mb-2 text-neutral-400">{description}</p>
+      <div className="min-w-0 flex-1">
+        <h2 className="type-h2">{title}</h2>
+        <p className="mt-3 max-w-prose text-muted-foreground">{description}</p>
         {navLink && (
-          <Link href={navLink}>
-            <Button
-              variant="outline"
-              className="bg-fg text-neutral"
-            >
-              {t.common.learnMore}
-            </Button>
-          </Link>
+          <Button asChild variant="outline" className="mt-6">
+            <Link href={navLink}>{t.common.learnMore}</Link>
+          </Button>
         )}
       </div>
-      {children && <div>{children}</div>}
+      {children && <div className="w-full flex-1">{children}</div>}
     </Section>
   );
 };

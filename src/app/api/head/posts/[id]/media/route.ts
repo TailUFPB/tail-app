@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/head/auth";
 import { HeadError } from "@/lib/head/store";
 import { saveMedia } from "@/lib/head/media";
-import { failure, limitedBody, verifyOrigin } from "@/lib/head/http";
+import {
+  failure,
+  limitedBody,
+  requestLanguage,
+  verifyOrigin,
+} from "@/lib/head/http";
 export const runtime = "nodejs";
 export async function POST(
   request: Request,
@@ -16,8 +21,7 @@ export async function POST(
       headers: { "Content-Type": request.headers.get("content-type") || "" },
     }).formData();
     const file = form.get("file");
-    if (!file || typeof file === "string")
-      throw new HeadError("Choose a file to upload.");
+    if (!file || typeof file === "string") throw new HeadError("chooseFile");
     return NextResponse.json(
       await saveMedia(
         (await params).id,
@@ -27,6 +31,6 @@ export async function POST(
       { status: 201 },
     );
   } catch (error) {
-    return failure(error);
+    return failure(error, requestLanguage(request));
   }
 }

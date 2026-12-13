@@ -1,33 +1,23 @@
 "use client";
 
-import Image from "next/image";
-import {
-  TrendingUp,
-  Map,
-  Server,
-  Award,
-  Monitor,
-  Codepen,
-} from "lucide-react";
+import { TrendingUp, Map, Server, Award, Monitor, Codepen } from "lucide-react";
 
 import MainSection from "@/components/struct/MainSection";
 import AboutSection from "@/components/struct/AboutSection";
 import TopicSection from "@/components/struct/TopicSection";
 import TopicCard from "@/components/struct/TopicCard";
 import StatsSection from "@/components/struct/StatsSection";
+import NotebookPreview from "@/components/notebooks/NotebookPreview";
 import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
 import AbstractFig from "@/components/figures/AbstractFig";
-import NotebookPreview from "@/components/notebooks/NotebookPreview";
+import WhaleNetworkGraph from "@/components/figures/WhaleNetworkGraph";
 import MainTitle from "@/components/comp/MainTitle";
+import { HeadCta } from "@/components/head/HeadCta";
 
 import { useT } from "@/providers/LanguageProvider";
 
-export default function HomeContent({
-  latestStories,
-}: {
-  latestStories: React.ReactNode;
-}) {
+export default function HomeContent() {
   const t = useT();
 
   return (
@@ -38,33 +28,19 @@ export default function HomeContent({
       >
         <AbstractFig />
       </MainSection>
-      {latestStories}
-      <NotebookPreview />
+      <HeadCta />
       <TopicSection>
-        <TopicCard
-          icon={<TrendingUp size={24} />}
-          topic={t.topics.ai}
-        />
-        <TopicCard
-          icon={<Map size={24} />}
-          topic={t.topics.ml}
-        />
-        <TopicCard
-          icon={<Server size={24} />}
-          topic={t.topics.ds}
-        />
+        <TopicCard icon={<TrendingUp size={24} />} topic={t.topics.ai} />
+        <TopicCard icon={<Map size={24} />} topic={t.topics.ml} />
+        <TopicCard icon={<Server size={24} />} topic={t.topics.ds} />
       </TopicSection>
       <AboutSection
         title={t.home.aboutTail.title}
         description={t.home.aboutTail.description}
       >
-        <Image
-          src="/tail.png"
-          alt="Abstract"
-          width={700}
-          height={700}
-          className="w-40 h-auto lg:w-[700px]"
-        />
+        <div className="w-full">
+          <WhaleNetworkGraph />
+        </div>
       </AboutSection>
       <StatsSection />
       <AboutSection
@@ -72,6 +48,7 @@ export default function HomeContent({
         description={t.home.excellence.description}
       />
       <FellowsSection />
+      <NotebookPreview />
       <TailTalksSection />
       <TopicSection>
         <TopicCard

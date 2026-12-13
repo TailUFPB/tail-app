@@ -6,7 +6,6 @@ export const categories = [
   "Classes",
   "Community",
 ] as const;
-export const languages = { en: "English", pt: "Português" } as const;
 export const safeUrl = (value: string) => {
   if (!value) return true;
   if (/[\\\u0000-\u0020]/.test(value)) return false;
@@ -17,10 +16,7 @@ export const safeUrl = (value: string) => {
     return false;
   }
 };
-const url = z
-  .string()
-  .max(2048)
-  .refine(safeUrl, "Use an HTTPS URL or a path starting with /.");
+const url = z.string().max(2048).refine(safeUrl, "insecureUrl");
 export const contentSchema = z.object({
   title: z.string().trim().max(160),
   summary: z.string().trim().max(400),
