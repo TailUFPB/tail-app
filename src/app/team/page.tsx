@@ -80,14 +80,10 @@ export default function Page() {
       <HeroSection
         title={t.team.title}
         description={t.team.description}
-        backgroundStyle={"bg-tail-day-2025 brightness-[0.3]"}
-        main
-        padStyle="py-[98px] lg:py-[178px]"
+        photo
       ></HeroSection>
-      <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
-        <p>
-          <span>{t.team.professors}</span>
-        </p>
+      <Section contStyle="section-space flex flex-col items-center gap-8">
+        <h2 className="type-h3">{t.team.professors}</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {TEACHERS.map((teacher, index) => (
             <WhoCard
@@ -100,12 +96,10 @@ export default function Page() {
         </div>
       </Section>
       <Section
-        secStyle="bg-fg"
-        contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6"
+        secStyle="bg-surface"
+        contStyle="section-space flex flex-col items-center gap-8"
       >
-        <p>
-          <span>{t.team.founders}</span>
-        </p>
+        <h2 className="type-h3">{t.team.founders}</h2>
         <div className="flex justify-center flex-row gap-12 flex-wrap">
           {FOUNDERS.map((founder, index) => (
             <WhoCard

@@ -7,18 +7,21 @@ type AvatarImageProps = {
   src: string;
   alt: string;
   className?: string;
-} & (
-  | { fill?: false; width: number; height: number }
-  | { fill: true }
-);
+} & ({ fill?: false; width: number; height: number } | { fill: true });
 
-function AvatarPlaceholder({ name, className }: { name: string; className?: string }) {
+function AvatarPlaceholder({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
   const initial = name.trim().charAt(0).toUpperCase() || "?";
 
   return (
     <div
       className={cn(
-        "flex h-full w-full items-center justify-center bg-neutral-800 text-neutral-500 font-medium",
+        "flex h-full w-full items-center justify-center bg-muted text-muted-foreground type-label",
         className,
       )}
       aria-hidden
@@ -46,7 +49,6 @@ export default function AvatarImage({
 
   const sharedProps = {
     src,
-    alt,
     className: cn(props.fill && "absolute inset-0 h-full w-full", className),
     loading: "lazy" as const,
     decoding: "async" as const,
@@ -56,12 +58,12 @@ export default function AvatarImage({
   if (props.fill) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img {...sharedProps} />
+      <img {...sharedProps} alt={alt} />
     );
   }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img {...sharedProps} width={props.width} height={props.height} />
+    <img {...sharedProps} alt={alt} width={props.width} height={props.height} />
   );
 }

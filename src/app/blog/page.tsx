@@ -12,13 +12,11 @@ export const metadata: Metadata = {
 export default async function Blog() {
   const articles = await listArticles();
   return (
-    <main id="main-content" className="head-scope head-public">
-      <div className="head-container">
-        <Masthead />
-        <Suspense fallback={<ArchiveFallback />}>
-          <Archive articles={articles} />
-        </Suspense>
-      </div>
+    <main id="main-content" className="site-container">
+      <Masthead />
+      <Suspense fallback={<ArchiveFallback />}>
+        <Archive articles={articles} />
+      </Suspense>
     </main>
   );
 }

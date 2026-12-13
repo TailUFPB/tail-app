@@ -21,12 +21,8 @@ export default function ProjectsPageContent({
           "{count}",
           String(projects.length),
         )}
-        backgroundStyle={"bg-fg"}
       ></HeroSection>
-      <Section
-        secStyle="bg-transparent"
-        contStyle="w-full max-w-7xl mx-auto px-4"
-      >
+      <Section contStyle="section-space">
         <ProjectsGrid projects={projects} />
       </Section>
     </main>

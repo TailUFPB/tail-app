@@ -10,7 +10,7 @@ export default function FellowsSection() {
   const t = useT();
 
   return (
-    <Section secStyle="bg-fg" contStyle="px-8 pb-12">
+    <Section secStyle="bg-surface" contStyle="pb-16 lg:pb-24">
       <div className="flex items-center gap-3">
         <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md">
           <Image
@@ -21,15 +21,13 @@ export default function FellowsSection() {
             className="object-cover"
           />
         </span>
-        <h3 className="text-[15px] font-semibold tracking-[-0.03em] text-[var(--head-text)]">
-          {t.fellows.title}
-        </h3>
-        <span className="font-mono text-[9px] tracking-[0.14em] text-[var(--head-muted)]">
+        <h2 className="type-h4">{t.fellows.title}</h2>
+        <span className="type-helper tabular-nums">
           {String(FELLOWS.length).padStart(2, "0")}
         </span>
       </div>
 
-      <div className="mt-7 grid grid-cols-4 gap-[18px] md:grid-cols-8">
+      <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-8">
         {FELLOWS.map((fellow) => (
           <FellowCard
             key={fellow.name}

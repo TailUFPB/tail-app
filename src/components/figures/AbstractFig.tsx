@@ -21,7 +21,7 @@ const RectangleOne: React.FC<{ hovered: boolean }> = ({ hovered }) => {
       stroke="url(#paint0_linear_89_155)"
       strokeWidth="2"
       style={{
-        transition: "all 0.3s ease-in-out",
+        transition: "all var(--motion-slow) ease-in-out",
       }}
     />
   );
@@ -38,7 +38,7 @@ const RectangleTwo: React.FC<{ hovered: boolean }> = ({ hovered }) => {
       fill="url(#paint1_linear_89_155)"
       y={hovered ? "40" : "100"}
       style={{
-        transition: "all 0.3s ease-in-out",
+        transition: "all var(--motion-slow) ease-in-out",
       }}
     />
   );
@@ -72,8 +72,8 @@ const AbstractFig: React.FC<FigProps> = ({ width = 420, height = 327 }) => {
             y2="146.646"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#20C5FE" />
-            <stop offset="1" stopColor="#20C5FE" stopOpacity="0" />
+            <stop stopColor="rgb(var(--primary))" />
+            <stop offset="1" stopColor="rgb(var(--primary))" stopOpacity="0" />
           </linearGradient>
           <linearGradient
             id="paint1_linear_89_155"
@@ -84,7 +84,7 @@ const AbstractFig: React.FC<FigProps> = ({ width = 420, height = 327 }) => {
             gradientUnits="userSpaceOnUse"
           >
             <stop stopColor="#002431" />
-            <stop offset="1" stopColor="#20C5FE" stopOpacity="0" />
+            <stop offset="1" stopColor="rgb(var(--primary))" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
@@ -104,7 +104,7 @@ const AbstractFig: React.FC<FigProps> = ({ width = 420, height = 327 }) => {
             width={808}
             height={503}
             priority
-            className="w-64 h-auto -translate-x-7 drop-shadow-[0_0_24px_rgba(32,197,254,0.35)]"
+            className="w-64 h-auto -translate-x-7 brand-glow"
           />
         </motion.div>
       </motion.div>

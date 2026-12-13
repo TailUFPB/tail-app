@@ -64,22 +64,18 @@ export default function CycleTeamSection({
   );
 
   return (
-    <Section contStyle="flex flex-col p-8 pt-4 w-full justify-center items-center gap-6">
-      <div className="flex items-center gap-4 mb-4">
-        <label className="text-xs font-thin">{t.team.selectCycle}</label>
-        <Select
-          value={selectedCycle}
-          onValueChange={setSelectedCycle}
-        >
-          <SelectTrigger className="w-[180px]">
+    <Section contStyle="section-space flex flex-col items-center gap-8">
+      <div className="flex flex-wrap justify-center items-center gap-4">
+        <label htmlFor="team-cycle" className="type-label">
+          {t.team.selectCycle}
+        </label>
+        <Select value={selectedCycle} onValueChange={setSelectedCycle}>
+          <SelectTrigger id="team-cycle" className="w-44">
             <SelectValue placeholder={t.team.selectYear} />
           </SelectTrigger>
           <SelectContent>
             {availableCycles.map((cycle) => (
-              <SelectItem
-                key={cycle}
-                value={cycle}
-              >
+              <SelectItem key={cycle} value={cycle}>
                 {cycle}
               </SelectItem>
             ))}
@@ -88,9 +84,7 @@ export default function CycleTeamSection({
       </div>
 
       {/* Presidence Section */}
-      <p>
-        <span>{t.team.presidence}</span>
-      </p>
+      <h2 className="type-h3">{t.team.presidence}</h2>
       <div className="flex justify-center flex-row gap-12 flex-wrap">
         {currentData?.presidence.map((member, index) => (
           <WhoCard
@@ -104,14 +98,12 @@ export default function CycleTeamSection({
 
       {directors.length > 0 && (
         <>
-          <p className="mt-8">
-            <span>{t.team.directors}</span>
-          </p>
+          <h2 className="type-h3 mt-8">{t.team.directors}</h2>
           <div
-            className="flex flex-wrap justify-center gap-12 mx-auto w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
+            className="flex flex-wrap justify-center gap-12 mx-auto max-w-full w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
             style={
               {
-                "--w-mobile": rowWidth(directors.length, 2, 4),
+                "--w-mobile": rowWidth(directors.length, 2, 5),
                 "--w-desktop": rowWidth(directors.length, 4, 7),
               } as React.CSSProperties
             }

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  TrendingUp,
-  Map,
-  Server,
-  Award,
-  Monitor,
-  Codepen,
-} from "lucide-react";
+import { TrendingUp, Map, Server, Award, Monitor, Codepen } from "lucide-react";
 
 import MainSection from "@/components/struct/MainSection";
 import AboutSection from "@/components/struct/AboutSection";
@@ -37,25 +30,15 @@ export default function HomeContent() {
       </MainSection>
       <HeadCta />
       <TopicSection>
-        <TopicCard
-          icon={<TrendingUp size={24} />}
-          topic={t.topics.ai}
-        />
-        <TopicCard
-          icon={<Map size={24} />}
-          topic={t.topics.ml}
-        />
-        <TopicCard
-          icon={<Server size={24} />}
-          topic={t.topics.ds}
-        />
+        <TopicCard icon={<TrendingUp size={24} />} topic={t.topics.ai} />
+        <TopicCard icon={<Map size={24} />} topic={t.topics.ml} />
+        <TopicCard icon={<Server size={24} />} topic={t.topics.ds} />
       </TopicSection>
       <AboutSection
         title={t.home.aboutTail.title}
         description={t.home.aboutTail.description}
-        contStyle="px-8 py-6 lg:px-12 lg:py-6 lg:gap-12"
       >
-        <div className="w-60 sm:w-96 lg:w-[480px]">
+        <div className="w-full">
           <WhaleNetworkGraph />
         </div>
       </AboutSection>

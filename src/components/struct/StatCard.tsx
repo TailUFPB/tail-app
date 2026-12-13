@@ -14,7 +14,6 @@ type StatCardProps = {
 
 export default function StatCard({
   title,
-  description = "",
   value,
   label,
   variant = "achievement",
@@ -22,7 +21,7 @@ export default function StatCard({
   const numericValue = value ? parseInt(value.replace(/\D/g, "")) : 0;
   const suffix = value ? value.replace(/\d/g, "") : "";
 
-  const { count, elementRef } = useCountAnimation(numericValue, 2000);
+  const { count, elementRef } = useCountAnimation(numericValue);
 
   const getIcon = () => {
     if (variant === "metric") {
@@ -39,30 +38,16 @@ export default function StatCard({
     return <Award className="w-8 h-8" />;
   };
 
-  if (variant === "metric") {
-    return (
-      <Card
-        ref={elementRef}
-        className="p-6 flex flex-col items-center justify-center text-center h-full border-border hover:shadow-glow transition-all duration-300 border-none bg-fg"
-      >
-        <div className="mb-2">{getIcon()}</div>
-        <h3 className="text-3xl font-bold mb-2">
-          {count}
-          {suffix}
-        </h3>
-        <p className="text-sm text-muted-foreground uppercase tracking-wide">
-          {label}
-        </p>
-      </Card>
-    );
-  }
-
+  const metric = variant === "metric";
   return (
-    <Card className="p-6 flex flex-col items-center justify-center text-center h-full border-border hover:shadow-glow transition-all duration-300 border-none bg-fg">
-      <div className="mb-1">
-        <h3 className="text-3xl font-bold">1st</h3>
-      </div>
-      <h3 className="text-md text-muted-foreground mb-2">{title}</h3>
+    <Card
+      variant="flat"
+      ref={metric ? elementRef : undefined}
+      className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
+    >
+      {metric && <div className="text-primary">{getIcon()}</div>}
+      <p className="type-h2 tabular-nums">{metric ? count + suffix : "1st"}</p>
+      <p className="type-subtext">{metric ? label : title}</p>
     </Card>
   );
 }
