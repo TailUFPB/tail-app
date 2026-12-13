@@ -9,6 +9,7 @@ import TopicCard from "@/components/struct/TopicCard";
 import StatsSection from "@/components/struct/StatsSection";
 import FellowsSection from "@/components/struct/FellowsSection";
 import TailTalksSection from "@/components/struct/TailTalksSection";
+import GallerySection from "@/components/struct/GallerySection";
 import AbstractFig from "@/components/figures/AbstractFig";
 import WhaleNetworkGraph from "@/components/figures/WhaleNetworkGraph";
 import MainTitle from "@/components/comp/MainTitle";
@@ -48,6 +49,7 @@ export default function HomeContent() {
       />
       <FellowsSection />
       <TailTalksSection />
+      <GallerySection />
       <TopicSection>
         <TopicCard
           icon={<Award size={24} />}

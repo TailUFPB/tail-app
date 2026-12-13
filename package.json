@@ -14,6 +14,7 @@
     "test:head": "tsx --test tests/head.test.ts",
     "test:i18n": "tsx --test tests/i18n.test.ts",
     "test:selection": "tsx --test tests/selection.test.ts",
+    "test:gallery": "tsx --test tests/gallery.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
