@@ -74,7 +74,7 @@ Sobre `background`, o contraste do texto principal é 16,11:1, o do texto secund
 
 ### Tipografia
 
-Valores em px equivalentes para uma raiz de 16 px. As medidas reais usam rem. A escala de desktop entra em `lg`. Inter é a família de interface. Código e detalhes gráficos admitem monoespaçada. A cor herdada padrão é `foreground`.
+Valores em px equivalentes para uma raiz de 16 px. As medidas reais usam rem. A escala de desktop entra em `lg`. Inter é a família de interface e usa `display: optional`, para que os títulos não troquem de fonte depois da primeira pintura. Código e detalhes gráficos admitem monoespaçada. A cor herdada padrão é `foreground`.
 
 | Classe | Móvel → desktop | Peso | Entrelinha | Letras | Cor | Contexto |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ As variáveis `--type-display`, `--type-h1` a `--type-h4`, `--type-large`, `--ty
 | Card | default com borda, flat em superfícies e interactive para ação. `cardVariants` aplica a mesma aparência a links. A variante visual exige que o consumidor forneça a interação |
 | Badge | default para destaque, secondary e outline para metadados, success, warning e destructive para feedback |
 | Dialog, AlertDialog | Overlay e painel comuns. Largura padrão `max-w-lg`, detalhes de projeto `max-w-2xl`, editor largo `max-w-5xl`. Use título e descrição |
-| Avatar, AvatarImage | Imagem circular, inicial na ausência de foto. O caminho legado `ui/image` reexporta o primitivo Radix |
+| Avatar, AvatarImage | Imagem circular, inicial na ausência de foto. A baleia segue a mesma regra no SVG. O caminho legado `ui/image` reexporta o primitivo Radix |
 | Tabs, Switch, DropdownMenu | Estado controlado por Radix. Use rótulos acessíveis. Foco dos itens de menu usa fundo e texto de destaque |
 | Form, Toast | FormLabel, FormDescription e FormMessage. Toast default ou destructive, com suporte a ação e fechamento |
 | EmptyState, Skeleton | default, search com status, error com alerta. Esqueletos block, text e circle dentro de região ocupada |

@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { detectLanguage } from "../src/common/i18n/detect";
+import {
+  DEFAULT_LANGUAGE,
+  detectLanguage,
+  LANGUAGE_BOOT_SCRIPT,
+} from "../src/common/i18n/detect";
 import { errorMessage, isErrorKey } from "../src/common/i18n/errors";
 import { dictionaries } from "../src/common/i18n/dictionaries";
 
@@ -12,6 +16,23 @@ test("browser preferences pick a language the site can serve", () => {
   assert.equal(detectLanguage(["es-ES"]), "en");
   assert.equal(detectLanguage([]), "en");
   assert.equal(detectLanguage(undefined), "en");
+});
+
+test("the pre-paint script agrees with detectLanguage", () => {
+  const run = (languages: string[] | undefined, stored: string | null) => {
+    const dataset: { langPending?: string } = {};
+    new Function("localStorage", "navigator", "document", LANGUAGE_BOOT_SCRIPT)(
+      { getItem: () => stored },
+      { languages },
+      { documentElement: { dataset } },
+    );
+    return dataset.langPending ?? DEFAULT_LANGUAGE;
+  };
+  for (const languages of [["pt-BR", "en"], ["PT"], ["en-US", "pt"], ["es", "pt-PT"], ["es"], [], undefined])
+    assert.equal(run(languages, null), detectLanguage(languages));
+  assert.equal(run(["pt-BR"], "en"), "en");
+  assert.equal(run(["en-US"], "pt"), "pt");
+  assert.equal(run(["pt-BR"], "xx"), "pt");
 });
 
 test("API error keys resolve in both languages", () => {

@@ -7,9 +7,11 @@ import {
   type Dictionary,
   type Language,
 } from "@/common/i18n/dictionaries";
-import { DEFAULT_LANGUAGE, detectLanguage } from "@/common/i18n/detect";
-
-const STORAGE_KEY = "tail-lang";
+import {
+  DEFAULT_LANGUAGE,
+  detectLanguage,
+  LANGUAGE_STORAGE_KEY,
+} from "@/common/i18n/detect";
 
 type LanguageContextValue = {
   lang: Language;
@@ -34,7 +36,7 @@ export function LanguageProvider({
     React.useState<Language>(DEFAULT_LANGUAGE);
 
   React.useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     setLangState(
       isLanguage(stored) ? stored : detectLanguage(window.navigator.languages),
     );
@@ -42,11 +44,14 @@ export function LanguageProvider({
 
   React.useEffect(() => {
     document.documentElement.lang = lang;
+    // Reveal the page once the language the boot script asked for is rendered.
+    if (document.documentElement.dataset.langPending === lang)
+      delete document.documentElement.dataset.langPending;
   }, [lang]);
 
   const setLang = React.useCallback((next: Language) => {
     setLangState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
   }, []);
 
   const value = React.useMemo(

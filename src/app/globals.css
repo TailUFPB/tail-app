@@ -13,6 +13,12 @@
   body {
     @apply flex min-h-dvh flex-col;
   }
+  /* Avoid flashing the default language. The delay reveals the page anyway if
+     JavaScript never finishes loading. */
+  html[data-lang-pending] body {
+    visibility: hidden;
+    animation: lang-reveal 0s 3s forwards;
+  }
   main {
     @apply min-w-0 flex-1;
   }
@@ -66,4 +72,10 @@
 
 .brand-glow {
   filter: drop-shadow(0 0 24px rgb(var(--primary) / 0.3));
+}
+
+@keyframes lang-reveal {
+  to {
+    visibility: visible;
+  }
 }

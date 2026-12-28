@@ -8,12 +8,14 @@ import "./notebooks.css";
 import "katex/dist/katex.min.css";
 import "../styles/artwork.css";
 
+import { LANGUAGE_BOOT_SCRIPT } from "@/common/i18n/detect";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileMenu from "@/components/layout/MobileMenu";
 
-const inter = Inter({ subsets: ["latin"] });
+// "optional" never swaps fonts after the first paint, so titles do not flash.
+const inter = Inter({ subsets: ["latin"], display: "optional" });
 
 // Metadata is rendered on the server, before the reader's language is known,
 // so it stays in English. Per-language metadata would need /pt and /en routes.
@@ -54,8 +56,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className={inter.className}>
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_BOOT_SCRIPT }} />
         <LanguageProvider>
           <Header />
           {children}
