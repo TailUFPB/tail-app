@@ -14,7 +14,7 @@ import {
 } from "@/lib/head/types";
 import { StoryCard } from "./StoryCard";
 import { UnderlineFilter } from "./UnderlineFilter";
-import { useT } from "@/providers/LanguageProvider";
+import { useLanguage } from "@/providers/LanguageProvider";
 import { categoryLabel } from "@/common/i18n/labels";
 
 /* "All posts" and the category names travel in the URL, so they stay in
@@ -22,7 +22,7 @@ import { categoryLabel } from "@/common/i18n/labels";
 const ALL = "All posts";
 
 export function Archive({ articles }: { articles: Article[] }) {
-  const t = useT();
+  const { lang, t } = useLanguage();
   const router = useRouter();
   const params = useSearchParams();
   const query = params.get("q") || "";
@@ -52,11 +52,14 @@ export function Archive({ articles }: { articles: Article[] }) {
           .toLocaleLowerCase()
           .includes(query.toLocaleLowerCase()),
     ),
+    lang,
   );
   const isFiltered = Boolean(query || category !== ALL || language !== "all");
   const featured = isFiltered
     ? undefined
-    : selectArticleVersions(articles).find((article) => article.featured);
+    : selectArticleVersions(articles, lang).find(
+        (article) => article.featured,
+      );
   const stories = filtered.filter((article) => article.id !== featured?.id);
   return (
     <>
