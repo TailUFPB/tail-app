@@ -1,6 +1,16 @@
 import { createClient, type Client } from "@libsql/client";
 import { mkdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
+
+// ponytail: Vercel's disk is read-only and per-instance, so without a remote
+// database HEAD is an empty, read-only blog. Set HEAD_DATABASE_URL to publish.
+export const ephemeralDatabase = () =>
+  Boolean(
+    process.env.VERCEL &&
+    !process.env.HEAD_DATABASE_URL &&
+    !process.env.HEAD_DATA_DIR,
+  );
 
 let connection: Promise<Client> | undefined;
 export function database() {
@@ -13,7 +23,8 @@ export function database() {
 }
 async function initialize() {
   const directory =
-    process.env.HEAD_DATA_DIR || path.join(process.cwd(), ".head-data");
+    process.env.HEAD_DATA_DIR ||
+    path.join(ephemeralDatabase() ? tmpdir() : process.cwd(), ".head-data");
   const url =
     process.env.HEAD_DATABASE_URL || `file:${path.join(directory, "head.db")}`;
   if (!process.env.HEAD_DATABASE_URL)

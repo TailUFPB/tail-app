@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // File tracing misses libsql's native binary because it is required dynamically.
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/@libsql/*-*/**"],
+  },
   async redirects() {
     return [{ source: "/about", destination: "/", permanent: true }];
   },

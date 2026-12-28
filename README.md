@@ -6,6 +6,12 @@ An app for taiL.
 
 Set `NEXTAUTH_URL` to the public site origin at build time as well as at runtime. Next.js uses it to resolve relative image paths in static social previews. For Docker, export it before running `docker build --build-arg NEXTAUTH_URL .`.
 
+## Deploying to Vercel
+
+Pushes to `main` deploy to production. Set `NEXTAUTH_URL` to the public origin for the Production environment only.
+
+Vercel has no persistent disk. Without `HEAD_DATABASE_URL`, HEAD shows an empty blog and publishing is disabled. Publishing also needs remote media storage, which is not implemented yet.
+
 ## Syncing team data
 
 For shared data changes, update [tail-data](https://github.com/TailUFPB/tail-data) first, then include the mirrored files in the corresponding `tail-app` change. The sync reads `tail-data`'s `main` branch and preserves paths under `src/data/` (e.g. `src/data/2026-1/presidence.json`). If both changes are under review at once, copy the updated files from the `tail-data` checkout into `src/data/` before testing. Run the sync once the upstream change lands on `main` to verify the copy.

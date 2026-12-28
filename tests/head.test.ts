@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { database } from "../src/common/lib/head/db";
+import { database, ephemeralDatabase } from "../src/common/lib/head/db";
 import {
   createPost,
   createTranslation,
@@ -26,6 +26,22 @@ import {
 import { byteRange, getMedia, saveMedia } from "../src/common/lib/head/media";
 import { articleHeadings, embedUrl } from "../src/common/lib/head/markdown";
 import { limitedBody, verifyOrigin } from "../src/common/lib/head/http";
+
+test("Vercel without a remote database is treated as ephemeral", () => {
+  const saved = { ...process.env };
+  try {
+    delete process.env.HEAD_DATA_DIR;
+    delete process.env.HEAD_DATABASE_URL;
+    delete process.env.VERCEL;
+    assert.equal(ephemeralDatabase(), false);
+    process.env.VERCEL = "1";
+    assert.equal(ephemeralDatabase(), true);
+    process.env.HEAD_DATABASE_URL = "libsql://example";
+    assert.equal(ephemeralDatabase(), false);
+  } finally {
+    process.env = saved;
+  }
+});
 
 let directory: string;
 test("HEAD publishing lifecycle and private media", async (t) => {

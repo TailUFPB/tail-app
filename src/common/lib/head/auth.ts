@@ -1,11 +1,14 @@
 import { getServerSession, type NextAuthOptions } from "next-auth";
 import GitHubProvider from "next-auth/providers/github";
+import { ephemeralDatabase } from "./db";
 import { hasPublishingAccess, HeadError } from "./store";
 import type { Actor } from "./types";
 
 export const organization = process.env.HEAD_GITHUB_ORG || "TailUFPB";
 export const authConfigured = () =>
   Boolean(
+    // Never accept posts that would vanish with the function instance.
+    !ephemeralDatabase() &&
     process.env.GITHUB_ID &&
     process.env.GITHUB_SECRET &&
     process.env.NEXTAUTH_SECRET,
