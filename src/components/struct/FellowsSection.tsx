@@ -10,7 +10,7 @@ export default function FellowsSection() {
   const t = useT();
 
   return (
-    <Section secStyle="bg-surface" contStyle="pb-16 lg:pb-24">
+    <Section contStyle="pb-16 lg:pb-24">
       <div className="flex items-center gap-3">
         <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md">
           <Image

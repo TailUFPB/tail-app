@@ -19,7 +19,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({
   title,
   description,
   children = null,
-  secStyle = "bg-surface",
+  secStyle,
   navLink = null,
   contStyle = "",
 }) => {

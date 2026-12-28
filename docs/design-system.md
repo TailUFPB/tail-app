@@ -48,11 +48,11 @@ Os valores CSS guardam canais separados por espaço. Em JSX prefira `bg-surface`
 
 | Token | HEX | Uso |
 | --- | --- | --- |
-| background | #121212 | Página, fundo de imagens e campos |
-| surface | #191A1B | Seções alternadas, cards, diálogos e menus |
-| surface-hover | #232527 | Hover e seleção neutra |
-| border | #303234 | Divisórias decorativas |
-| border-strong | #747A80 | Contornos necessários para identificar controles |
+| background | #1B1D1F | Página, fundo de imagens e campos |
+| surface | #232628 | Aberturas de página, cards, diálogos e menus. Na Home, só o hero usa este fundo e as demais seções ficam em `background` |
+| surface-hover | #2D3033 | Hover e seleção neutra |
+| border | #3C4043 | Divisórias decorativas |
+| border-strong | #82888E | Contornos necessários para identificar controles |
 | foreground | #EEEEEA | Texto de leitura e títulos |
 | muted-foreground | #A2A5A7 | Metadados e descrições |
 | primary | #20C5FE | Ação principal, links e foco |
@@ -86,7 +86,7 @@ As capas são grafos no estilo da logo: nós quadrados, conexões e degradê ver
 | MLOps | mlops | Vermelho |
 | Comunidade | community | Branco |
 
-Para criar uma capa, acrescente o contorno do desenho em `COVERS`. A cor não substitui texto: a categoria continua escrita no card, e a imagem precisa de descrição.
+Para criar uma capa, acrescente o contorno do desenho em `COVERS`. A cor não substitui texto: a categoria continua escrita no artigo, e a imagem precisa de descrição.
 
 ### Tipografia
 

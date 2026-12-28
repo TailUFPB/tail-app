@@ -22,7 +22,7 @@ AREAS = {
     "mlops": ((255, 160, 150), (220, 38, 38)),  # red
     "community": ((255, 255, 255), (176, 180, 184)),  # white
 }
-BACKGROUND, LIGHT = (25, 26, 27), (238, 238, 234)  # surface, foreground
+BACKGROUND, LIGHT = (35, 38, 40), (238, 238, 234)  # surface, foreground
 WIDTH, HEIGHT, SCALE = 1630, 1000, 3
 
 

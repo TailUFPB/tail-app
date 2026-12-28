@@ -1,11 +1,11 @@
 /* RGB channels support Tailwind's slash opacity. */
 :root {
   color-scheme: dark;
-  --background: 18 18 18;
-  --surface: 25 26 27;
-  --surface-hover: 35 37 39;
-  --border: 48 50 52;
-  --border-strong: 116 122 128;
+  --background: 27 29 31;
+  --surface: 35 38 40;
+  --surface-hover: 45 48 51;
+  --border: 60 64 67;
+  --border-strong: 130 136 142;
   --foreground: 238 238 234;
   --muted-foreground: 162 165 167;
   --primary: 32 197 254;
