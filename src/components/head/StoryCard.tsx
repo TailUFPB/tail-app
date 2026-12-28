@@ -4,7 +4,6 @@ import { ArrowUpRight, Headphones, Play } from "lucide-react";
 import { dateLabel, type Article } from "@/lib/head/types";
 import { StoryArtwork } from "./StoryArtwork";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { categoryLabel } from "@/common/i18n/labels";
 
 export function StoryCard({
   article,
@@ -44,18 +43,17 @@ export function StoryCard({
         )}
       </Link>
       <div className="min-w-0">
-        <div className="type-eyebrow flex flex-wrap items-center gap-3 text-primary">
-          {featured && (
-            <span className="text-foreground">{t.blog.story.featured}</span>
-          )}
-          <span>{categoryLabel(t, article.category)}</span>
-          {article.demo && (
-            <span className="rounded-sm border px-1 text-muted-foreground">
-              {t.blog.story.sample}
-            </span>
-          )}
-        </div>
-        <Title className={featured ? "type-h1 my-4" : "type-h3 my-3"}>
+        {(featured || article.demo) && (
+          <div className="type-eyebrow flex flex-wrap items-center gap-3">
+            {featured && <span>{t.blog.story.featured}</span>}
+            {article.demo && (
+              <span className="rounded-sm border px-1 text-muted-foreground">
+                {t.blog.story.sample}
+              </span>
+            )}
+          </div>
+        )}
+        <Title className={featured ? "type-h1 my-4" : "type-h3 mb-3"}>
           <Link href={`/blog/${article.slug}`}>
             {article.title}
             <ArrowUpRight aria-hidden="true" />
