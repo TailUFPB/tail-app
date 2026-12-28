@@ -106,6 +106,9 @@ export async function listArticles(): Promise<Article[]> {
     updatedAt: row.updated_at as string | null,
     featured: Boolean(row.featured),
   }));
+  return linkTranslations(articles);
+}
+export function linkTranslations(articles: Article[]): Article[] {
   return articles.map((article) => {
     const versions = articles.filter(
       (other) => other.translationKey === article.translationKey,

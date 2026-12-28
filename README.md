@@ -10,7 +10,16 @@ Set `NEXTAUTH_URL` to the public site origin at build time as well as at runtime
 
 Pushes to `main` deploy to production. Set `NEXTAUTH_URL` to the public origin for the Production environment only.
 
-Vercel has no persistent disk. Without `HEAD_DATABASE_URL`, HEAD shows an empty blog and publishing is disabled. Publishing also needs remote media storage, which is not implemented yet.
+Vercel has no persistent disk. Without `HEAD_DATABASE_URL`, HEAD shows only the posts in `content/head` and the editor is disabled. Publishing from the editor also needs remote media storage, which is not implemented yet.
+
+## HEAD posts
+
+Posts live in `content/head/<key>.<pt|en>.md` and go live with the site. The two languages of a post share the same `<key>`. The header takes one `field: value` per line:
+
+- Required: `title`, `summary`, `category` (Projects, Research, Classes or Community), `slug` (unique per language) and `publishedAt` (YYYY-MM-DD).
+- Optional: `authors` (comma separated), `cover`, `coverAlt`, `relatedUrl` and `relatedLabel`.
+
+Covers go in `public/images/head`. Run `npm run test:head` to validate every post. Posts from the editor appear alongside these; if two share a slug, the file wins.
 
 ## Syncing team data
 

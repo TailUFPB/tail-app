@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { listArticles } from "@/lib/head/store";
+import { publicArticles } from "@/lib/head/posts";
 import { ArticleView } from "@/components/head/ArticleView";
 import { selectArticleVersions } from "@/lib/head/types";
 import { RelatedPosts } from "@/components/head/RelatedPosts";
@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = (await listArticles()).find((post) => post.slug === slug);
+  const article = (await publicArticles()).find((post) => post.slug === slug);
   if (!article) return { title: "Post not found - HEAD by TAIL" };
   return {
     title: `${article.title} - HEAD by TAIL`,
@@ -44,7 +44,7 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const articles = await listArticles();
+  const articles = await publicArticles();
   const article = articles.find((post) => post.slug === slug);
   if (!article) notFound();
   const related = selectArticleVersions(

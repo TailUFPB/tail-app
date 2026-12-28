@@ -1,6 +1,6 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { access, mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { database, ephemeralDatabase } from "../src/common/lib/head/db";
@@ -24,6 +24,7 @@ import {
   selectArticleVersions,
 } from "../src/common/lib/head/types";
 import { byteRange, getMedia, saveMedia } from "../src/common/lib/head/media";
+import { parsePost, repositoryArticles } from "../src/common/lib/head/posts";
 import { articleHeadings, embedUrl } from "../src/common/lib/head/markdown";
 import { limitedBody, verifyOrigin } from "../src/common/lib/head/http";
 
@@ -41,6 +42,36 @@ test("Vercel without a remote database is treated as ephemeral", () => {
   } finally {
     process.env = saved;
   }
+});
+
+test("repository posts are valid, bilingual and have their covers", async () => {
+  const posts = await repositoryArticles();
+  assert.ok(posts.length > 0);
+  assert.equal(new Set(posts.map((p) => p.slug)).size, posts.length);
+  for (const post of posts) {
+    assert.deepEqual(
+      posts
+        .filter((p) => p.translationKey === post.translationKey)
+        .map((p) => p.language)
+        .sort(),
+      ["en", "pt"],
+      post.id,
+    );
+    if (post.cover.startsWith("/")) await access("public" + post.cover);
+    assert.ok(!post.cover || post.coverAlt, post.id);
+  }
+  const head = "title: A: b\nsummary: s\ncategory: Projects\nslug: a";
+  const source = `---\n${head}\npublishedAt: 2026-01-02\n---\n\nText\n\n---\n\nMore`;
+  const parsed = parsePost("a.en.md", source);
+  assert.equal(parsed.title, "A: b");
+  assert.equal(parsed.markdown, "Text\n\n---\n\nMore");
+  assert.throws(() => parsePost("a.fr.md", source));
+  assert.throws(() =>
+    parsePost("a.en.md", source.replace("slug: a", "slug: A b")),
+  );
+  assert.throws(() =>
+    parsePost("a.en.md", source.replace("2026-01-02", "soon")),
+  );
 });
 
 let directory: string;
