@@ -105,7 +105,7 @@ As variáveis `--type-display`, `--type-h1` a `--type-h4`, `--type-large`, `--ty
 | Decisão | Tokens e valores |
 | --- | --- |
 | Espaçamento | Unidades Tailwind de 4 px. Use 1, 2, 3, 4, 6, 8 e 12 para 4, 8, 12, 16, 24, 32 e 48 px |
-| Ritmo | 8 px entre label e campo, 12 entre título e descrição, 24 em cards e grades. `section-space` aplica 64 px verticais e 96 em lg |
+| Ritmo | 8 px entre label e campo, 12 entre título e descrição, 24 em cards e grades. `section-space` aplica 64 px verticais e 96 em lg. Na Home, o card de notebooks usa 48 px acima e abaixo e 64 em lg, com o espaço inferior vindo do topo de TAIL Talks |
 | Largura | `--container` 1160 px com recuos de 24 e 36 a partir de md. `--reading` 720 px |
 | Breakpoints | sm 640, md 768, lg 1024, xl 1280, 2xl 1536. Navegação fixa abaixo de sm, cabeçalho completo a partir de sm |
 | Bordas | 1 px para contornos. `--focus-width` 2 px para foco com afastamento de 2 px |

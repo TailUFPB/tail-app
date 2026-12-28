@@ -11,7 +11,7 @@ export default function NotebookPreview() {
   const { lang } = useLanguage();
   const pt = lang === "pt";
   return (
-    <Section contStyle="section-space">
+    <Section contStyle="pt-12 lg:pt-16">
       <Card className="study-preview">
         <div>
           <span className="study-eyebrow">

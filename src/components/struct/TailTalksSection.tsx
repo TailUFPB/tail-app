@@ -75,7 +75,7 @@ export default function TailTalksSection() {
   };
 
   return (
-    <Section contStyle="section-space">
+    <Section contStyle="pb-16 pt-12 lg:pb-24 lg:pt-16">
       {/* Section Header */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
