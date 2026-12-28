@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowUpRight, Headphones, Play } from "lucide-react";
-import { dateLabel, readingTime, type Article } from "@/lib/head/types";
+import { dateLabel, type Article } from "@/lib/head/types";
 import { StoryArtwork } from "./StoryArtwork";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { categoryLabel } from "@/common/i18n/labels";
@@ -49,9 +49,6 @@ export function StoryCard({
             <span className="text-foreground">{t.blog.story.featured}</span>
           )}
           <span>{categoryLabel(t, article.category)}</span>
-          <span className="border-l pl-3 text-muted-foreground">
-            {article.language === "pt" ? "PT" : "EN"}
-          </span>
           {article.demo && (
             <span className="rounded-sm border px-1 text-muted-foreground">
               {t.blog.story.sample}
@@ -69,11 +66,7 @@ export function StoryCard({
         </p>
         <div className="type-helper mt-6 flex flex-col gap-1">
           <span className="text-foreground">{article.authors.join(" & ")}</span>
-          <span>
-            {dateLabel(article.publishedAt, lang)}
-            <span className="px-2">·</span>
-            {readingTime(article.markdown)} {t.blog.story.minRead}
-          </span>
+          <span>{dateLabel(article.publishedAt, lang)}</span>
         </div>
         {featured && (
           <Link

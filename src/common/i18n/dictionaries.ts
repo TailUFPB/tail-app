@@ -302,7 +302,6 @@ const en = {
       sample: "Sample",
       withAudio: "With audio",
       withVideo: "With video",
-      minRead: "min read",
       readPost: "Read the post",
     },
     media: {
@@ -948,7 +947,6 @@ const pt: typeof en = {
       sample: "Exemplo",
       withAudio: "Com áudio",
       withVideo: "Com vídeo",
-      minRead: "min de leitura",
       readPost: "Ler o post",
     },
     media: {
