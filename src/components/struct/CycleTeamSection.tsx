@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { resolveTeamPhoto } from "@/common/lib/team-photo";
 import Section from "@/components/comp/Section";
 import WhoCard from "@/components/struct/WhoCard";
 import {
@@ -55,7 +56,37 @@ export default function CycleTeamSection({
     defaultCycle || availableCycles[0],
   );
 
-  const currentData = cycleData[selectedCycle];
+  const [visibleCycle, setVisibleCycle] = useState(selectedCycle);
+  const isLoading = selectedCycle !== visibleCycle;
+
+  useEffect(() => {
+    if (!isLoading) return;
+
+    let cancelled = false;
+    const roster = cycleData[selectedCycle];
+    const photos = new Set(
+      [...(roster?.presidence ?? []), ...(roster?.directors ?? [])]
+        .map((member) => resolveTeamPhoto(member.picture))
+        .filter((src) => src?.trim()),
+    );
+
+    // Decode before showing the roster. Failed photos use the avatar fallback.
+    const pendingPhotos = Array.from(photos, (src) => {
+      const image = new Image();
+      image.src = src;
+      return image.decode();
+    });
+
+    void Promise.allSettled(pendingPhotos).then(() => {
+      if (!cancelled) setVisibleCycle(selectedCycle);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cycleData, isLoading, selectedCycle]);
+
+  const currentData = cycleData[visibleCycle];
   const presidenceNames = new Set(
     currentData?.presidence.map((member) => member.name),
   );
@@ -83,42 +114,48 @@ export default function CycleTeamSection({
         </Select>
       </div>
 
-      {/* Presidence Section */}
-      <h2 className="type-h3">{t.team.presidence}</h2>
-      <div className="flex justify-center flex-row gap-12 flex-wrap">
-        {currentData?.presidence.map((member, index) => (
-          <WhoCard
-            key={index}
-            name={member.name}
-            link={member.link}
-            photo={member.picture}
-          />
-        ))}
-      </div>
-
-      {directors.length > 0 && (
-        <>
-          <h2 className="type-h3 mt-8">{t.team.directors}</h2>
-          <div
-            className="flex flex-wrap justify-center gap-12 mx-auto max-w-full w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
-            style={
-              {
-                "--w-mobile": rowWidth(directors.length, 2, 5),
-                "--w-desktop": rowWidth(directors.length, 4, 7),
-              } as React.CSSProperties
-            }
-          >
-            {directors.map((member, index) => (
+      <div aria-busy={isLoading} className="w-full">
+        <div
+          key={visibleCycle}
+          className={`grid w-full justify-items-center gap-8${isLoading ? " invisible" : ""}`}
+        >
+          <h2 className="type-h3">{t.team.presidence}</h2>
+          <div className="flex justify-center flex-row gap-12 flex-wrap">
+            {currentData?.presidence.map((member) => (
               <WhoCard
-                key={index}
+                key={member.name}
                 name={member.name}
                 link={member.link}
                 photo={member.picture}
               />
             ))}
           </div>
-        </>
-      )}
+
+          {directors.length > 0 && (
+            <>
+              <h2 className="type-h3 mt-8">{t.team.directors}</h2>
+              <div
+                className="flex flex-wrap justify-center gap-12 mx-auto max-w-full w-[var(--w-mobile)] md:w-[var(--w-desktop)]"
+                style={
+                  {
+                    "--w-mobile": rowWidth(directors.length, 2, 5),
+                    "--w-desktop": rowWidth(directors.length, 4, 7),
+                  } as React.CSSProperties
+                }
+              >
+                {directors.map((member) => (
+                  <WhoCard
+                    key={member.name}
+                    name={member.name}
+                    link={member.link}
+                    photo={member.picture}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </Section>
   );
 }
