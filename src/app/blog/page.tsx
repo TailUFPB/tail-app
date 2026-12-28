@@ -5,7 +5,7 @@ import { Archive } from "@/components/head/Archive";
 import { ArchiveFallback, Masthead } from "@/components/head/Masthead";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "HEAD by TAIL - Ideas, out loud.",
+  title: "HEAD by TAIL",
   description:
     "Research, projects, classes, and the people behind them. A publication by the Technology and Artificial Intelligence League at UFPB.",
 };
