@@ -39,7 +39,7 @@ def circle(x, y, r, n):
 # outline: smooth closed shape. lines: open strokes. rings: closed loops.
 # eyes: solid light nodes. symmetric: mirror the inner nodes. gap: distance between nodes, in output pixels.
 COVERS = {
-    "1-maize-q-learning": dict(
+    "maize-q-learning": dict(
         area="rl", width=1130, height=640, gap=72,
         outline=[(-225, 60), (-215, -40), (-140, -115), (-20, -140), (70, -115),
                  (50, -190), (90, -262), (165, -262), (205, -195), (190, -118),
@@ -48,21 +48,21 @@ COVERS = {
         lines=[[(-215, 100), (-310, 140), (-410, 105), (-465, 15), (-445, -90), (-370, -130)]],
         eyes=[(250, -20)],
     ),
-    "2-ecoverse-geracao-procedural": dict(
+    "ecoverse-geracao-procedural": dict(
         area="rl", width=900, height=800, gap=74, symmetric=True,
         outline=mirrored([(0, -70), (50, -110), (50, -230), (85, -345), (145, -365),
                           (190, -290), (185, -170), (150, -65), (205, 30), (205, 125),
                           (130, 210), (0, 240)]),
         eyes=[(88, 55), (-88, 55)],
     ),
-    "3-invoice-normalizacao-llm": dict(
+    "invoice-normalizacao-llm": dict(
         area="nlp", width=1050, height=780, gap=74, smooth=False,
         outline=[(-210, -120), (310, -120), (245, 110), (-145, 110)],
         lines=[[(-355, -220), (-250, -215), (-210, -120)],
                [(-145, 110), (-165, 175), (235, 175)]],
         rings=[circle(-95, 250, 42, 5), circle(170, 250, 42, 5)],
     ),
-    "4-head-by-tail": dict(
+    "head-by-tail": dict(
         area="community", width=1130, height=780, gap=72,
         outline=[(400, 10), (375, -75), (290, -130), (150, -150), (0, -125), (-130, -70),
                  (-235, -50), (-300, -110), (-275, -190), (-215, -275), (-300, -270),
@@ -190,7 +190,7 @@ def draw(c):
 
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "drafts/head/covers")
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "public/images/head")
     out.mkdir(parents=True, exist_ok=True)
     for name, cover in COVERS.items():
         image, count = draw(cover)

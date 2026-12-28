@@ -74,7 +74,7 @@ Sobre `background`, o contraste do texto principal é 16,11:1, o do texto secund
 
 ### Capas do HEAD
 
-As capas são grafos no estilo da logo: nós quadrados, conexões e degradê vertical sobre `surface`. Cada área tem uma cor, usada só na ilustração. A fonte é `AREAS`, em `scripts/head_covers.py`. Para gerar as imagens em `drafts/head/covers`, rode `python3 scripts/head_covers.py` (requer pillow, numpy e scipy).
+As capas são grafos no estilo da logo: nós quadrados, conexões e degradê vertical sobre `surface`. Cada área tem uma cor, usada só na ilustração. A fonte é `AREAS`, em `scripts/head_covers.py`. Para gerar as imagens em `public/images/head`, rode `python3 scripts/head_covers.py` (requer pillow, numpy e scipy).
 
 | Área | Chave | Cor |
 | --- | --- | --- |
