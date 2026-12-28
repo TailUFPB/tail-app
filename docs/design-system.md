@@ -72,6 +72,22 @@ Os valores CSS guardam canais separados por espaço. Em JSX prefira `bg-surface`
 
 Sobre `background`, o contraste do texto principal é 16,11:1, o do texto secundário é 7,56:1 e o do ciano é 9,35:1. Revalide fundos com transparência e fotos separadamente. Garanta que o estado seja identificável também por texto, símbolo ou atributo acessível.
 
+### Capas do HEAD
+
+As capas são grafos no estilo da logo: nós quadrados, conexões e degradê vertical sobre `surface`. Cada área tem uma cor, usada só na ilustração. A fonte é `AREAS`, em `scripts/head_covers.py`. Para gerar as imagens em `drafts/head/covers`, rode `python3 scripts/head_covers.py` (requer pillow, numpy e scipy).
+
+| Área | Chave | Cor |
+| --- | --- | --- |
+| Linguagem natural | nlp | Azul, o degradê da logo |
+| Aprendizado por reforço | rl | Verde |
+| Visão computacional | cv | Violeta |
+| Bioinformática | bioinfo | Rosa |
+| Dados | data | Laranja |
+| MLOps | mlops | Vermelho |
+| Comunidade | community | Branco |
+
+Para criar uma capa, acrescente o contorno do desenho em `COVERS`. A cor não substitui texto: a categoria continua escrita no card, e a imagem precisa de descrição.
+
 ### Tipografia
 
 Valores em px equivalentes para uma raiz de 16 px. As medidas reais usam rem. A escala de desktop entra em `lg`. Inter é a família de interface e usa `display: optional`, para que os títulos não troquem de fonte depois da primeira pintura. Código e detalhes gráficos admitem monoespaçada. A cor herdada padrão é `foreground`.
