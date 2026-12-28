@@ -257,6 +257,19 @@ export default function DesignSystem() {
             </Card>
           ))}
         </div>
+        <div
+          className="scroll-fade flex gap-6 overflow-x-auto"
+          data-more-end="true"
+          tabIndex={0}
+          role="group"
+          aria-label="Rolagem horizontal"
+        >
+          {["Um", "Dois", "Três", "Quatro", "Cinco", "Seis"].map((name) => (
+            <Card key={name} className="w-64 shrink-0 p-6">
+              <CardTitle>{name}</CardTitle>
+            </Card>
+          ))}
+        </div>
         <Tabs defaultValue="loading">
           <TabsList>
             <TabsTrigger value="loading">Carregando</TabsTrigger>

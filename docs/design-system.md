@@ -128,7 +128,7 @@ As variáveis `--type-display`, `--type-h1` a `--type-h4`, `--type-large`, `--ty
 | Raio | none 0, `--radius-sm` 4 em detalhes, md 8 em controles e menus, lg 12 em cards, xl 16 em diálogos, full em avatares e badges |
 | Controles | `--control-sm` 36, `--control` 44, `--control-lg` 48 px. Altura mínima permite quebra de linha |
 | Elevação | `--shadow-popover` 0 8px 24px preto a 24%. `--shadow-dialog` 0 24px 64px preto a 40%. Cards sem sombra |
-| Movimento | `--motion-fast` 150 ms para cor, `--motion-base` 200 ms para diálogos e acordeões, `--motion-slow` 300 ms para transições estruturais |
+| Movimento | `--motion-fast` 150 ms para cor, `--motion-base` 200 ms para diálogos e acordeões, `--motion-slow` 300 ms para transições estruturais. `Button` encolhe para 98% ao ser pressionado, exceto com movimento reduzido |
 | Interação | Hover em surface-hover, pressionado com ajuste de opacidade ou ciano, selecionado por aria-current, aria-pressed ou data-state. `--disabled` 50% para desabilitado |
 | Ícones | Lucide, normalmente 16 a 20 px em controles e 24 a 32 em destaques. Ações apenas com ícone precisam de nome acessível |
 
@@ -138,6 +138,7 @@ As variáveis `--type-display`, `--type-h1` a `--type-h4`, `--type-large`, `--ty
 | --- | --- |
 | Heading, Text | `as` define a tag. `variant` seleciona a linha da tabela tipográfica, sem o prefixo `type-` |
 | Button | default, secondary, outline, ghost, link, destructive. Tamanhos sm, default, lg e icon. Use `asChild` para links |
+| Rolagem horizontal | Classe `scroll-fade` com `data-more-start` e `data-more-end`: esmaece só o lado que tem mais conteúdo |
 | Input, Textarea, Select | Classe `field`, texto 16 px, `aria-invalid`, `disabled`, `Label htmlFor` e identificação de ajuda. O select nativo mantém seu comportamento e recebe a mesma seta do `Select`, a 12 px da borda. Ao mudar o fundo dele, use `background-color`, pois `background` apaga a seta |
 | Card | default com borda, flat em superfícies e interactive para ação. `cardVariants` aplica a mesma aparência a links. A variante visual exige que o consumidor forneça a interação |
 | Badge | default para destaque, secondary e outline para metadados, success, warning e destructive para feedback |

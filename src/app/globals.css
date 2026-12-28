@@ -22,6 +22,14 @@
   main {
     @apply min-w-0 flex-1;
   }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  /* Avoids a lone word on the last line. Headings use balance instead. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: var(--focus-width) solid rgb(var(--primary));
     outline-offset: var(--focus-width);
@@ -59,6 +67,30 @@
   }
   select.field {
     @apply pr-10;
+  }
+  /* Horizontal scrollers fade only on the sides that have more content. */
+  .scroll-fade {
+    --fade: 2rem;
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade-start),
+      black calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+  .scroll-fade[data-more-start="true"] {
+    --fade-start: var(--fade);
+  }
+  .scroll-fade[data-more-end="true"] {
+    --fade-end: var(--fade);
+  }
+  @screen md {
+    .scroll-fade {
+      --fade: 6rem;
+    }
   }
   .dialog-overlay {
     @apply fixed inset-0 z-50 bg-overlay/75 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0;

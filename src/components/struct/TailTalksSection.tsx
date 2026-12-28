@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, GripHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Section from "@/components/comp/Section";
 import TailTalkCard, {
   type TailTalkEdition,
@@ -17,6 +17,7 @@ export default function TailTalksSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
 
   const [isDragging, setIsDragging] = useState(false);
+  const [more, setMore] = useState({ start: false, end: true });
   const isPointerDownRef = useRef(false);
   const hasDraggedRef = useRef(false);
   const startXRef = useRef(0);
@@ -58,6 +59,16 @@ export default function TailTalksSection() {
     }
   };
 
+  const updateFade = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const start = track.scrollLeft > 1;
+    const end = track.scrollLeft + track.clientWidth < track.scrollWidth - 1;
+    setMore((prev) =>
+      prev.start === start && prev.end === end ? prev : { start, end },
+    );
+  };
+
   const scrollByStep = (direction: "prev" | "next") => {
     const track = trackRef.current;
     if (!track) return;
@@ -90,34 +101,26 @@ export default function TailTalksSection() {
           <p className="mt-3 type-muted">{t.tailTalks.subtitle}</p>
         </div>
 
-        {/* Drag hint + Left/Right Navigation Buttons */}
-        <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-2 type-helper sm:inline-flex">
-            <GripHorizontal size={14} className="text-primary" />
-            {t.tailTalks.dragHint}
-          </span>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            onClick={() => scrollByStep("prev")}
+            aria-label={t.tailTalks.previous}
+            variant="outline"
+            size="icon"
+          >
+            <ChevronLeft size={18} />
+          </Button>
 
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              onClick={() => scrollByStep("prev")}
-              aria-label={t.tailTalks.previous}
-              variant="outline"
-              size="icon"
-            >
-              <ChevronLeft size={18} />
-            </Button>
-
-            <Button
-              type="button"
-              onClick={() => scrollByStep("next")}
-              aria-label={t.tailTalks.next}
-              variant="outline"
-              size="icon"
-            >
-              <ChevronRight size={18} />
-            </Button>
-          </div>
+          <Button
+            type="button"
+            onClick={() => scrollByStep("next")}
+            aria-label={t.tailTalks.next}
+            variant="outline"
+            size="icon"
+          >
+            <ChevronRight size={18} />
+          </Button>
         </div>
       </div>
 
@@ -125,12 +128,15 @@ export default function TailTalksSection() {
       <div className="relative mt-8">
         <div
           ref={trackRef}
+          onScroll={updateFade}
+          data-more-start={more.start}
+          data-more-end={more.end}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
           onClickCapture={handleClickCapture}
-          className={`flex gap-6 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`scroll-fade flex gap-6 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
