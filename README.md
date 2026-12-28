@@ -46,9 +46,11 @@ npm run test:notebooks
 ```
 
 The import snapshots all notebooks from one commit of
-[TailUFPB/processo2fase](https://github.com/TailUFPB/processo2fase), preserving the
-original `.ipynb` files in `public/notebooks`. The website does not execute Python.
-The reader displays saved text, tables and PNG outputs; Colab handles execution.
+[TailUFPB/processo2fase](https://github.com/TailUFPB/processo2fase), converting
+each edition to Markdown in `content/notebooks` (figures go to
+`public/images/notebooks`, which needs `pillow`). The app never hosts `.ipynb` files:
+readers open the originals on GitHub or run them in Colab. Saved code outputs are
+not imported.
 External images and dataset URLs retain their original availability constraints.
 
 Review `src/data/notebooks/curation.json` when updating sources: each main question

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
@@ -9,9 +9,13 @@ import {
   topicCounts,
   filterNotebooks,
   sourceLinks,
+  splitQuestions,
   topics,
 } from "../src/common/lib/notebooks/catalog";
 import { NotebookMarkdown } from "../src/components/notebooks/NotebookMarkdown";
+
+const read = (period: string) =>
+  readFileSync(`content/notebooks/${period}.md`, "utf8");
 
 test("the snapshot accounts for every original main question, including standalone extras", () => {
   const expected = [7, 7, 7, 7, 8, 6, 5, 7, 5, 6, 10];
@@ -21,34 +25,24 @@ test("the snapshot accounts for every original main question, including standalo
   );
   assert.equal(questionCount, 75);
   for (const notebook of notebooks) {
-    const raw = JSON.parse(
-      readFileSync(`public/notebooks/${notebook.period}.ipynb`, "utf8"),
-    );
-    const headings: { id: string; startCell: number }[] = [];
-    raw.cells.forEach(
-      (cell: { cell_type: string; source: string[] }, index: number) => {
-        if (cell.cell_type !== "markdown") return;
-        for (const line of cell.source.join("").split("\n")) {
-          const match = line
-            .replace(/[*_`]/g, "")
-            .trim()
-            .match(/^#{1,6}\s+Questão\s+(\d+|Extra)\b/i);
-          if (match)
-            headings.push({
-              id: `q-${match[1].toLowerCase()}`,
-              startCell: index,
-            });
-        }
-      },
-    );
+    const { intro, questions } = splitQuestions(read(notebook.period));
+    assert.ok(intro.trim().length > 0, notebook.period);
     assert.deepEqual(
-      notebook.questions.map(({ id, startCell }) => ({ id, startCell })),
-      headings,
+      questions.map((q) => q.id),
+      notebook.questions.map((q) => q.id),
       notebook.period,
     );
+    for (const [index, { markdown }] of questions.entries())
+      assert.ok(
+        markdown
+          .replace(/[*_`]/g, "")
+          .includes(notebook.questions[index].title.replace(/[*_`]/g, "")) ||
+          notebook.questions[index].id === "q-extra",
+        `${notebook.period} ${notebook.questions[index].id}`,
+      );
     assert.equal(
       new Set(notebook.questions.map((q) => q.id)).size,
-      headings.length,
+      questions.length,
     );
     for (const question of notebook.questions) {
       assert.ok(topics[question.topic]);
@@ -81,7 +75,7 @@ test("charts count each question once and filters preserve period grouping", () 
   assert.ok(topicCounts([]).every((row) => row.count === 0));
 });
 
-test("reader, source, download and Colab links point to the correct edition", () => {
+test("source and Colab links point to the correct edition", () => {
   for (const notebook of notebooks) {
     const links = sourceLinks(notebook);
     assert.ok(links.github.endsWith(notebook.path));
@@ -91,7 +85,6 @@ test("reader, source, download and Colab links point to the correct edition", ()
         "https://colab.research.google.com/github/TailUFPB/processo2fase/blob/",
       ),
     );
-    assert.ok(readFileSync(`public${links.download}`).byteLength > 0);
   }
 });
 
@@ -112,20 +105,29 @@ test("notebook HTML is sanitized while formulas and relative images remain reada
   assert.ok(html.includes("<table>"));
 });
 
-test("the reader preserves embedded PNG figures in the source notebooks", () => {
-  for (const period of ["2026.2", "2025", "2022.2"]) {
-    const { cells } = JSON.parse(readFileSync(`public/notebooks/${period}.ipynb`, "utf8"));
-    const source = cells
-      .filter((cell: { cell_type: string }) => cell.cell_type === "markdown")
-      .map((cell: { source: string | string[] }) => [cell.source].flat().join(""))
-      .find((content: string) => content.includes("data:image/png;base64,"));
-    assert.ok(source, period);
-    const html = renderToStaticMarkup(
-      createElement(NotebookMarkdown, {
-        content: source,
-        baseUrl: "https://example.org/notebooks/",
-      }),
-    );
-    assert.match(html, /<img[^>]+src="data:image\/png;base64,/);
+test("the app hosts no notebook files and every extracted figure exists", () => {
+  const files = ["public", "content"].flatMap((dir) =>
+    readdirSync(dir, { recursive: true, encoding: "utf8" }),
+  );
+  assert.deepEqual(
+    files.filter((file) => file.endsWith(".ipynb")),
+    [],
+  );
+  let figures = 0;
+  for (const { period } of notebooks) {
+    const markdown = read(period);
+    assert.doesNotMatch(markdown, /;base64,[A-Za-z0-9+/]{40}/, period);
+    for (const [src] of markdown.matchAll(/\/images\/notebooks\/[\w.-]+/g)) {
+      figures++;
+      assert.ok(existsSync(`public${src}`), src);
+      const html = renderToStaticMarkup(
+        createElement(NotebookMarkdown, {
+          content: `![figure](${src})`,
+          baseUrl: "https://example.org/notebooks/",
+        }),
+      );
+      assert.ok(html.includes(`src="${src}"`), src);
+    }
   }
+  assert.equal(figures, 3);
 });

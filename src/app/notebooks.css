@@ -577,28 +577,6 @@
   font-size: var(--type-small);
   line-height: 1.6;
 }
-.study-code-cell {
-  border: 1px solid rgb(var(--border));
-  background: rgb(var(--surface-hover));
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-.study-code-label {
-  padding: 10px 15px;
-  background: rgb(var(--surface-hover));
-  color: rgb(var(--muted-foreground));
-  font-size: var(--type-caption);
-  letter-spacing: 0.1em;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: space-between;
-}
-.study-code-label span {
-  color: rgb(var(--muted-foreground));
-  letter-spacing: 0;
-}
-.study-code-cell pre,
 .study-prose pre {
   white-space: pre;
   overflow: auto;
@@ -606,16 +584,6 @@
   line-height: 1.8;
   padding: 18px;
   color: rgb(var(--foreground));
-}
-.study-output {
-  border-top: 1px solid rgb(var(--border));
-  background: rgb(var(--surface));
-  padding: 12px;
-}
-.study-output img {
-  max-width: 100%;
-  height: auto;
-  background: white;
 }
 .study-prose {
   font-size: var(--type-small);

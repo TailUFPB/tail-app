@@ -301,15 +301,15 @@ export default function NotebookCatalog() {
                 <div className="study-edition-body">
                   <div className="study-edition-actions">
                     <Link href={`/notebooks/${n.period}`}>
-                      {pt ? "Ler notebook" : "Read notebook"}{" "}
+                      {pt ? "Ler questões" : "Read questions"}{" "}
                       <ArrowRight size={14} />
                     </Link>
                     <a
-                      href={sourceLinks(n).colab}
+                      href={sourceLinks(n).github}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {pt ? "Praticar no Colab" : "Practice in Colab"}{" "}
+                      {pt ? "Notebook no GitHub" : "Notebook on GitHub"}{" "}
                       <ExternalLink size={13} />
                     </a>
                   </div>

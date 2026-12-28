@@ -32,7 +32,6 @@ export type Question = {
   title: string;
   topic: Topic;
   subject: string;
-  startCell: number;
   extra: boolean;
 };
 export type Notebook = { period: string; path: string; questions: Question[] };
@@ -80,11 +79,18 @@ export function topicCounts(items: Notebook[]) {
     }))
     .sort((a, b) => b.count - a.count);
 }
+/** Splits `content/notebooks/<period>.md` at its `<!-- q-1 -->` markers. */
+export function splitQuestions(markdown: string) {
+  const [intro, ...rest] = markdown.split(/^<!-- (q-\w+) -->$/m);
+  const questions: { id: string; markdown: string }[] = [];
+  for (let i = 0; i < rest.length; i += 2)
+    questions.push({ id: rest[i], markdown: rest[i + 1] });
+  return { intro, questions };
+}
 export function sourceLinks(notebook: Notebook) {
   const path = notebook.path.split("/").map(encodeURIComponent).join("/");
   return {
     github: `https://github.com/${catalog.repository}/blob/${catalog.revision}/${path}`,
     colab: `https://colab.research.google.com/github/${catalog.repository}/blob/${catalog.revision}/${path}`,
-    download: `/notebooks/${notebook.period}.ipynb`,
   };
 }

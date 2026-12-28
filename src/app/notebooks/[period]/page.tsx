@@ -2,24 +2,15 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { catalog, notebooks, topics } from "@/lib/notebooks/catalog";
+import {
+  catalog,
+  notebooks,
+  splitQuestions,
+  topics,
+} from "@/lib/notebooks/catalog";
 import { NotebookMarkdown } from "@/components/notebooks/NotebookMarkdown";
 import NotebookReaderHeader from "@/components/notebooks/NotebookReaderHeader";
 
-type Output = {
-  output_type: string;
-  text?: string | string[];
-  data?: Record<string, string | string[]>;
-  ename?: string;
-  evalue?: string;
-};
-type Cell = {
-  cell_type: string;
-  source: string | string[];
-  outputs?: Output[];
-};
-const join = (text?: string | string[]) =>
-  Array.isArray(text) ? text.join("") : text || "";
 export function generateStaticParams() {
   return notebooks.map(({ period }) => ({ period }));
 }
@@ -39,17 +30,12 @@ export default async function Page({
   const { period } = await params;
   const notebook = notebooks.find((n) => n.period === period);
   if (!notebook) notFound();
-  const original = JSON.parse(
+  const { intro, questions } = splitQuestions(
     await readFile(
-      path.join(
-        process.cwd(),
-        "public",
-        "notebooks",
-        `${notebook.period}.ipynb`,
-      ),
+      path.join(process.cwd(), "content/notebooks", `${notebook.period}.md`),
       "utf8",
     ),
-  ) as { cells: Cell[] };
+  );
   const baseUrl = `https://raw.githubusercontent.com/${catalog.repository}/${catalog.revision}/${notebook.path.split("/").slice(0, -1).join("/")}/`;
   return (
     <main className="site-container study-page study-reader">
@@ -69,74 +55,30 @@ export default async function Page({
           ))}
         </aside>
         <article className="study-notebook" lang="pt">
-          <div id="instructions" />
-          {original.cells.map((cell, index) => {
-            const question = notebook.questions.find(
-              (q) => q.startCell === index,
-            );
-            return (
-              <section className="study-cell" key={index} id={question?.id}>
-                {question && (
-                  <div
-                    className="study-reader-topic"
-                    style={{ borderColor: topics[question.topic].color }}
-                  >
-                    <span
-                      className="study-topic-badge"
-                      style={{ color: topics[question.topic].color }}
-                    >
-                      {topics[question.topic].pt}
-                      {question.extra ? " · Extra" : ""}
-                    </span>
-                    <strong>{question.subject}</strong>
-                  </div>
-                )}
-                {cell.cell_type === "markdown" ? (
-                  <NotebookMarkdown
-                    content={join(cell.source)}
-                    baseUrl={baseUrl}
-                  />
-                ) : cell.cell_type === "code" ? (
-                  <div className="study-code-cell">
-                    <div className="study-code-label">
-                      PYTHON <span>Leitura · execute no Colab</span>
-                    </div>
-                    <pre>
-                      <code>
-                        {join(cell.source) || "# Célula para sua resposta"}
-                      </code>
-                    </pre>
-                    {cell.outputs?.map((output, i) => (
-                      <div className="study-output" key={i}>
-                        {output.data?.["image/png"] ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            alt="Resultado salvo no notebook"
-                            loading="lazy"
-                            src={`data:image/png;base64,${join(output.data["image/png"]).replace(/\s/g, "")}`}
-                          />
-                        ) : output.data?.["text/html"] ? (
-                          <NotebookMarkdown
-                            content={join(output.data["text/html"])}
-                            baseUrl={baseUrl}
-                          />
-                        ) : (
-                          <pre>
-                            {join(output.text || output.data?.["text/plain"]) ||
-                              (output.ename
-                                ? `${output.ename}: ${output.evalue || ""}`
-                                : "Formato de resultado disponível no notebook original.")}
-                          </pre>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <pre>{join(cell.source)}</pre>
-                )}
-              </section>
-            );
-          })}
+          <section className="study-cell" id="instructions">
+            <NotebookMarkdown content={intro} baseUrl={baseUrl} />
+          </section>
+          {notebook.questions.map((question, index) => (
+            <section className="study-cell" key={question.id} id={question.id}>
+              <div
+                className="study-reader-topic"
+                style={{ borderColor: topics[question.topic].color }}
+              >
+                <span
+                  className="study-topic-badge"
+                  style={{ color: topics[question.topic].color }}
+                >
+                  {topics[question.topic].pt}
+                  {question.extra ? " · Extra" : ""}
+                </span>
+                <strong>{question.subject}</strong>
+              </div>
+              <NotebookMarkdown
+                content={questions[index].markdown}
+                baseUrl={baseUrl}
+              />
+            </section>
+          ))}
         </article>
       </div>
     </main>
