@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: process.env.NEXTAUTH_URL
     ? new URL(process.env.NEXTAUTH_URL)
     : undefined,
-  title: "TAIL - Technology and Artificial Intelligence League",
+  title: "TAIL App",
   description:
     "Community of students and professionals dedicated to the development of Artificial Intelligence, at UFPB, João Pessoa - PB.",
   keywords: [
