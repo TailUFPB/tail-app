@@ -29,6 +29,16 @@
   :disabled {
     @apply cursor-not-allowed opacity-disabled;
   }
+  /* The browser pins its own arrow to the edge, so native selects draw the
+     Lucide chevron instead. Data URIs cannot read tokens: the stroke is
+     muted-foreground. */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a5a7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
   @screen sm {
     html {
       scroll-padding-bottom: 0;
@@ -46,6 +56,9 @@
   .field {
     @apply flex min-h-control w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-foreground transition-colors placeholder:text-muted-foreground hover:border-foreground focus-visible:border-ring aria-[invalid=true]:border-destructive;
     font-size: var(--type-body);
+  }
+  select.field {
+    @apply pr-10;
   }
   .dialog-overlay {
     @apply fixed inset-0 z-50 bg-overlay/75 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0;

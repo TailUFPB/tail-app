@@ -157,10 +157,10 @@
 }
 .study-topic-select select {
   color: rgb(var(--foreground));
-  background: rgb(var(--surface));
+  background-color: rgb(var(--surface));
   border: 1px solid rgb(var(--border));
   border-radius: var(--radius-md);
-  padding: 13px 30px 13px 12px;
+  padding: 13px 40px 13px 12px;
   font-size: var(--type-caption);
   width: 100%;
   height: 100%;

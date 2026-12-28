@@ -122,7 +122,7 @@ As variáveis `--type-display`, `--type-h1` a `--type-h4`, `--type-large`, `--ty
 | --- | --- |
 | Heading, Text | `as` define a tag. `variant` seleciona a linha da tabela tipográfica, sem o prefixo `type-` |
 | Button | default, secondary, outline, ghost, link, destructive. Tamanhos sm, default, lg e icon. Use `asChild` para links |
-| Input, Textarea, Select | Classe `field`, texto 16 px, `aria-invalid`, `disabled`, `Label htmlFor` e identificação de ajuda. O select nativo do HEAD mantém seu comportamento |
+| Input, Textarea, Select | Classe `field`, texto 16 px, `aria-invalid`, `disabled`, `Label htmlFor` e identificação de ajuda. O select nativo mantém seu comportamento e recebe a mesma seta do `Select`, a 12 px da borda. Ao mudar o fundo dele, use `background-color`, pois `background` apaga a seta |
 | Card | default com borda, flat em superfícies e interactive para ação. `cardVariants` aplica a mesma aparência a links. A variante visual exige que o consumidor forneça a interação |
 | Badge | default para destaque, secondary e outline para metadados, success, warning e destructive para feedback |
 | Dialog, AlertDialog | Overlay e painel comuns. Largura padrão `max-w-lg`, detalhes de projeto `max-w-2xl`, editor largo `max-w-5xl`. Use título e descrição |
