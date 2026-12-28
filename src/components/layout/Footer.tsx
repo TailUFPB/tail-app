@@ -32,6 +32,7 @@ const Footer = () => {
 
   const siteLinks = [
     ...navigation(t),
+    { href: "/notebooks", label: t.nav.notebooks },
     { href: "/selection", label: t.nav.selection },
   ];
   return (
