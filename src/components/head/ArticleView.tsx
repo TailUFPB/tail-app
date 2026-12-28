@@ -1,9 +1,12 @@
 "use client";
+import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { dateLabel, readingTime, type Article } from "@/lib/head/types";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { categoryLabel, languageLabel } from "@/common/i18n/labels";
+import { categoryLabel } from "@/common/i18n/labels";
+import { LANGUAGE_STORAGE_KEY } from "@/common/i18n/detect";
 import { articleHeadings } from "@/lib/head/markdown";
 import { Contents } from "./Contents";
 import { Markdown } from "./Markdown";
@@ -16,7 +19,19 @@ export function ArticleView({
   article: Article;
   preview?: boolean;
 }) {
-  const { lang, t } = useLanguage();
+  const { lang, ready, setLang, t } = useLanguage();
+  const router = useRouter();
+  const translation = preview
+    ? undefined
+    : article.translations?.find((version) => version.language === lang);
+  // The site language picks the version. A reader who never chose one keeps the
+  // language of the link they opened.
+  useEffect(() => {
+    if (!ready || !translation || translation.slug === article.slug) return;
+    if (localStorage.getItem(LANGUAGE_STORAGE_KEY))
+      router.replace(`/blog/${translation.slug}`, { scroll: false });
+    else setLang(article.language);
+  }, [article.language, article.slug, ready, router, setLang, translation]);
   return (
     <article
       className="break-words py-12"
@@ -38,30 +53,7 @@ export function ArticleView({
       <header className="mx-auto mb-10 max-w-reading">
         <div className="type-eyebrow flex flex-wrap items-center gap-3 text-primary">
           <span>{categoryLabel(t, article.category)}</span>
-          <span className="border-l pl-3 text-muted-foreground">
-            {languageLabel(t, article.language)}
-          </span>
         </div>
-        {!preview && (article.translations?.length || 0) > 1 && (
-          <nav
-            className="my-6 flex flex-wrap gap-3"
-            aria-label={t.blog.article.languageNav}
-          >
-            {article.translations?.map((version) => (
-              <Link
-                key={version.language}
-                href={`/blog/${version.slug}`}
-                className="type-label inline-flex min-h-control items-center rounded-md border border-input px-4 hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:text-primary"
-                hrefLang={version.language === "pt" ? "pt-BR" : "en"}
-                aria-current={
-                  version.language === article.language ? "page" : undefined
-                }
-              >
-                {t.labels.languagesLong[version.language]}
-              </Link>
-            ))}
-          </nav>
-        )}
         <h1 className="type-display my-6">
           {article.title || t.blog.article.titleFallback}
         </h1>

@@ -15,6 +15,8 @@ import {
 
 type LanguageContextValue = {
   lang: Language;
+  /** False until the reader's stored or detected language is applied. */
+  ready: boolean;
   setLang: (lang: Language) => void;
   t: Dictionary;
 };
@@ -34,12 +36,14 @@ export function LanguageProvider({
   // choice is applied right after mount.
   const [lang, setLangState] =
     React.useState<Language>(DEFAULT_LANGUAGE);
+  const [ready, setReady] = React.useState(false);
 
   React.useEffect(() => {
     const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     setLangState(
       isLanguage(stored) ? stored : detectLanguage(window.navigator.languages),
     );
+    setReady(true);
   }, []);
 
   React.useEffect(() => {
@@ -55,8 +59,8 @@ export function LanguageProvider({
   }, []);
 
   const value = React.useMemo(
-    () => ({ lang, setLang, t: dictionaries[lang] }),
-    [lang, setLang],
+    () => ({ lang, ready, setLang, t: dictionaries[lang] }),
+    [lang, ready, setLang],
   );
 
   return (

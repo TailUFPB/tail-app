@@ -233,7 +233,6 @@ const en = {
       Scheduled: "Scheduled",
     },
     languages: { en: "English", pt: "Português" },
-    languagesLong: { en: "English", pt: "Português (BR)" },
     mediaKinds: {
       image: "image",
       audio: "audio",
@@ -312,7 +311,6 @@ const en = {
     article: {
       allPosts: "All posts",
       sampleNote: "Sample post · Illustrative content for exploring HEAD.",
-      languageNav: "Article language",
       titleFallback: "Your post starts here.",
       summaryFallback: "Add a short introduction to invite readers in.",
       authorFallback: "Author",
@@ -878,7 +876,6 @@ const pt: typeof en = {
       Scheduled: "Agendado",
     },
     languages: { en: "Inglês", pt: "Português" },
-    languagesLong: { en: "Inglês", pt: "Português (BR)" },
     mediaKinds: {
       image: "imagem",
       audio: "áudio",
@@ -958,7 +955,6 @@ const pt: typeof en = {
       allPosts: "Todos os posts",
       sampleNote:
         "Post de exemplo · Conteúdo ilustrativo para explorar o HEAD.",
-      languageNav: "Idioma do artigo",
       titleFallback: "Seu post começa aqui.",
       summaryFallback: "Escreva uma introdução curta para convidar quem lê.",
       authorFallback: "Autoria",
