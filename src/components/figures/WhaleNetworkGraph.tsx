@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useT } from "@/providers/LanguageProvider";
@@ -53,6 +53,59 @@ const SQUAD_COLORS: Record<string, string> = {
 function roleLabel(member: NetworkMember, labels: WhaleNetworkLabels) {
   const role = labels.roles[member.role];
   return member.year ? `${role} ${member.year}` : role;
+}
+
+// Tries the small optimized photo, then the original file, then the initial.
+// Starts after mount so errors are never missed before hydration.
+function NodePhoto({
+  member,
+  x,
+  y,
+  radius,
+  clipPath,
+}: {
+  member: { name: string; picture: string };
+  x: number;
+  y: number;
+  radius: number;
+  clipPath: string;
+}) {
+  const [attempt, setAttempt] = useState(-1);
+  useEffect(() => setAttempt(0), []);
+
+  const sources = [
+    getImageProps({ src: member.picture, alt: "", width: 64, height: 64 }).props
+      .src,
+    member.picture,
+  ];
+  const src = sources[attempt];
+
+  if (!src)
+    return (
+      <text
+        x={x}
+        y={y}
+        textAnchor="middle"
+        dominantBaseline="central"
+        className="fill-muted-foreground type-label"
+      >
+        {member.name.charAt(0)}
+      </text>
+    );
+
+  return (
+    <image
+      key={src}
+      href={src}
+      x={x - radius}
+      y={y - radius}
+      width={radius * 2}
+      height={radius * 2}
+      clipPath={clipPath}
+      preserveAspectRatio="xMidYMid slice"
+      onError={() => setAttempt(attempt + 1)}
+    />
+  );
 }
 
 export default function WhaleNetworkGraph({
@@ -419,14 +472,12 @@ export default function WhaleNetworkGraph({
                   <circle cx={pos.x} cy={pos.y} r={radius} fill="#001420" />
 
                   {/* Member Photo */}
-                  <image
-                    href={node.member.picture}
-                    x={pos.x - radius}
-                    y={pos.y - radius}
-                    width={radius * 2}
-                    height={radius * 2}
+                  <NodePhoto
+                    member={node.member}
+                    x={pos.x}
+                    y={pos.y}
+                    radius={radius}
                     clipPath={`url(#clip-${node.id})`}
-                    preserveAspectRatio="xMidYMid slice"
                   />
 
                   {/* Outer Ring */}
