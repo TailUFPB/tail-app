@@ -18,6 +18,9 @@ const inter = Inter({ subsets: ["latin"] });
 // Metadata is rendered on the server, before the reader's language is known,
 // so it stays in English. Per-language metadata would need /pt and /en routes.
 export const metadata: Metadata = {
+  metadataBase: process.env.NEXTAUTH_URL
+    ? new URL(process.env.NEXTAUTH_URL)
+    : undefined,
   title: "TAIL - Technology and Artificial Intelligence League",
   description:
     "Community of students and professionals dedicated to the development of Artificial Intelligence, at UFPB, João Pessoa - PB.",
@@ -36,8 +39,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/tail.png",
-        width: 600,
-        height: 300,
+        width: 200,
+        height: 200,
         alt: "TAIL logo",
       },
     ],
